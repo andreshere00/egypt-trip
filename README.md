@@ -82,6 +82,6 @@ La web se publica desde la rama `main`, carpeta raíz, con GitHub Pages. Cada `g
 - Precios en euros por persona, suponiendo dos viajeros que comparten taxi, coche y habitación. Son estimaciones y conviene confirmarlos en las webs oficiales antes de viajar.
 - El presupuesto incluye los vuelos desde Madrid (€256 ida y vuelta por persona), los vuelos internos y 6 noches de alojamiento. No incluye compras personales, propinas ni seguro.
 - Los mapas son esquemas con trazados aproximados. Sirven para orientarse, no para navegar, y la posición de algunos puntos (por ejemplo la rave o el despegue del globo) es aproximada.
-- Las fotos son de Wikimedia Commons y se acreditan en [CREDITS.md](CREDITS.md). Los lugares de Fayún, Luxor y Asuán aún no tienen foto propia.
+- Las fotos son de Wikimedia Commons y se acreditan en [CREDITS.md](CREDITS.md). Los aeropuertos de Luxor y Asuán, el hotel y la cena de Luxor no tienen foto.
 - Los horarios de vuelos y trenes de marzo de 2027 no están confirmados.
 - Los horarios de museos y yacimientos cambian según la fuente. Revisa las webs oficiales unas semanas antes.
