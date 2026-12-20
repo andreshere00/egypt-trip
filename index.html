@@ -3,56 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Egipto 25–31 Marzo</title>
+<title>Egipto 25–31 de marzo de 2027</title>
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1214" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Dos itinerarios de siete días por Egipto (El Cairo, Alejandría, Luxor y Fayún o Asuán) con globo en Luxor, mapas diarios y presupuesto.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b8841a'/%3E%3Cpolygon points='16,6 28,24 4,24' fill='%232d2117'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b5421b'/%3E%3Cpolygon points='16,6 28,24 4,24' fill='%23ffffff'/%3E%3C/svg%3E">
 <script>try { var th = localStorage.getItem('theme'); if (th === 'dark' || th === 'light') document.documentElement.setAttribute('data-theme', th); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <style>
 /* Layout: cabecera con paisaje; cada día es una tarjeta con la fecha a la izquierda y, a la derecha, mapa de la ruta, itinerario y opciones de transporte, entradas y comida. */
+/* Tokens del sistema de diseño «cuaderno de ruta». Contrastes calculados: texto ≥ 7:1, controles ≥ 4:1. */
 :root {
-  --sand: #f2e4c4;
-  --paper: #fbf3df;
-  --ink: #2d2117;
-  --muted: #6e5b46;
-  --gold: #b8841a;
-  --nile: #0e6b78;
-  --lapis: #254a8c;
-  --terra: #b04e26;
-  --papyrus: #5f7330;
-  --plum: #7b3f8c;
-  --line: #d9c498;
-  --bg: var(--sand);
-  --surface: var(--paper);
-  --fg: var(--ink);
-  --sky-top: #f7d9a0;
-  --sky-bot: #f2e4c4;
-  --dune-a: #e0b46a;
-  --dune-b: #c98f48;
-  --pyr: #a8672f;
-  --water: #0e6b78;
-  --roadout: #a98e5f;
-  --roadin: #fff8e8;
-  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  color-scheme: light;
+  --radius: 4px;
+  --background: #FFFFFF; --foreground: #1F1A14;
+  --card: #FFFFFF;
+  --muted: #F6F1E7; --muted-foreground: #5B5246;
+  --primary: #B5421B; --primary-hover: #983716; --primary-foreground: #FFFFFF;
+  --nile: #0E6B78; --wash: #E3F0F1;
+  --border: #E3DCCD; --input: #857B6B; --ring: #0E6B78;
+  --gold: #F2B632;
+  /* Solo para los mapas: categorías de calle y de lugar */
+  --lapis: #254A8C; --papyrus: #5F7330; --plum: #7B3F8C;
+  --water: #0E6B78; --roadout: #A39880; --roadin: #FFFFFF; --dune-a: #E8DCC0;
+  /* Alias que usa el script de los mapas */
+  --bg: var(--background); --fg: var(--foreground); --terra: var(--primary);
+  --line: var(--border); --surface: var(--card); --ink: var(--foreground);
+  --display: "EB Garamond", Georgia, "Times New Roman", serif;
   --body: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --sand: #121a2e; --paper: #1a2542; --ink: #f3e6c8; --muted: #b9a98a; --line: #33425f;
-    --gold: #e2b04a; --nile: #3fbfcb; --lapis: #7fa4ee; --terra: #f08a58; --papyrus: #a9c26a; --plum: #c99ae0;
-    --sky-top: #1a2a52; --sky-bot: #121a2e; --dune-a: #5b4a35; --dune-b: #3d3226; --pyr: #6e5236; --water: #1f7f8c;
-    --roadout: #6d7ca3; --roadin: #2a3656;
     color-scheme: dark;
+    --background: #0E1214; --foreground: #F4EFE4; --card: #171D20;
+    --muted: #1B2326; --muted-foreground: #B4BBB5;
+    --primary: #F2926A; --primary-hover: #F7A786; --primary-foreground: #0E1214;
+    --nile: #6CC4CE; --wash: #123239; --border: #2B3437; --input: #6F7C7E; --ring: #6CC4CE;
+    --lapis: #7FA4EE; --papyrus: #A9C26A; --plum: #C99AE0;
+    --water: #1F7F8C; --roadout: #6D7A7C; --roadin: #2A3337; --dune-a: #3A3A33;
   }
 }
 :root[data-theme="dark"] {
-  --sand: #121a2e; --paper: #1a2542; --ink: #f3e6c8; --muted: #b9a98a; --line: #33425f;
-  --gold: #e2b04a; --nile: #3fbfcb; --lapis: #7fa4ee; --terra: #f08a58; --papyrus: #a9c26a; --plum: #c99ae0;
-  --sky-top: #1a2a52; --sky-bot: #121a2e; --dune-a: #5b4a35; --dune-b: #3d3226; --pyr: #6e5236; --water: #1f7f8c;
-  --roadout: #6d7ca3; --roadin: #2a3656;
   color-scheme: dark;
+  --background: #0E1214; --foreground: #F4EFE4; --card: #171D20;
+  --muted: #1B2326; --muted-foreground: #B4BBB5;
+  --primary: #F2926A; --primary-hover: #F7A786; --primary-foreground: #0E1214;
+  --nile: #6CC4CE; --wash: #123239; --border: #2B3437; --input: #6F7C7E; --ring: #6CC4CE;
+  --lapis: #7FA4EE; --papyrus: #A9C26A; --plum: #C99AE0;
+  --water: #1F7F8C; --roadout: #6D7A7C; --roadin: #2A3337; --dune-a: #3A3A33;
 }
 * { box-sizing: border-box; }
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -66,14 +66,13 @@ a { color: inherit; }
 /* Hero */
 .hero { background: linear-gradient(var(--sky-top), var(--sky-bot)); border-bottom: 4px solid var(--gold); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
 .hero .wrap { padding-block: 2.5rem 0; }
-.eyebrow { font-family: var(--display); letter-spacing: .22em; text-transform: uppercase; font-size: .8rem; color: var(--terra); margin: 0 0 .5rem; }
+.eyebrow { font-family: var(--body); font-weight: 700; letter-spacing: .22em; text-transform: uppercase; font-size: .8rem; color: var(--terra); margin: 0 0 .5rem; }
 h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.05; margin: 0 0 .75rem; text-wrap: balance; }
-.lede { max-width: 56ch; color: var(--muted); margin: 0 0 1.5rem; }
+.lede { max-width: 56ch; color: var(--muted-foreground); margin: 0 0 1.5rem; }
 .scene { display: block; width: 100%; height: auto; max-width: 100%; margin-top: .5rem; }
 
 /* Navegación */
 .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sky-top); }
 .nav .wrap { display: flex; align-items: center; gap: .5rem; }
 .nav ul { flex: 1; min-width: 0; }
 .theme-btn { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--fg); cursor: pointer; }
@@ -90,7 +89,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav li { flex: none; display: flex; }
 .nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem; min-width: 3rem; min-height: 2.75rem; padding: .2rem .6rem; border: 1px solid transparent; border-radius: 6px; text-decoration: none; line-height: 1.05; color: var(--fg); -webkit-tap-highlight-color: transparent; }
 .nav a b { font-family: var(--display); font-size: 1.05rem; }
-.nav a span { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.nav a span { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-foreground); }
 .nav a:not(.txt)::after { content: ""; width: .38rem; height: .38rem; margin-top: .05rem; background: var(--z); transform: rotate(45deg); }
 .nav a.txt { flex-direction: row; font-family: var(--display); font-size: .8rem; letter-spacing: .08em; padding-inline: .8rem; }
 .nav a:hover { background: color-mix(in srgb, var(--gold) 14%, var(--surface)); }
@@ -99,19 +98,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav .sep { width: 1px; margin: .35rem .25rem; background: var(--line); }
 .progress { height: 3px; background: var(--line); }
 .progress span { display: block; height: 100%; width: 0; background: var(--terra); }
-.legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding-block: 1.5rem .25rem; font-size: .95rem; color: var(--muted); }
-.legend span::before { content: ""; display: inline-block; width: .8rem; height: .8rem; margin-right: .4rem; background: var(--c); transform: rotate(45deg) scale(.85); }
-.intro { color: var(--muted); font-size: .95rem; margin: .25rem 0 0; max-width: 70ch; }
+.intro { color: var(--muted-foreground); font-size: .95rem; margin: .25rem 0 0; max-width: 70ch; }
 
 /* Días */
 .days { display: grid; gap: 2rem; padding-block: 1.5rem 2.5rem; }
 .day { --a: var(--gold); display: block; background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--a); border-radius: 4px; overflow: hidden; scroll-margin-top: 4.5rem; box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--ink) 25%, transparent); }
-.day.giza { --a: var(--gold); }
-.day.cairo { --a: var(--nile); }
-.day.alex { --a: var(--lapis); }
-.day.fayum { --a: var(--papyrus); }
-.day.luxor { --a: var(--terra); }
-.day.aswan { --a: var(--plum); }
 
 /* Selector de opción */
 .pick { flex: none; display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
@@ -129,36 +120,36 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .compare .on { background: color-mix(in srgb, var(--terra) 8%, var(--surface)); }
 @media (max-width: 640px) { .compare table { font-size: .82rem; } .compare th, .compare td { padding: .4rem .35rem; } .compare tbody th, .compare thead td { width: 27%; } .nav a { min-width: 2.6rem; padding-inline: .45rem; } }
 .date { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem 1rem; padding: 1rem 1.5rem; background: color-mix(in srgb, var(--a) 12%, var(--surface)); border-bottom: 1px solid var(--line); }
-.dow { order: 2; font-family: var(--display); letter-spacing: .18em; text-transform: uppercase; font-size: .8rem; color: var(--a); font-weight: 700; }
+.dow { order: 2; font-family: var(--body); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: .8rem; color: var(--a); font-weight: 700; }
 .num { order: 1; font-family: var(--display); font-weight: 700; font-size: 2.8rem; line-height: 1; }
-.place { order: 3; font-size: .95rem; color: var(--muted); }
-.badge { order: 4; font-family: var(--display); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; background: var(--terra); color: #fff; padding: .2rem .5rem; align-self: center; }
-.daytotal { order: 5; margin-left: auto; align-self: center; font-variant-numeric: tabular-nums; font-size: .9rem; color: var(--muted); border: 1px solid var(--line); background: var(--surface); padding: .15rem .6rem; border-radius: 999px; white-space: nowrap; }
+.place { order: 3; font-size: .95rem; color: var(--muted-foreground); }
+.badge { order: 4; font-family: var(--body); font-weight: 700; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; background: var(--terra); color: #fff; padding: .2rem .5rem; align-self: center; }
+.daytotal { order: 5; margin-left: auto; align-self: center; font-variant-numeric: tabular-nums; font-size: .9rem; color: var(--muted-foreground); border: 1px solid var(--line); background: var(--surface); padding: .15rem .6rem; border-radius: 999px; white-space: nowrap; }
 .daytotal b { font-family: var(--display); color: var(--a); }
 .events { list-style: none; margin: 0; padding: 1rem 1.5rem 1.25rem; display: grid; }
 .ev { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; padding-block: .85rem; border-bottom: 1px dashed var(--line); }
 .ev:last-child { border-bottom: 0; }
 .time { font-family: var(--display); font-weight: 700; color: var(--a); font-variant-numeric: tabular-nums; font-size: 1rem; padding-top: .15rem; }
 .ev h3 { font-family: var(--body); font-weight: 700; font-size: 1.15rem; margin: 0 0 .15rem; line-height: 1.25; }
-.ev p { margin: 0; color: var(--muted); }
-.ev.opt h3::after { content: "opcional"; margin-left: .6rem; font-family: var(--display); font-weight: 500; font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--muted); color: var(--muted); padding: .1rem .35rem; vertical-align: middle; }
-.ev.new h3::after { content: "nuevo"; margin-left: .6rem; font-family: var(--display); font-weight: 500; font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--papyrus); color: var(--papyrus); padding: .1rem .35rem; vertical-align: middle; }
+.ev p { margin: 0; color: var(--muted-foreground); }
+.ev.opt h3::after { content: "opcional"; margin-left: .6rem; font-family: var(--body); font-weight: 700; font-weight: 500; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--muted-foreground); color: var(--muted-foreground); padding: .1rem .35rem; vertical-align: middle; }
+.ev.new h3::after { content: "nuevo"; margin-left: .6rem; font-family: var(--body); font-weight: 700; font-weight: 500; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--papyrus); color: var(--papyrus); padding: .1rem .35rem; vertical-align: middle; }
 
 /* Mapas */
 .mapbox { padding: 1rem 1.5rem 0; }
 .mapbox figure { margin: 0; border: 1px solid var(--line); background: var(--bg); }
-.mapbox figcaption { font-family: var(--display); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--a); font-weight: 700; padding: .6rem .8rem; border-bottom: 1px solid var(--line); background: var(--surface); }
+.mapbox figcaption { font-family: var(--body); font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--a); font-weight: 700; padding: .6rem .8rem; border-bottom: 1px solid var(--line); background: var(--surface); }
 .msvg { display: block; width: 100%; height: auto; max-width: 100%; color: var(--a); }
 .msvg text { font-family: var(--body); font-size: 18px; fill: var(--fg); paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
 .msvg text.num { fill: var(--bg); stroke: none; font-weight: 700; font-size: 15px; text-anchor: middle; }
-.msvg text.geo { fill: var(--muted); font-style: italic; font-size: 16px; }
-.msvg text.rl { fill: var(--muted); font-size: 14px; }
+.msvg text.geo { fill: var(--muted-foreground); font-style: italic; font-size: 16px; }
+.msvg text.rl { fill: var(--muted-foreground); font-size: 14px; }
 .msvg text.leg { fill: var(--a); font-weight: 700; font-size: 15px; text-anchor: middle; }
 .mleg { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; padding: .8rem; background: var(--surface); border-top: 1px solid var(--line); font-size: .92rem; }
-.mleg h4 { font-family: var(--display); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4rem; }
+.mleg h4 { font-family: var(--body); font-weight: 700; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-foreground); margin: 0 0 .4rem; }
 .sw { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .35rem 1rem; }
 .sw li { display: flex; align-items: center; gap: .5rem; }
-.symleg summary { cursor: pointer; font-family: var(--display); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); min-height: 2.5rem; display: flex; align-items: center; }
+.symleg summary { cursor: pointer; font-family: var(--body); font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-foreground); min-height: 2.5rem; display: flex; align-items: center; }
 .symleg[open] summary { margin-bottom: .4rem; }
 .sw svg { flex: none; width: 30px; height: 16px; overflow: visible; }
 .dist { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -167,7 +158,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .dist tr:last-child td { border-bottom: 0; }
 .dist tfoot td, .dist .tot td { font-weight: 700; color: var(--a); }
 .nb { display: inline-block; min-width: 1.3rem; height: 1.3rem; line-height: 1.3rem; border-radius: 50%; text-align: center; background: var(--a); color: var(--bg); font-size: .78rem; font-weight: 700; margin-inline: .1rem; }
-.mnote { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .85rem; }
+.mnote { grid-column: 1 / -1; margin: 0; color: var(--muted-foreground); font-size: .85rem; }
 
 /* Costes y opciones */
 .chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .4rem; }
@@ -175,17 +166,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .chip.act { --k: var(--gold); }
 .chip.trans { --k: var(--lapis); }
 .chip.food { --k: var(--papyrus); }
-.chip.note { --k: var(--muted); font-style: italic; }
+.chip.note { --k: var(--muted-foreground); font-style: italic; }
 .sum { margin-top: .5rem; padding: .75rem 1rem; background: color-mix(in srgb, var(--a) 10%, var(--surface)); border: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem 1rem; font-variant-numeric: tabular-nums; }
 .sum div { display: grid; }
-.sum small { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+.sum small { color: var(--muted-foreground); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
 .sum b { font-family: var(--display); font-size: 1.1rem; }
 .sum .tot b { color: var(--a); }
-.sum p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .85rem; }
+.sum p { grid-column: 1 / -1; margin: 0; color: var(--muted-foreground); font-size: .85rem; }
 .opts { padding: .25rem 1.5rem 1.25rem; }
 .tabs { display: flex; gap: .25rem; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
-.tab { flex: none; min-height: 2.75rem; padding: .5rem .9rem; font-family: var(--display); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; cursor: pointer; }
+.tab { flex: none; min-height: 2.75rem; padding: .5rem .9rem; font-family: var(--body); font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-foreground); background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; cursor: pointer; }
 .tab:hover { color: var(--fg); }
 .tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--k); }
 .tab.trans { --k: var(--lapis); } .tab.tick { --k: var(--gold); } .tab.food { --k: var(--papyrus); } .tab.sleep { --k: var(--nile); }
@@ -195,29 +186,29 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .opt li { font-size: .95rem; line-height: 1.4; border: 1px solid var(--line); border-left: 4px solid var(--k); background: var(--bg); padding: .65rem .8rem; min-width: 0; }
 .opt li b { font-weight: 700; }
 .opt .pr { display: inline-block; font-variant-numeric: tabular-nums; font-size: .82rem; border: 1px solid var(--k); padding: 0 .4rem; margin-left: .3rem; white-space: nowrap; }
-.opt li span.t { display: block; color: var(--muted); }
+.opt li span.t { display: block; color: var(--muted-foreground); }
 
 /* Presupuesto */
 .budget { padding-block: 1rem 2.5rem; scroll-margin-top: 4.5rem; }
 .budget h2 { font-family: var(--display); font-size: 1.5rem; margin: 0 0 .25rem; }
-.sub { color: var(--muted); margin: 0 0 1rem; max-width: 62ch; }
+.sub { color: var(--muted-foreground); margin: 0 0 1rem; max-width: 62ch; }
 .tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); }
 .budget table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .budget th, .budget td { padding: .6rem .9rem; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .budget th:first-child, .budget td:first-child { text-align: left; }
-.budget th { font-family: var(--display); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.budget th { font-family: var(--body); font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-foreground); }
 .budget tfoot td { font-family: var(--display); font-weight: 700; border-bottom: 0; background: color-mix(in srgb, var(--gold) 14%, var(--surface)); }
 .bar { display: flex; height: 1.1rem; margin: 1rem 0 .4rem; border: 1px solid var(--line); }
 .bar span { display: block; min-width: 0; }
 .bar .act { background: var(--gold); } .bar .trans { background: var(--lapis); } .bar .food { background: var(--papyrus); } .bar .lodge { background: var(--nile); }
 .opt.sleep { --k: var(--nile); }
 
-.budget .bh { font-family: var(--display); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 1.75rem 0 .6rem; }
+.budget .bh { font-family: var(--body); font-weight: 700; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-foreground); margin: 1.75rem 0 .6rem; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .75rem; }
 .tile { background: var(--surface); border: 1px solid var(--line); padding: .8rem 1rem; display: grid; gap: .1rem; min-width: 0; }
-.tile small { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.tile small { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-foreground); }
 .tile b { font-family: var(--display); font-size: 1.7rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.tile span { color: var(--muted); font-size: .85rem; }
+.tile span { color: var(--muted-foreground); font-size: .85rem; }
 .tile.main { border-top: 4px solid var(--terra); }
 .bar { height: 1.5rem; margin: 0 0 .9rem; }
 .bar .flight, .bleg .flight i { background: var(--terra); }
@@ -226,7 +217,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .bleg i { flex: none; width: .8rem; height: .8rem; align-self: center; }
 .bleg .act i { background: var(--gold); } .bleg .trans i { background: var(--lapis); } .bleg .food i { background: var(--papyrus); } .bleg .lodge i { background: var(--nile); }
 .bleg b { margin-left: auto; }
-.bleg span { color: var(--muted); font-size: .9rem; min-width: 2.6rem; text-align: right; }
+.bleg span { color: var(--muted-foreground); font-size: .9rem; min-width: 2.6rem; text-align: right; }
 .budget table { min-width: 40rem; }
 .budget th, .budget td { padding: .55rem .9rem; }
 .budget tbody th, .budget tfoot th { font-family: var(--body); font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--fg); font-weight: 500; text-align: left; position: sticky; left: 0; background: var(--surface); }
@@ -235,19 +226,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .budget th[data-k="act"] { --kc: var(--gold); } .budget th[data-k="trans"] { --kc: var(--lapis); } .budget th[data-k="food"] { --kc: var(--papyrus); } .budget th[data-k="lodge"] { --kc: var(--nile); }
 .budget tbody tr:nth-child(even) td, .budget tbody tr:nth-child(even) th { background: color-mix(in srgb, var(--gold) 5%, var(--surface)); }
 .budget td b { font-family: var(--display); }
-.budget .dim0 { color: var(--muted); font-size: .9rem; }
+.budget .dim0 { color: var(--muted-foreground); font-size: .9rem; }
 .mini { display: flex; height: .7rem; width: 7rem; margin-left: auto; background: var(--line); }
 .mini span { display: block; }
 .mini .act { background: var(--gold); } .mini .trans { background: var(--lapis); } .mini .food { background: var(--papyrus); } .mini .lodge { background: var(--nile); }
 .budget tfoot td, .budget tfoot th { font-family: var(--display); font-weight: 700; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--gold) 14%, var(--surface)); }
 .budget tfoot th { font-family: var(--display); font-weight: 700; }
 .budget tfoot .fl td, .budget tfoot .fl th { background: var(--surface); font-weight: 500; }
-.budget tfoot .fl td:nth-child(2) { text-align: left; color: var(--muted); font-family: var(--body); font-weight: 400; }
+.budget tfoot .fl td:nth-child(2) { text-align: left; color: var(--muted-foreground); font-family: var(--body); font-weight: 400; }
 .budget tfoot .grand td, .budget tfoot .grand th { background: var(--ink); color: var(--bg); font-size: 1.05rem; border-bottom: 0; }
 .bnotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; margin-top: 1.5rem; }
 .bnotes > div { background: var(--surface); border: 1px solid var(--line); padding: 1rem 1.25rem; min-width: 0; }
 .bnotes h3 { font-family: var(--display); font-size: 1rem; margin: 0 0 .5rem; color: var(--terra); }
-.bnotes ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .45rem; color: var(--muted); font-size: .97rem; }
+.bnotes ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .45rem; color: var(--muted-foreground); font-size: .97rem; }
 .bnotes li::marker { color: var(--gold); }
 .budget td:last-child, .budget thead th:last-child { position: sticky; right: 0; background: var(--surface); box-shadow: -1px 0 0 var(--line); }
 .budget tbody tr:nth-child(even) td:last-child { background: color-mix(in srgb, var(--gold) 5%, var(--surface)); }
@@ -272,7 +263,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .pop .pb { padding: .75rem .9rem .9rem; position: relative; }
 .pop h5 { margin: 0 1.6rem .3rem 0; font-family: var(--display); font-size: .95rem; line-height: 1.25; }
 .pop p { margin: 0; font-size: .95rem; line-height: 1.4; color: var(--fg); }
-.pop small { display: block; margin-top: .5rem; color: var(--muted); font-size: .72rem; line-height: 1.3; }
+.pop small { display: block; margin-top: .5rem; color: var(--muted-foreground); font-size: .72rem; line-height: 1.3; }
 .pclose { display: none; position: absolute; top: .35rem; right: .35rem; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 50%; background: transparent; color: var(--fg); font-size: 1.5rem; line-height: 1; cursor: pointer; }
 .pop.pinned .pclose { display: block; }
 @media (max-width: 640px) {
@@ -291,7 +282,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .notes li::marker { color: var(--gold); }
 .notes .full { grid-column: 1 / -1; }
 .warn { border-left: 5px solid var(--terra); padding: .75rem 1rem; background: color-mix(in srgb, var(--terra) 10%, var(--surface)); }
-footer { text-align: center; padding-block: 1.5rem; color: var(--muted); font-size: .9rem; }
+footer { text-align: center; padding-block: 1.5rem; color: var(--muted-foreground); font-size: .9rem; }
 
 @media (max-width: 760px) {
   .sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -305,67 +296,329 @@ footer { text-align: center; padding-block: 1.5rem; color: var(--muted); font-si
   .events { padding: .5rem 1rem 1rem; }
   .opts { padding: .25rem 1rem 1.25rem; }
 }
-}
 html { scroll-padding-top: 4.5rem; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
   .day, .budget, .notes { scroll-snap-align: start; }
 }
-.nextday { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: 0; padding: .9rem 1.5rem; border-top: 1px solid var(--line); background: color-mix(in srgb, var(--a) 8%, var(--surface)); color: var(--fg); text-decoration: none; font-family: var(--display); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; min-height: 3rem; }
+.nextday { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: 0; padding: .9rem 1.5rem; border-top: 1px solid var(--line); background: color-mix(in srgb, var(--a) 8%, var(--surface)); color: var(--fg); text-decoration: none; font-family: var(--body); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; min-height: 3rem; }
 .nextday:hover { background: color-mix(in srgb, var(--a) 16%, var(--surface)); }
 .nextday span:last-child { color: var(--a); font-size: 1.2rem; }
 @media (max-width: 640px) { .nextday { padding-inline: 1rem; } }
+
+/* ============================================================
+   Rediseño «cuaderno de ruta»: lienzo blanco, líneas de 1 px,
+   radio de 4 px, sin sombras (salvo capas flotantes).
+   Un color de acción (terracota) y uno de navegación (Nilo).
+   ============================================================ */
+html { scroll-padding-top: 7.5rem; scroll-snap-type: none !important; }
+body { font-size: 17px; line-height: 1.55; font-variant-numeric: lining-nums tabular-nums; padding-bottom: 0; }
+h1, h2, h3, h4, h5, .num, .nav a b, .tile b, .big { font-family: var(--display); font-weight: 500; letter-spacing: 0; }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: var(--radius); }
+.mut { color: var(--muted-foreground); }
+.sec { padding-block: 2.5rem 0; scroll-margin-top: 4.5rem; }
+.sec h2, .itin h2 { font-size: clamp(1.6rem, 3vw, 2rem); line-height: 1.2; margin: 0 0 1rem; }
+.lab { display: block; font-family: var(--body); font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-foreground); margin-bottom: .35rem; }
+
+/* Botones */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .5rem 1.1rem; border: 1px solid transparent; border-radius: var(--radius); font: 700 1rem/1.2 var(--body); text-decoration: none; cursor: pointer; }
+.btn-p { background: var(--primary); color: var(--primary-foreground); }
+.btn-p:hover { background: var(--primary-hover); }
+.btn-o { background: transparent; color: var(--foreground); border-color: var(--input); }
+.btn-o:hover { border-color: var(--nile); color: var(--nile); }
+
+/* Barra superior */
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--background); border-bottom: 1px solid var(--border); }
+.topbar .wrap { display: flex; align-items: center; gap: 1rem; min-height: 3.5rem; }
+.brand { font-family: var(--display); font-size: 1.35rem; font-weight: 500; text-decoration: none; margin-right: .5rem; white-space: nowrap; }
+.toplinks { display: flex; gap: .25rem; flex: 1; min-width: 0; }
+.toplinks a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .85rem; border-bottom: 2px solid transparent; text-decoration: none; font-weight: 500; color: var(--muted-foreground); }
+.toplinks a:hover { color: var(--foreground); }
+.toplinks a[aria-current="true"] { color: var(--nile); border-bottom-color: var(--nile); font-weight: 700; }
+.topbar .pick { border-radius: var(--radius); border-color: var(--input); background: var(--background); }
+.pick button { min-height: 2.75rem; min-width: 2.75rem; padding: 0 .9rem; font: 700 .95rem var(--body); color: var(--foreground); }
+.pick button + button { border-left: 1px solid var(--input); }
+.pick button[aria-pressed="true"] { background: var(--wash); color: var(--nile); box-shadow: inset 0 -3px 0 var(--nile); }
+.pick button[aria-pressed="true"]::before { content: "✓ "; }
+.pick .long { display: none; }
+@media (min-width: 1100px) { .pick .long { display: inline; } }
+.theme-btn { border-radius: var(--radius); border-color: var(--input); background: var(--background); width: 2.75rem; height: 2.75rem; }
+.theme-btn:hover { border-color: var(--nile); color: var(--nile); }
+
+/* Cabecera */
+.hero { background: var(--background); border-bottom: 1px solid var(--border); margin-top: 0; padding-top: 0; }
+.hero .wrap { padding-block: 3rem 0; }
+.eyebrow { font: 700 .85rem var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--nile); margin: 0 0 .75rem; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.25rem); font-weight: 500; line-height: 1.05; margin: 0 0 1rem; }
+.lede { max-width: 58ch; color: var(--foreground); font-size: 1.2rem; margin: 0 0 1.5rem; }
+#countdown { display: inline-block; margin-right: .5rem; font-weight: 700; color: var(--primary); }
+#countdown:empty { display: none; }
+.cta { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0 0 2rem; }
+.scene { display: block; width: 100%; height: auto; margin: 0; }
+
+/* Estado */
+.estado { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 1rem; padding-top: 2rem; }
+.st { border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.25rem; background: var(--card); min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.st.next { border-color: var(--primary); }
+.st h3 { font-size: 1.45rem; line-height: 1.2; margin: 0 0 .35rem; }
+.st p { margin: 0 0 .9rem; }
+.st .btn { margin-top: auto; }
+.st .big { font-size: 2.6rem; line-height: 1.1; }
+.st .big .of { font-size: 1.3rem; color: var(--muted-foreground); }
+@media (max-width: 860px) { .estado { grid-template-columns: 1fr; } }
+
+/* Comparador */
+.compare { padding-top: 2.5rem; }
+.compare h2 { font-size: clamp(1.6rem, 3vw, 2rem); margin: 0 0 1rem; }
+.compare table { font-size: 1rem; border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.compare th, .compare td { border: 0; border-bottom: 1px solid var(--border); background: var(--card); padding: .7rem .9rem; }
+.compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: 0; }
+.compare tbody th { font-weight: 700; color: var(--muted-foreground); width: 20%; }
+.compare thead td { background: var(--card); border-bottom: 1px solid var(--border); }
+.compare thead th { background: var(--card); border-bottom: 1px solid var(--border); }
+.compare thead button { min-height: 3.5rem; border-top: 0; border-bottom: 3px solid transparent; font: 500 1.25rem var(--display); color: var(--foreground); padding: .6rem .9rem; }
+.compare thead button[aria-pressed="true"] { background: var(--wash); border-bottom-color: var(--nile); color: var(--nile); }
+.compare thead button[aria-pressed="true"]::before { content: "✓ "; font-family: var(--body); font-weight: 700; }
+.compare .on { background: color-mix(in srgb, var(--wash) 45%, var(--card)); }
+.compare tbody tr:last-child td { font-weight: 700; }
+.compare tbody tr:last-child td b { font-family: var(--display); font-size: 1.35rem; font-weight: 500; }
+
+/* Reservas */
+.aviso { display: flex; gap: .75rem; align-items: flex-start; padding: .9rem 1.1rem; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: var(--radius); background: var(--muted); margin: 0 0 1rem; }
+.aviso svg { flex: none; margin-top: .15rem; color: var(--primary); }
+.aviso p { margin: 0; max-width: 72ch; }
+.resv { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--card); }
+.resv li { border-bottom: 1px solid var(--border); }
+.resv li:last-child { border-bottom: 0; }
+.resv label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .9rem; min-height: 3.5rem; padding: .7rem 1rem; cursor: pointer; }
+.resv label:hover { background: var(--muted); }
+.resv input { width: 1.4rem; height: 1.4rem; accent-color: var(--nile); margin: 0; }
+.resv b { display: block; font-weight: 700; }
+.resv .det { display: block; color: var(--muted-foreground); font-size: .95rem; }
+.resv .tag { font-size: .85rem; font-weight: 700; border: 1px solid var(--input); border-radius: var(--radius); padding: .15rem .55rem; color: var(--muted-foreground); white-space: nowrap; }
+.resv input:checked ~ .tag { border-color: var(--nile); background: var(--wash); color: var(--nile); }
+.resv input:checked ~ .tag::before { content: "✓ "; }
+.resv input:checked + span b { text-decoration: line-through; text-decoration-thickness: 1px; }
+@media (max-width: 560px) { .resv label { grid-template-columns: auto minmax(0, 1fr); } .resv .tag { grid-column: 2; justify-self: start; } }
+
+/* Itinerario */
+.itin { padding-top: 3.5rem; }
+.itin .intro { color: var(--muted-foreground); margin: 0 0 1.25rem; max-width: 70ch; }
+.nav { top: calc(3.5rem + env(safe-area-inset-top, 0px)); background: var(--background); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); z-index: 15; }
+.nav .wrap { display: block; }
+.nav ul { padding: .5rem 0; gap: .4rem; justify-content: flex-start; }
+.nav li { flex: 1 1 0; min-width: 3.4rem; max-width: 7rem; }
+.nav a { flex: 1; position: relative; border: 1px solid var(--border); border-radius: var(--radius); background: var(--background); min-height: 3.25rem; padding: .3rem .4rem; gap: .05rem; }
+.nav a:not(.txt)::after { display: none; }
+.nav a b { font-size: 1.25rem; line-height: 1.1; }
+.nav a span { font-size: .75rem; font-weight: 700; letter-spacing: .08em; color: var(--muted-foreground); }
+.nav a:hover { background: var(--muted); }
+.nav a[aria-current="true"] { background: var(--wash); border-color: var(--nile); color: var(--nile); box-shadow: inset 0 -3px 0 var(--nile); }
+.nav a[aria-current="true"] span { color: var(--nile); opacity: 1; }
+.nav .mk { font-style: normal; font-size: .72rem; font-weight: 700; line-height: 1; background: var(--gold); color: #1F1A14; padding: .15rem .35rem; border-radius: 2px; margin-top: .15rem; }
+.progress { height: 2px; background: var(--border); }
+.progress span { background: var(--primary); }
+
+.days { padding-block: 1.5rem 3rem; gap: 2rem; }
+.day { --a: var(--nile); background: var(--card); border: 1px solid var(--border); border-top: 1px solid var(--border); border-radius: var(--radius); box-shadow: none; scroll-margin-top: 8rem; }
+.date { background: var(--muted); border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; gap: .15rem 1rem; align-items: center; }
+.num { font-size: 3rem; font-weight: 500; color: var(--foreground); }
+.dow { font: 700 .85rem var(--body); letter-spacing: .1em; color: var(--nile); }
+.place { font-size: 1.05rem; color: var(--foreground); font-weight: 500; }
+.badge { font: 700 .8rem var(--body); letter-spacing: .04em; text-transform: none; background: var(--gold); color: #1F1A14; padding: .2rem .55rem; border-radius: 2px; }
+.daytotal { border-radius: var(--radius); border-color: var(--input); background: var(--card); color: var(--muted-foreground); font-size: .95rem; padding: .25rem .7rem; }
+.daytotal b { font-family: var(--display); font-weight: 500; font-size: 1.1rem; color: var(--foreground); }
+.time { font: 500 1.15rem var(--display); color: var(--nile); }
+.ev { border-bottom: 1px solid var(--border); }
+.ev h3 { font: 700 1.15rem/1.25 var(--body); }
+.ev.opt h3::after, .ev.new h3::after { font: 700 .75rem var(--body); letter-spacing: .04em; text-transform: none; border-radius: 2px; border-color: var(--input); color: var(--muted-foreground); padding: .1rem .4rem; }
+.ev.new h3::after { border-color: var(--nile); color: var(--nile); }
+.evimg { border-radius: var(--radius); border-color: var(--border); background: var(--muted); }
+.why { color: var(--nile); text-decoration-style: solid; }
+.mapbox figure { border-radius: var(--radius); overflow: hidden; border-color: var(--border); background: var(--background); }
+.mapbox figcaption { font: 700 .8rem var(--body); letter-spacing: .1em; color: var(--nile); background: var(--muted); }
+.msvg { color: var(--nile); }
+.msvg text.leg { fill: var(--nile); }
+.nb { background: var(--nile); color: var(--background); }
+.dist tfoot td, .dist .tot td { color: var(--nile); }
+.mleg { background: var(--card); }
+.mleg h4 { font: 700 .8rem var(--body); letter-spacing: .1em; }
+.sum { background: var(--muted); border-color: var(--border); border-radius: var(--radius); }
+.sum b { font-weight: 500; font-size: 1.2rem; }
+.sum .tot b { color: var(--foreground); }
+.chip { border-radius: var(--radius); border-color: var(--border); background: var(--muted); color: var(--foreground); }
+.chip.act, .chip.trans, .chip.food { --k: var(--border); }
+.tabs { border-bottom-color: var(--border); }
+.tab { font: 700 .9rem var(--body); letter-spacing: .06em; min-height: 2.75rem; }
+.tab[aria-selected="true"] { color: var(--nile); border-bottom-color: var(--nile); }
+.tab.trans, .tab.tick, .tab.food, .tab.sleep, .opt.trans, .opt.tick, .opt.food, .opt.sleep { --k: var(--nile); }
+.opt li { border: 1px solid var(--border); border-left: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+.opt .pr { border-color: var(--input); border-radius: 2px; color: var(--foreground); }
+.nextday { background: var(--muted); border-top: 1px solid var(--border); min-height: 3rem; }
+.nextday:hover { background: var(--wash); }
+.nextday span:last-child { color: var(--nile); }
+.pop { border-radius: var(--radius); box-shadow: 0 12px 32px -8px rgba(0,0,0,.35); background: var(--card); border-color: var(--input); }
+
+/* Presupuesto */
+.budget { padding-block: 3rem 1rem; scroll-margin-top: 4.5rem; }
+.budget h2 { font-size: clamp(1.6rem, 3vw, 2rem); }
+.tile { border-radius: var(--radius); background: var(--card); border-color: var(--border); }
+.tile small { font: 700 .8rem var(--body); letter-spacing: .1em; }
+.tile b { font-weight: 500; }
+.tile.main { border-top: 1px solid var(--primary); border-color: var(--primary); }
+.tablewrap { border-radius: var(--radius); border-color: var(--border); background: var(--card); }
+.budget th { font: 700 .8rem var(--body); letter-spacing: .08em; }
+.budget tfoot td { background: var(--muted); font-family: var(--display); font-weight: 500; font-size: 1.15rem; }
+.budget td:last-child, .budget thead th:last-child { box-shadow: none; border-left: 1px solid var(--border); }
+.bar { border-radius: var(--radius); overflow: hidden; border-color: var(--border); }
+.bar .act, .bleg .act i, .mini .act { background: var(--gold); }
+.bar .trans, .bleg .trans i, .mini .trans { background: var(--nile); }
+.bar .food, .bleg .food i, .mini .food { background: var(--foreground); }
+.bar .lodge, .bleg .lodge i, .mini .lodge { background: var(--input); }
+.bar .flight, .bleg .flight i { background: var(--primary); }
+.budget th[data-k="trans"] { --kc: var(--nile); } .budget th[data-k="food"] { --kc: var(--foreground); } .budget th[data-k="lodge"] { --kc: var(--input); }
+.budget .bh { font: 700 .8rem var(--body); }
+.ev .pend { display: flex; gap: .6rem; align-items: flex-start; margin: .6rem 0 0; padding: .6rem .8rem; border: 1px solid var(--primary); border-radius: var(--radius); background: var(--card); font-size: .95rem; color: var(--foreground); }
+.ev .pend b { color: var(--primary); }
+.bnotes > div { border-radius: var(--radius); background: var(--card); border-color: var(--border); }
+.bnotes h3 { color: var(--foreground); font-size: 1.2rem; }
+.bnotes li::marker, .notes li::marker { color: var(--nile); }
+
+/* Notas */
+.notes { background: var(--muted); border-top: 1px solid var(--border); margin-top: 2rem; scroll-margin-top: 4.5rem; }
+.notes h2 { color: var(--foreground); font-size: 1.5rem; }
+.warn { border-left-width: 4px; border-radius: var(--radius); background: var(--card); }
+footer { color: var(--muted-foreground); padding-block: 1.5rem 2rem; }
+
+/* Barra inferior (móvil) */
+.tabbar { display: none; }
+@media (max-width: 760px) {
+  body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px)); }
+  .toplinks { display: none; }
+  .brand { flex: 1; font-size: 1.2rem; }
+  .topbar .wrap { gap: .5rem; }
+  .hero .wrap { padding-block: 2rem 0; }
+  .lede { font-size: 1.1rem; }
+  .cta .btn { flex: 1 1 100%; }
+  .nav { top: calc(3.5rem + env(safe-area-inset-top, 0px)); }
+  .nav ul { gap: .3rem; }
+  .nav li { min-width: 2.75rem; }
+  .nav a b { font-size: 1.1rem; }
+  .compare table { font-size: .9rem; }
+  .compare thead button { font-size: 1.05rem; padding: .5rem; }
+  .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--background); border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; min-height: 3.5rem; font-size: .8rem; font-weight: 700; text-decoration: none; color: var(--muted-foreground); }
+  .tabbar a[aria-current="true"] { color: var(--nile); box-shadow: inset 0 3px 0 var(--nile); }
+  .pop { bottom: calc(env(safe-area-inset-bottom, 0px) + 4.75rem); }
+}
+@media print { .topbar, .nav, .tabbar { display: none; } }
 </style>
 </head>
 <body>
 
-<header class="hero" id="top">
+<header class="topbar">
   <div class="wrap">
-    <p class="eyebrow">Jueves 25 – Miércoles 31 de marzo</p>
-    <h1>Egipto: de El Cairo a Luxor</h1>
-    <p class="lede">Dos opciones para siete días, ambas con Alejandría, dos días en Luxor y un vuelo en globo al amanecer. La A duerme una noche en Fayún; la B cambia Fayún por Asuán.</p>
-    <svg class="scene" viewBox="0 0 900 190" role="img" aria-label="Dunas, tres pirámides y el Nilo al atardecer" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="640" cy="70" r="38" fill="var(--gold)" opacity=".85"/>
-      <path d="M0 150 Q120 105 260 140 T520 130 T900 120 V190 H0Z" fill="var(--dune-a)"/>
-      <polygon points="300,138 380,48 460,138" fill="var(--pyr)"/>
-      <polygon points="380,48 460,138 380,138" fill="var(--dune-b)" opacity=".55"/>
-      <polygon points="440,138 492,78 544,138" fill="var(--pyr)"/>
-      <polygon points="230,140 266,100 302,140" fill="var(--pyr)"/>
-      <path d="M0 165 Q150 135 330 160 T660 158 T900 150 V190 H0Z" fill="var(--dune-b)"/>
-      <path d="M0 178 Q75 170 150 178 T300 178 T450 178 T600 178 T750 178 T900 178 V190 H0Z" fill="var(--water)"/>
-    </svg>
+    <a class="brand" href="#top">Egipto · 2027</a>
+    <nav class="toplinks" aria-label="Principal">
+      <a href="#top" aria-current="true">Inicio</a>
+      <a href="#itinerario">Itinerario</a>
+      <a href="#presupuesto">Presupuesto</a>
+      <a href="#notas">Notas</a>
+    </nav>
+    <div class="pick" role="group" aria-label="Opción de itinerario">
+      <button type="button" data-pick="a" aria-pressed="true" title="Opción A: con Fayún">Opción A<span class="long"> · con Fayún</span></button>
+      <button type="button" data-pick="b" aria-pressed="false" title="Opción B: con Asuán">Opción B<span class="long"> · con Asuán</span></button>
+    </div>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="Cambiar a modo nocturno" title="Cambiar a modo nocturno">
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
+    </button>
   </div>
 </header>
 
-<nav class="nav" aria-label="Días del viaje">
+<header class="hero" id="top">
   <div class="wrap">
-    <ul id="navList">
-      <li><a href="#jue25" data-date="25" style="--z: var(--nile)"><b>25</b><span>Jue</span></a></li>
-      <li><a href="#vie26" data-date="26" style="--z: var(--gold)"><b>26</b><span>Vie</span></a></li>
-      <li><a href="#sab27a" data-date="27" style="--z: var(--lapis)"><b>27</b><span>Sáb</span></a></li>
-      <li><a href="#dom28a" data-date="28" style="--z: var(--papyrus)"><b>28</b><span>Dom</span></a></li>
-      <li><a href="#lun29a" data-date="29" style="--z: var(--terra)"><b>29</b><span>Lun</span></a></li>
-      <li><a href="#mar30" data-date="30" style="--z: var(--terra)"><b>30</b><span>Mar</span></a></li>
-      <li><a href="#mie31a" data-date="31" style="--z: var(--terra)"><b>31</b><span>Mié</span></a></li>
-      <li class="sep" aria-hidden="true"></li>
-      <li><a class="txt" href="#presupuesto">Presupuesto</a></li>
-      <li><a class="txt" href="#notas">Notas</a></li>
-    </ul>
-    <div class="pick" role="group" aria-label="Opción de itinerario">
-      <button type="button" data-pick="a" aria-pressed="true" title="Opción A: con Fayún">A</button>
-      <button type="button" data-pick="b" aria-pressed="false" title="Opción B: con Asuán">B</button>
-    </div>
-    <button type="button" class="theme-btn" id="themeBtn" aria-label="Cambiar a modo nocturno" title="Cambiar a modo nocturno">
-      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
-      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g></svg>
-    </button>
-  </div>
-  <div class="progress" aria-hidden="true"><span id="navProg"></span></div>
-</nav>
+    <p class="eyebrow">25–31 de marzo de 2027 · dos viajeros</p>
+    <h1>Egipto en siete días</h1>
+    <p class="lede"><span id="countdown"></span>Siete días entre El Cairo, Alejandría y Luxor, con el globo al amanecer el martes 30. Solo hay que decidir si la quinta parada es Fayún o Asuán.</p>
+    <p class="cta"><a class="btn btn-p" href="#itinerario">Ver itinerario <span aria-hidden="true">→</span></a><a class="btn btn-o" href="#opciones">Comparar opciones</a></p>
+    <svg viewBox="0 0 1200 340" class="scene" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Sol sobre las pirámides de Giza, una faluca de velas terracota navegando por el Nilo, palmeras y globos aerostáticos al amanecer" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g>
+    <circle cx="168" cy="132" r="62" style="fill:var(--primary,#B5421B)"/>
+    <path d="M60 132 H96 M240 132 H276 M168 40 V56 M104 68 l10 10 M232 68 l-10 10" style="stroke:var(--primary,#B5421B)" stroke-width="2"/>
+  </g>
+  <g style="stroke:var(--nile,#0E6B78);fill:var(--wash,#E3F0F1)" stroke-width="1.5">
+    <path d="M236 262 L296 196 L356 262 Z"/>
+    <path d="M372 262 L528 78 L684 262 Z"/>
+    <path d="M628 262 L742 140 L856 262 Z"/>
+  </g>
+  <g style="stroke:var(--nile,#0E6B78)" stroke-width="1" opacity="0.6">
+    <path d="M528 78 L528 262 M742 140 L742 262 M296 196 L296 262"/>
+    <path d="M492 120 H564 M458 160 H598 M424 200 H632 M398 232 H658 M706 180 H778 M676 216 H808 M272 224 H320"/>
+  </g>
+  <g style="stroke:var(--nile,#0E6B78)" stroke-width="1.25">
+    <path d="M0 262 H1200"/>
+    <path d="M40 276 C120 262 200 262 280 276 M380 282 C450 270 520 270 590 282 M700 278 C760 268 830 268 900 278 M20 292 h70 M120 288 h120 M300 296 h90 M440 292 h60 M820 290 h110 M960 284 h80"/>
+  </g>
+  <g style="stroke:var(--nile,#0E6B78)" stroke-width="1.25">
+    <path d="M0 308 H1200 M70 322 h90 M210 316 h60 M300 328 h110 M470 318 h50 M560 326 h130 M730 314 h80 M860 328 h60 M980 318 h110 M1120 326 h60"/>
+  </g>
+  <g>
+    <path d="M920 268 L1120 268 C1110 290 1090 302 1060 302 L968 302 C938 300 926 288 920 268 Z" style="fill:var(--nile,#0E6B78)"/>
+    <path d="M944 284 H1096" style="stroke:var(--background,#FFFFFF)" stroke-width="1.5"/>
+    <path d="M1010 266 L1010 108" style="stroke:var(--foreground,#1F1A14)" stroke-width="2"/>
+    <path d="M1012 116 C1060 156 1086 214 1096 266 L1012 266 Z" style="fill:var(--primary,#B5421B)"/>
+    <path d="M1008 150 C970 180 954 224 950 266 L1008 266 Z" style="fill:var(--primary,#B5421B)"/>
+    <path d="M1020 160 L1056 172 M1020 196 L1076 206 M1020 232 L1086 238 M994 184 L1008 180 M984 214 L1008 210 M972 244 L1008 240" style="stroke:var(--background,#FFFFFF)" stroke-width="1.5" opacity="0.8"/>
+    <path d="M1010 108 l22 6 l-22 6" style="stroke:var(--primary,#B5421B)" stroke-width="1.5"/>
+  </g>
+  <g style="stroke:var(--foreground,#1F1A14)" stroke-width="1.5">
+    <path d="M1148 262 C1154 226 1152 196 1144 168"/>
+    <path d="M1144 168 C1126 160 1110 166 1100 180 M1144 168 C1132 150 1112 148 1098 154 M1144 168 C1146 150 1158 138 1176 136 M1144 168 C1162 156 1182 160 1192 174 M1144 168 C1158 170 1170 180 1174 194"/>
+    <path d="M1092 262 C1096 232 1094 212 1088 192"/>
+    <path d="M1088 192 C1074 188 1062 194 1056 206 M1088 192 C1080 178 1064 176 1052 182 M1088 192 C1090 178 1100 170 1114 170 M1088 192 C1102 186 1116 192 1120 204"/>
+  </g>
+  <g>
+    <path d="M860 36 C896 36 912 68 902 96 C896 112 884 120 878 128 L842 128 C836 120 824 112 818 96 C808 68 824 36 860 36 Z" style="fill:var(--primary,#B5421B)"/>
+    <path d="M860 36 C846 56 846 104 852 128 M860 36 C874 56 874 104 868 128" style="stroke:var(--background,#FFFFFF)" stroke-width="1.5" opacity="0.85"/>
+    <path d="M846 128 L852 142 M874 128 L868 142 M850 142 H870 V152 H850 Z" style="stroke:var(--foreground,#1F1A14)" stroke-width="1.5"/>
+  </g>
+  <g>
+    <path d="M1090 24 C1112 24 1122 44 1116 62 C1112 72 1106 76 1102 82 L1078 82 C1074 76 1068 72 1064 62 C1058 44 1068 24 1090 24 Z" style="fill:var(--nile,#0E6B78)"/>
+    <path d="M1090 24 C1082 38 1082 66 1086 82 M1090 24 C1098 38 1098 66 1094 82" style="stroke:var(--background,#FFFFFF)" stroke-width="1.25" opacity="0.85"/>
+    <path d="M1082 82 L1085 90 M1098 82 L1095 90 M1085 90 H1095 V96 H1085 Z" style="stroke:var(--foreground,#1F1A14)" stroke-width="1.25"/>
+  </g>
+  <g style="stroke:var(--foreground,#1F1A14)" stroke-width="1.5">
+    <path d="M720 60 q8 -8 16 0 q8 -8 16 0 M770 90 q6 -6 12 0 q6 -6 12 0 M640 40 q6 -6 12 0 q6 -6 12 0"/>
+  </g>
+</svg>
 
-<main class="wrap">
-  <section class="compare" aria-labelledby="cmpTitle">
-    <h2 id="cmpTitle">Elegid opción</h2>
+  </div>
+</header>
+
+<main>
+<section class="wrap estado sec" id="estado" aria-label="Estado del viaje">
+  <div class="st next">
+    <span class="lab">Siguiente paso</span>
+    <h3 id="stNext">Reservar la entrada del Grand Egyptian Museum</h3>
+    <p id="stNextWhen" class="mut">Viernes 26 a las 9:00. Solo se vende online y con hora asignada.</p>
+    <a class="btn btn-p" id="stNextBtn" href="#reservas">Ir a reservas</a>
+  </div>
+  <div class="st">
+    <span class="lab">Por reservar</span>
+    <b class="big" id="stCount">6 de 6</b>
+    <p id="stCountTxt" class="mut">Marcad cada reserva cuando esté hecha.</p>
+  </div>
+  <div class="st">
+    <span class="lab">Cuánto cuesta</span>
+    <b class="big" id="stCost">€0</b>
+    <p id="stCostTxt" class="mut"></p>
+  </div>
+</section>
+
+<section class="compare sec" id="opciones" aria-labelledby="cmpTitle">
+  <div class="wrap">
+    <h2 id="cmpTitle">Dos rutas, una diferencia</h2>
     <table>
       <thead><tr>
         <td></td>
@@ -382,17 +635,50 @@ html { scroll-padding-top: 4.5rem; }
         <tr><th scope="row">Total por persona</th><td><b data-total="a"></b></td><td><b data-total="b"></b></td></tr>
       </tbody>
     </table>
-  </section>
-  <div class="legend" aria-label="Leyenda de colores">
-    <span style="--c: var(--nile)">El Cairo</span>
-    <span style="--c: var(--gold)">Giza</span>
-    <span style="--c: var(--lapis)">Alejandría</span>
-    <span style="--c: var(--papyrus)" data-plan="a">Fayún</span>
-    <span style="--c: var(--terra)">Luxor</span>
-    <span style="--c: var(--plum)" data-plan="b">Asuán</span>
   </div>
-  <p class="intro">Cada día empieza con su mapa: autopistas, vías principales, calles históricas y monumentos, con las distancias entre paradas. Los mapas son esquemas con trazados aproximados, sirven para orientarse y no para navegar. Precios y tiempos son estimaciones.</p>
+</section>
 
+<section class="wrap resv-sec sec" id="reservas" aria-labelledby="resTitle">
+  <h2 id="resTitle">Qué falta por reservar</h2>
+  <div class="aviso" role="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><p><strong>Horarios por confirmar.</strong> Los vuelos y trenes de marzo de 2027 aún no están publicados o confirmados. El Ramadán de 2027 acaba hacia el 9 de marzo, así que el viaje cae después. Revisad las webs oficiales unas semanas antes.</p></div>
+  <ul class="resv" data-plan="a">
+    <li data-next="Reservar la entrada del Grand Egyptian Museum" data-when="Viernes 26 a las 9:00. Solo se vende online y con hora asignada."><label><input type="checkbox" data-r="gem"><span><b>Entrada del Grand Egyptian Museum</b><span class="det">Vie 26 · 9:00 · solo online, con hora asignada</span></span><span class="tag">Sin reservar</span></label></li>
+    <li data-next="Reservar el globo de Luxor" data-when="Martes 30 a las 5:00. Con un operador con seguro y reembolso si no se vuela (~€80)."><label><input type="checkbox" data-r="globo"><span><b>Globo en Luxor</b><span class="det">Mar 30 · 5:00 · operador con seguro y reembolso, ~€80</span></span><span class="tag">Sin reservar</span></label></li>
+    <li data-next="Reservar los vuelos El Cairo ⇄ Luxor" data-when="El 29 por la tarde y el 31 hacia las 14:30, unos €90–100 cada uno."><label><input type="checkbox" data-r="vuelos-a"><span><b>Vuelos El Cairo ⇄ Luxor</b><span class="det">29 por la tarde y 31 hacia las 14:30 · ~€90–100 cada uno</span></span><span class="tag">Sin reservar</span></label></li>
+    <li data-next="Reservar el tren o coche a Alejandría" data-when="Sábado 27. En tren son unas 2 h 20 min."><label><input type="checkbox" data-r="tren-a"><span><b>Tren o coche El Cairo ⇄ Alejandría</b><span class="det">Sáb 27 · tren de unas 2 h 20 min</span></span><span class="tag">Sin reservar</span></label></li>
+    <li data-next="Reservar el conductor privado" data-when="Domingo 28 a Fayún y lunes 29 de Fayún al aeropuerto."><label><input type="checkbox" data-r="chofer-a"><span><b>Conductor privado</b><span class="det">Dom 28 a Fayún · lun 29 de Fayún al aeropuerto</span></span><span class="tag">Sin reservar</span></label></li>
+    <li data-next="Reservar el alojamiento" data-when="Seis noches: Fayún 1, El Cairo 3 y Luxor 2."><label><input type="checkbox" data-r="aloj-a"><span><b>Alojamiento</b><span class="det">6 noches · Fayún 1, El Cairo 3, Luxor 2</span></span><span class="tag">Sin reservar</span></label></li>
+  </ul>
+  <ul class="resv" data-plan="b">
+    <li data-next="Reservar la entrada del Grand Egyptian Museum" data-when="Viernes 26 a las 9:00. Solo se vende online y con hora asignada."><label><input type="checkbox" data-r="gem"><span><b>Entrada del Grand Egyptian Museum</b><span class="det">Vie 26 · 9:00 · solo online, con hora asignada</span></span><span class="tag">Sin reservar</span></label></li>
+    <li data-next="Reservar el globo de Luxor" data-when="Martes 30 a las 5:00. Con un operador con seguro y reembolso si no se vuela (~€80)."><label><input type="checkbox" data-r="globo"><span><b>Globo en Luxor</b><span class="det">Mar 30 · 5:00 · operador con seguro y reembolso, ~€80</span></span><span class="tag">Sin reservar</span></label></li>
+    <li data-next="Reservar los vuelos a Luxor y desde Asuán" data-when="El 29 a primera hora (El Cairo → Luxor) y el 31 por la tarde (Asuán → El Cairo)."><label><input type="checkbox" data-r="vuelos-b"><span><b>Vuelos El Cairo → Luxor y Asuán → El Cairo</b><span class="det">29 a primera hora y 31 por la tarde · ~€90–100 cada uno</span></span><span class="tag">Sin reservar</span></label></li>
+    <li data-next="Reservar el tren y la cena en barca" data-when="Domingo 28: tren a Alejandría y cena de cumpleaños en barca por el Nilo."><label><input type="checkbox" data-r="tren-b"><span><b>Tren El Cairo ⇄ Alejandría y cena en barca</b><span class="det">Dom 28 · reservad la cena con antelación</span></span><span class="tag">Sin reservar</span></label></li>
+    <li data-next="Reservar el coche de Luxor a Asuán" data-when="Miércoles 31, salida a las 6:30. Son 3–3,5 h."><label><input type="checkbox" data-r="coche-b"><span><b>Coche privado Luxor → Asuán</b><span class="det">Mié 31 · salida a las 6:30</span></span><span class="tag">Sin reservar</span></label></li>
+    <li data-next="Reservar el alojamiento" data-when="Seis noches: El Cairo 4 y Luxor 2."><label><input type="checkbox" data-r="aloj-b"><span><b>Alojamiento</b><span class="det">6 noches · El Cairo 4, Luxor 2</span></span><span class="tag">Sin reservar</span></label></li>
+  </ul>
+</section>
+
+<section id="itinerario" class="itin">
+  <div class="wrap">
+    <h2>Itinerario</h2>
+    <p class="intro">Cada día empieza con su mapa: autopistas, vías principales, calles históricas y monumentos, con las distancias entre paradas. Los mapas son esquemas con trazados aproximados, sirven para orientarse y no para navegar. Precios y tiempos son estimaciones.</p>
+  </div>
+  <nav class="nav" aria-label="Días del viaje">
+    <div class="wrap">
+      <ul id="navList">
+        <li><a href="#jue25" data-date="25"><b>25</b><span>Jue</span></a></li>
+        <li><a href="#vie26" data-date="26"><b>26</b><span>Vie</span></a></li>
+        <li><a href="#sab27a" data-date="27"><b>27</b><span>Sáb</span></a></li>
+        <li><a href="#dom28a" data-date="28"><b>28</b><span>Dom</span><em class="mk">Cumple</em></a></li>
+        <li><a href="#lun29a" data-date="29"><b>29</b><span>Lun</span></a></li>
+        <li><a href="#mar30" data-date="30"><b>30</b><span>Mar</span><em class="mk">Globo</em></a></li>
+        <li><a href="#mie31a" data-date="31"><b>31</b><span>Mié</span></a></li>
+      </ul>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="navProg"></span></div>
+  </nav>
+  <div class="wrap">
   <div class="days">
 
     <section class="day cairo" id="jue25" data-date="25" data-z="nile">
@@ -486,7 +772,7 @@ html { scroll-padding-top: 4.5rem; }
     <section class="day luxor" id="mar30" data-date="30" data-z="terra">
       <div class="date"><span class="dow">Martes</span><span class="num">30</span><span class="place">Luxor, orilla oeste</span><span class="badge">Globo</span></div>
       <ul class="events">
-        <li class="ev new"><span class="time">5:00</span><div><h3>Globo aerostático al amanecer</h3><p>Recogida en el hotel de madrugada y 45–60 min de vuelo sobre la orilla oeste. Depende del viento; el operador confirma la hora la víspera.</p></div></li>
+        <li class="ev new"><span class="time">5:00</span><div><h3>Globo aerostático al amanecer</h3><p>Recogida en el hotel de madrugada y 45–60 min de vuelo sobre la orilla oeste. Depende del viento; el operador confirma la hora la víspera.</p><p class="pend"><span><b>Pendiente:</b> reservar con un operador que ofrezca seguro y reembolso si no se vuela (~€80).</span></p></div></li>
         <li class="ev"><span class="time">7:30</span><div><h3>Valle de los Reyes</h3><p>Entrada a las tumbas antes del calor fuerte.</p></div></li>
         <li class="ev"><span class="time">9:30</span><div><h3>Templo de Hatshepsut</h3><p>El templo en terrazas de Deir el-Bahari.</p></div></li>
         <li class="ev"><span class="time">11:00</span><div><h3>Colosos de Memnón y Medinet Habu</h3><p>Los colosos están junto a la carretera; Medinet Habu suele tener poca gente.</p></div></li>
@@ -521,7 +807,16 @@ html { scroll-padding-top: 4.5rem; }
     </section>
 
   </div>
+  </div>
+</section>
 </main>
+
+<nav class="tabbar" aria-label="Secciones">
+  <a href="#top" aria-current="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Inicio</a>
+  <a href="#itinerario"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>Itinerario</a>
+  <a href="#presupuesto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>Presupuesto</a>
+  <a href="#notas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Notas</a>
+</nav>
 
 <section class="wrap budget" id="presupuesto">
   <h2>Presupuesto estimado</h2>
@@ -582,17 +877,6 @@ html { scroll-padding-top: 4.5rem; }
         <li><strong>El 31:</strong> Karnak y vuelo a El Cairo. Si el viento cancela el globo del 30, preguntad por volar el 31 y pasad Karnak a las 9:00.</li>
       </ul>
     </div>
-    <div data-plan="a">
-      <h2>Reservas</h2>
-      <ul>
-        <li>Vuelos El Cairo → Luxor (29, por la tarde) y Luxor → El Cairo (31, hacia las 14:30).</li>
-        <li>Entrada del Grand Egyptian Museum el 26 a las 9:00 (solo online, con hora).</li>
-        <li>Globo en Luxor el 30, con un operador con seguro y reembolso si no se vuela.</li>
-        <li>Tren o coche El Cairo ⇄ Alejandría (27).</li>
-        <li>Conductor privado a Fayún (28) y de Fayún al aeropuerto (29).</li>
-        <li>Alojamiento en Fayún (1 noche), El Cairo (3) y Luxor (2).</li>
-      </ul>
-    </div>
     <div data-plan="b">
       <h2>Por qué este orden</h2>
       <ul>
@@ -603,20 +887,6 @@ html { scroll-padding-top: 4.5rem; }
         <li><strong>El 30:</strong> globo y orilla oeste; faluca por la tarde. No hay otro amanecer libre si el viento cancela el globo.</li>
         <li><strong>El 31:</strong> Asuán en media jornada y vuelo directo a El Cairo. Si el coche se retrasa, se acorta Elefantina; con retraso en el vuelo queda poco margen para el de Madrid.</li>
       </ul>
-    </div>
-    <div data-plan="b">
-      <h2>Reservas</h2>
-      <ul>
-        <li>Vuelos El Cairo → Luxor (29, primera hora) y Asuán → El Cairo (31, por la tarde).</li>
-        <li>Entrada del Grand Egyptian Museum el 26 a las 9:00 (solo online, con hora).</li>
-        <li>Globo en Luxor el 30, con un operador con seguro y reembolso si no se vuela.</li>
-        <li>Tren El Cairo ⇄ Alejandría y cena en barca por el Nilo (28).</li>
-        <li>Coche privado Luxor → Asuán (31, salida a las 6:30).</li>
-        <li>Alojamiento en El Cairo (4 noches) y Luxor (2).</li>
-      </ul>
-    </div>
-    <div class="full warn">
-      <strong>Aviso:</strong> los horarios de vuelos y trenes de marzo de 2027 aún no están publicados o confirmados. El Ramadán de 2027 acaba hacia el 9 de marzo, así que el viaje cae después. Revisad las webs oficiales unas semanas antes.
     </div>
   </div>
 </section>
@@ -1326,7 +1596,7 @@ html { scroll-padding-top: 4.5rem; }
     }
 
     /* Pines */
-    var COL = { pyr: 'var(--terra)', mus: 'var(--lapis)', mon: 'var(--gold)', hotel: 'var(--nile)', hub: 'var(--fg)', party: 'var(--terra)', food: 'var(--papyrus)', sm: 'var(--muted)' };
+    var COL = { pyr: 'var(--terra)', mus: 'var(--lapis)', mon: 'var(--gold)', hotel: 'var(--nile)', hub: 'var(--fg)', party: 'var(--terra)', food: 'var(--papyrus)', sm: 'var(--muted-foreground)' };
     order.forEach(function (id, n) {
       var q = P[id], x = X(q.lon), y = Y(q.lat), c = COL[q.t] || 'var(--fg)', g = S('g', { 'class': 'pin', tabindex: 0, role: 'button', 'aria-label': 'Por qué ir: ' + q.full, 'data-place': id }, svg);
       var sh;
@@ -1632,6 +1902,57 @@ html { scroll-padding-top: 4.5rem; }
       '<tr class="grand"><th scope="row" colspan="6">Total con vuelos</th><td>~' + eur(all) + '</td></tr>';
   };
 
+  /* ---------- Inicio: cuenta atrás, reservas y estado ---------- */
+  var DEPART = new Date(2027, 2, 25);
+  (function () {
+    var el = document.getElementById('countdown');
+    if (!el) return;
+    var n = Math.ceil((DEPART - new Date()) / 864e5);
+    el.textContent = n > 1 ? 'Faltan ' + n + ' días para volar. ' : n === 1 ? 'Mañana voláis. ' : n === 0 ? 'Hoy empieza el viaje. ' : '';
+  })();
+  var RESV_KEY = 'reservas', resvDone = {};
+  try { resvDone = JSON.parse(localStorage.getItem(RESV_KEY) || '{}') || {}; } catch (e) { resvDone = {}; }
+  var syncResv = function () {
+    document.querySelectorAll('.resv input[data-r]').forEach(function (cb) {
+      cb.checked = !!resvDone[cb.dataset.r];
+      var tag = cb.parentNode.querySelector('.tag');
+      tag.textContent = cb.checked ? 'Reservado' : 'Sin reservar';
+    });
+  };
+  var renderEstado = function (plan) {
+    syncResv();
+    var items = Array.prototype.slice.call(document.querySelectorAll('.resv[data-plan="' + plan + '"] li'));
+    var pending = items.filter(function (li) { return !li.querySelector('input').checked; });
+    var next = pending[0];
+    document.getElementById('stNext').textContent = next ? next.dataset.next : 'Todo reservado';
+    document.getElementById('stNextWhen').textContent = next ? next.dataset.when : 'Ya solo queda disfrutar del viaje.';
+    document.getElementById('stNextBtn').hidden = !next;
+    document.getElementById('stCount').innerHTML = pending.length + '<span class="of"> de ' + items.length + '</span>';
+    document.getElementById('stCountTxt').textContent = pending.length === items.length ? 'Marcad cada reserva cuando esté hecha.' : pending.length ? 'Reservadas: ' + (items.length - pending.length) + '.' : 'Todas hechas.';
+    var b = budget(plan);
+    document.getElementById('stCost').textContent = '~' + eur(b.all);
+    document.getElementById('stCostTxt').textContent = 'Por persona, opción ' + plan.toUpperCase() + ', con vuelos. Para dos: ~' + eur(b.all * 2) + '.';
+  };
+  document.addEventListener('change', function (e) {
+    var cb = e.target;
+    if (!cb.matches || !cb.matches('.resv input[data-r]')) return;
+    resvDone[cb.dataset.r] = cb.checked;
+    try { localStorage.setItem(RESV_KEY, JSON.stringify(resvDone)); } catch (err) {}
+    renderEstado(document.querySelector('[data-pick][aria-pressed="true"]').dataset.pick);
+  });
+  /* Barra superior e inferior: marcar la sección visible */
+  (function () {
+    var links = document.querySelectorAll('.toplinks a, .tabbar a');
+    var secs = [['top', '#top'], ['itinerario', '#itinerario'], ['presupuesto', '#presupuesto'], ['notas', '#notas']];
+    var mark = function () {
+      var y = window.scrollY + window.innerHeight * 0.35, cur = '#top';
+      secs.forEach(function (s) { var el = document.getElementById(s[0]); if (el && el.getBoundingClientRect().top + window.scrollY <= y) cur = s[1]; });
+      links.forEach(function (a) { if (a.getAttribute('href') === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    };
+    window.addEventListener('scroll', mark, { passive: true });
+    mark();
+  })();
+
   /* ---------- Opción A / B ---------- */
   var setPlan = function (plan) {
     var current = document.querySelector('#navList a[aria-current="true"]');
@@ -1649,13 +1970,14 @@ html { scroll-padding-top: 4.5rem; }
       a.href = '#' + day.id; a.style.setProperty('--z', 'var(--' + day.dataset.z + ')');
     });
     renderBudget(plan);
+    renderEstado(plan);
     return current;
   };
   document.querySelectorAll('[data-total]').forEach(function (el) { el.textContent = '~' + eur(budget(el.dataset.total).all); });
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-pick]');
     if (!b) return;
-    var fromNav = !!b.closest('.nav');
+    var fromNav = !!b.closest('.nav, .topbar');
     var current = setPlan(b.dataset.pick);
     try { localStorage.setItem('plan', b.dataset.pick); } catch (err) {}
     /* Desde la barra, seguir en la misma fecha */
@@ -1666,7 +1988,11 @@ html { scroll-padding-top: 4.5rem; }
   /* Un enlace a un día concreto (#dom28b) abre su opción */
   var linked = document.getElementById(location.hash.slice(1));
   setPlan(linked && linked.dataset.plan || saved);
-  if (linked) linked.scrollIntoView();
+  if (linked) {
+    var jump = function () { linked.scrollIntoView({ behavior: 'auto' }); };
+    jump();
+    window.addEventListener('load', jump);
+  }
 })();
 </script>
 </body>
