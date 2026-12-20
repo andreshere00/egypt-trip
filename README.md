@@ -1,16 +1,22 @@
 # Egipto 25–31 de marzo
 
-Itinerario interactivo de un viaje de siete días por Egipto (Giza, El Cairo, Alejandría, Saqqara y Dahshur), publicado como página estática en GitHub Pages.
+Itinerario interactivo de un viaje de siete días por Egipto, publicado como página estática en GitHub Pages. Tiene dos opciones, con un selector A/B:
+
+- **A, con Fayún:** El Cairo, Alejandría, Fayún y Luxor.
+- **B, con Asuán:** El Cairo, Alejandría, Luxor y Asuán.
+
+Las dos incluyen un vuelo en globo aerostático en Luxor el 30 al amanecer.
 
 **Web:** https://andreshere00.github.io/egypt-trip/
 
 ## Qué incluye
 
+- **Selector de opción** (A o B) con tabla comparativa y coste total de cada una. La elección se recuerda, y un enlace a un día concreto (por ejemplo `#dom28b`) abre su opción.
 - **Itinerario día a día**, con horarios y notas de cada actividad.
-- **Un mapa por día** dibujado en SVG, con autopistas, vías principales, calles históricas, el Nilo y los monumentos numerados en el orden de la ruta.
+- **Mapas por día** dibujados en SVG, con autopistas, vías principales, calles históricas, el Nilo y los monumentos numerados en el orden de la ruta.
 - **Leyenda y distancias**: kilómetros y tiempo aproximado de cada tramo, con el total del día y una escala.
 - **Opciones de transporte, entradas y comida** para cada día, con precios estimados.
-- **Alojamiento** con buena relación calidad-precio (Giza y Zamalek/Downtown).
+- **Alojamiento** con buena relación calidad-precio (El Cairo, Fayún y Luxor).
 - **Presupuesto** por día y total (entradas, transporte, comida y alojamiento), por persona.
 - **Fotos y fichas «por qué ir»** de cada lugar: miniatura en el itinerario y ficha emergente al pasar el ratón, enfocar o tocar un pin del mapa o un evento.
 - **Recorrido día a día**: la navegación fija marca el día visible, muestra el progreso del scroll y cada tarjeta enlaza con el día siguiente.
@@ -41,21 +47,21 @@ No hay dependencias ni paso de compilación. Las únicas peticiones externas son
 | `COST` | Costes por evento de cada día (`act`, `trans`, `food`), en euros por persona. Se asocian por orden de aparición. |
 | `EXTRA` | Gastos del día que no pertenecen a un evento (desayunos, cenas, taxis). |
 | `LODGE` | Precio de la habitación doble por noche. Se reparte entre dos personas. |
-| `FLIGHT` | Precio de los vuelos por persona, ida y vuelta. |
+| `FLIGHT` | Precio de los vuelos Madrid ⇄ El Cairo por persona. Los internos van en `COST`. |
 | `OPTS` | Opciones de transporte, entradas, comida y alojamiento de cada día. |
 | `P` | Puntos del mapa con longitud y latitud. |
 | `PLACE`, `PH`, `EVP` | Foto y texto «por qué ir» de cada lugar, créditos de las fotos y lugar asociado a cada evento. |
-| `ROADS`, `NILE`, `SEA`, `DELTA` | Geografía del mapa (carreteras, río, mar y delta). |
+| `ROADS`, `NILE`, `SEA`, `REDSEA`, `LAKES`, `DELTA` | Geografía del mapa (carreteras, río, mares, lagos y delta). |
 | `MAPS` | Mapa de cada día: encuadre, ruta, etiquetas y modo de transporte. |
 
 Las distancias se calculan con la fórmula de Haversine sobre la ruta, multiplicadas por un factor para aproximar el trazado por carretera. El tiempo supone tráfico normal de El Cairo.
 
 ### Editar el itinerario
 
-1. Cambia el texto del evento en la sección del día (`<section class="day" id="...">`).
+1. Cambia el texto del evento en la sección del día (`<section class="day" id="...">`). Los días propios de una opción llevan `data-plan="a"` o `"b"` y un id con ese sufijo; los demás son comunes. La tabla comparativa y las notas están escritas a mano.
 2. Ajusta su coste en `COST` (el orden del array es el de los eventos).
 3. Si cambia una parada, edita su punto en `P`, la ruta del día en `MAPS` y, si tiene foto, su entrada en `PLACE` y `EVP`.
-4. Abre `index.html` en el navegador y comprueba el mapa, la leyenda y el presupuesto.
+4. Abre `index.html` en el navegador y comprueba el mapa, la leyenda y el presupuesto en las dos opciones.
 
 ## Probar en local
 
@@ -74,7 +80,8 @@ La web se publica desde la rama `main`, carpeta raíz, con GitHub Pages. Cada `g
 ## Supuestos y límites
 
 - Precios en euros por persona, suponiendo dos viajeros que comparten taxi, coche y habitación. Son estimaciones y conviene confirmarlos en las webs oficiales antes de viajar.
-- El presupuesto incluye los vuelos (€256 ida y vuelta por persona) y 6 noches de alojamiento. No incluye compras personales, propinas ni seguro.
-- Los mapas son esquemas con trazados aproximados. Sirven para orientarse, no para navegar, y la posición de algunos puntos (por ejemplo la rave o el NMEC) es aproximada.
-- Las fotos son de Wikimedia Commons y se acreditan en [CREDITS.md](CREDITS.md). La foto de las dunas es ilustrativa.
+- El presupuesto incluye los vuelos desde Madrid (€256 ida y vuelta por persona), los vuelos internos y 6 noches de alojamiento. No incluye compras personales, propinas ni seguro.
+- Los mapas son esquemas con trazados aproximados. Sirven para orientarse, no para navegar, y la posición de algunos puntos (por ejemplo la rave o el despegue del globo) es aproximada.
+- Las fotos son de Wikimedia Commons y se acreditan en [CREDITS.md](CREDITS.md). Los lugares de Fayún, Luxor y Asuán aún no tienen foto propia.
+- Los horarios de vuelos y trenes de marzo de 2027 no están confirmados.
 - Los horarios de museos y yacimientos cambian según la fuente. Revisa las webs oficiales unas semanas antes.

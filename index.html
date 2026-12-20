@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Egipto 25–31 Marzo</title>
-<meta name="description" content="Itinerario de siete días por Egipto con mapas diarios, entradas, transporte, comida, alojamiento y presupuesto.">
+<meta name="description" content="Dos itinerarios de siete días por Egipto (El Cairo, Alejandría, Luxor y Fayún o Asuán) con globo en Luxor, mapas diarios y presupuesto.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b8841a'/%3E%3Cpolygon points='16,6 28,24 4,24' fill='%232d2117'/%3E%3C/svg%3E">
 <script>try { var th = localStorage.getItem('theme'); if (th === 'dark' || th === 'light') document.documentElement.setAttribute('data-theme', th); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +22,7 @@
   --lapis: #254a8c;
   --terra: #b04e26;
   --papyrus: #5f7330;
+  --plum: #7b3f8c;
   --line: #d9c498;
   --bg: var(--sand);
   --surface: var(--paper);
@@ -40,7 +41,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --sand: #121a2e; --paper: #1a2542; --ink: #f3e6c8; --muted: #b9a98a; --line: #33425f;
-    --gold: #e2b04a; --nile: #3fbfcb; --lapis: #7fa4ee; --terra: #f08a58; --papyrus: #a9c26a;
+    --gold: #e2b04a; --nile: #3fbfcb; --lapis: #7fa4ee; --terra: #f08a58; --papyrus: #a9c26a; --plum: #c99ae0;
     --sky-top: #1a2a52; --sky-bot: #121a2e; --dune-a: #5b4a35; --dune-b: #3d3226; --pyr: #6e5236; --water: #1f7f8c;
     --roadout: #6d7ca3; --roadin: #2a3656;
     color-scheme: dark;
@@ -48,7 +49,7 @@
 }
 :root[data-theme="dark"] {
   --sand: #121a2e; --paper: #1a2542; --ink: #f3e6c8; --muted: #b9a98a; --line: #33425f;
-  --gold: #e2b04a; --nile: #3fbfcb; --lapis: #7fa4ee; --terra: #f08a58; --papyrus: #a9c26a;
+  --gold: #e2b04a; --nile: #3fbfcb; --lapis: #7fa4ee; --terra: #f08a58; --papyrus: #a9c26a; --plum: #c99ae0;
   --sky-top: #1a2a52; --sky-bot: #121a2e; --dune-a: #5b4a35; --dune-b: #3d3226; --pyr: #6e5236; --water: #1f7f8c;
   --roadout: #6d7ca3; --roadin: #2a3656;
   color-scheme: dark;
@@ -108,7 +109,25 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .day.giza { --a: var(--gold); }
 .day.cairo { --a: var(--nile); }
 .day.alex { --a: var(--lapis); }
-.day.sakkara { --a: var(--terra); }
+.day.fayum { --a: var(--papyrus); }
+.day.luxor { --a: var(--terra); }
+.day.aswan { --a: var(--plum); }
+
+/* Selector de opción */
+.pick { flex: none; display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
+.pick button { min-width: 2.4rem; min-height: 2.6rem; border: 0; background: none; color: var(--fg); font-family: var(--display); font-weight: 700; cursor: pointer; }
+.pick button[aria-pressed="true"] { background: var(--terra); color: var(--bg); }
+.compare { padding-top: 1.5rem; }
+.compare h2 { font-family: var(--display); font-size: 1.4rem; margin: 0 0 .5rem; }
+.compare table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .95rem; line-height: 1.35; }
+.compare th, .compare td { border: 1px solid var(--line); padding: .55rem .7rem; text-align: left; vertical-align: top; background: var(--surface); overflow-wrap: break-word; }
+.compare thead th { padding: 0; }
+.compare tbody th { width: 22%; font-weight: 700; }
+.compare thead td { width: 22%; background: none; border: 0; }
+.compare thead button { display: block; width: 100%; min-height: 3.2rem; padding: .5rem .7rem; border: 0; border-top: 4px solid transparent; background: none; color: var(--fg); font-family: var(--display); font-weight: 700; text-align: left; cursor: pointer; }
+.compare thead button[aria-pressed="true"] { border-top-color: var(--terra); background: color-mix(in srgb, var(--terra) 14%, var(--surface)); }
+.compare .on { background: color-mix(in srgb, var(--terra) 8%, var(--surface)); }
+@media (max-width: 640px) { .compare table { font-size: .82rem; } .compare th, .compare td { padding: .4rem .35rem; } .compare tbody th, .compare thead td { width: 27%; } .nav a { min-width: 2.6rem; padding-inline: .45rem; } }
 .date { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem 1rem; padding: 1rem 1.5rem; background: color-mix(in srgb, var(--a) 12%, var(--surface)); border-bottom: 1px solid var(--line); }
 .dow { order: 2; font-family: var(--display); letter-spacing: .18em; text-transform: uppercase; font-size: .8rem; color: var(--a); font-weight: 700; }
 .num { order: 1; font-family: var(--display); font-weight: 700; font-size: 2.8rem; line-height: 1; }
@@ -303,8 +322,8 @@ html { scroll-padding-top: 4.5rem; }
 <header class="hero" id="top">
   <div class="wrap">
     <p class="eyebrow">Jueves 25 – Miércoles 31 de marzo</p>
-    <h1>Egipto: de Giza al Nilo</h1>
-    <p class="lede">Siete días con dos bases: Giza las tres primeras noches y el centro de El Cairo desde el 27, para no perder horas en el tráfico entre las dos zonas.</p>
+    <h1>Egipto: de El Cairo a Luxor</h1>
+    <p class="lede">Dos opciones para siete días, ambas con Alejandría, dos días en Luxor y un vuelo en globo al amanecer. La A duerme una noche en Fayún; la B cambia Fayún por Asuán.</p>
     <svg class="scene" viewBox="0 0 900 190" role="img" aria-label="Dunas, tres pirámides y el Nilo al atardecer" xmlns="http://www.w3.org/2000/svg">
       <circle cx="640" cy="70" r="38" fill="var(--gold)" opacity=".85"/>
       <path d="M0 150 Q120 105 260 140 T520 130 T900 120 V190 H0Z" fill="var(--dune-a)"/>
@@ -321,17 +340,21 @@ html { scroll-padding-top: 4.5rem; }
 <nav class="nav" aria-label="Días del viaje">
   <div class="wrap">
     <ul id="navList">
-      <li><a href="#jue25" style="--z: var(--gold)"><b>25</b><span>Jue</span></a></li>
-      <li><a href="#vie26" style="--z: var(--gold)"><b>26</b><span>Vie</span></a></li>
-      <li><a href="#sab27" style="--z: var(--gold)"><b>27</b><span>Sáb</span></a></li>
-      <li><a href="#dom28" style="--z: var(--nile)"><b>28</b><span>Dom</span></a></li>
-      <li><a href="#lun29" style="--z: var(--lapis)"><b>29</b><span>Lun</span></a></li>
-      <li><a href="#mar30" style="--z: var(--terra)"><b>30</b><span>Mar</span></a></li>
-      <li><a href="#mie31" style="--z: var(--nile)"><b>31</b><span>Mié</span></a></li>
+      <li><a href="#jue25" data-date="25" style="--z: var(--nile)"><b>25</b><span>Jue</span></a></li>
+      <li><a href="#vie26" data-date="26" style="--z: var(--gold)"><b>26</b><span>Vie</span></a></li>
+      <li><a href="#sab27a" data-date="27" style="--z: var(--lapis)"><b>27</b><span>Sáb</span></a></li>
+      <li><a href="#dom28a" data-date="28" style="--z: var(--papyrus)"><b>28</b><span>Dom</span></a></li>
+      <li><a href="#lun29a" data-date="29" style="--z: var(--terra)"><b>29</b><span>Lun</span></a></li>
+      <li><a href="#mar30" data-date="30" style="--z: var(--terra)"><b>30</b><span>Mar</span></a></li>
+      <li><a href="#mie31a" data-date="31" style="--z: var(--terra)"><b>31</b><span>Mié</span></a></li>
       <li class="sep" aria-hidden="true"></li>
       <li><a class="txt" href="#presupuesto">Presupuesto</a></li>
       <li><a class="txt" href="#notas">Notas</a></li>
     </ul>
+    <div class="pick" role="group" aria-label="Opción de itinerario">
+      <button type="button" data-pick="a" aria-pressed="true" title="Opción A: con Fayún">A</button>
+      <button type="button" data-pick="b" aria-pressed="false" title="Opción B: con Asuán">B</button>
+    </div>
     <button type="button" class="theme-btn" id="themeBtn" aria-label="Cambiar a modo nocturno" title="Cambiar a modo nocturno">
       <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g></svg>
@@ -341,78 +364,159 @@ html { scroll-padding-top: 4.5rem; }
 </nav>
 
 <main class="wrap">
+  <section class="compare" aria-labelledby="cmpTitle">
+    <h2 id="cmpTitle">Elegid opción</h2>
+    <table>
+      <thead><tr>
+        <td></td>
+        <th scope="col"><button type="button" data-pick="a" aria-pressed="true">Opción A: con Fayún</button></th>
+        <th scope="col"><button type="button" data-pick="b" aria-pressed="false">Opción B: con Asuán</button></th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row">Ciudades</th><td>El Cairo, Alejandría, Fayún, Luxor</td><td>El Cairo, Alejandría, Luxor, Asuán</td></tr>
+        <tr><th scope="row">Noches</th><td>El Cairo 25–27 · Fayún 28 · Luxor 29–30</td><td>El Cairo 25–28 · Luxor 29–30</td></tr>
+        <tr><th scope="row">Luxor</th><td>Tarde del 29, día 30 y mañana del 31</td><td>Días 29 y 30 completos</td></tr>
+        <tr><th scope="row">Globo</th><td>30 al amanecer (margen el 31)</td><td>30 al amanecer (sin margen)</td></tr>
+        <tr><th scope="row">El día 28</th><td>Cumpleaños: cena en Fayún</td><td>Cumpleaños: cena en barca por el Nilo, en El Cairo</td></tr>
+        <tr><th scope="row">Lo que se pierde</th><td>Old Cairo y Khan el-Khalili; el 27 es largo, justo después de la rave</td><td>Asuán es solo media jornada, sin Abu Simbel; el 31 se madruga</td></tr>
+        <tr><th scope="row">Total por persona</th><td><b data-total="a"></b></td><td><b data-total="b"></b></td></tr>
+      </tbody>
+    </table>
+  </section>
   <div class="legend" aria-label="Leyenda de colores">
+    <span style="--c: var(--nile)">El Cairo</span>
     <span style="--c: var(--gold)">Giza</span>
-    <span style="--c: var(--nile)">El Cairo centro</span>
-    <span style="--c: var(--terra)">Saqqara y Dahshur</span>
     <span style="--c: var(--lapis)">Alejandría</span>
+    <span style="--c: var(--papyrus)" data-plan="a">Fayún</span>
+    <span style="--c: var(--terra)">Luxor</span>
+    <span style="--c: var(--plum)" data-plan="b">Asuán</span>
   </div>
   <p class="intro">Cada día empieza con su mapa: autopistas, vías principales, calles históricas y monumentos, con las distancias entre paradas. Los mapas son esquemas con trazados aproximados, sirven para orientarse y no para navegar. Precios y tiempos son estimaciones.</p>
 
   <div class="days">
 
-    <section class="day giza" id="jue25">
-      <div class="date"><span class="dow">Jueves</span><span class="num">25</span><span class="place">Giza</span></div>
+    <section class="day cairo" id="jue25" data-date="25" data-z="nile">
+      <div class="date"><span class="dow">Jueves</span><span class="num">25</span><span class="place">El Cairo</span></div>
       <ul class="events">
-        <li class="ev"><span class="time">21:25</span><div><h3>Llegada al aeropuerto de El Cairo</h3><p>Visado y aduana, cerca de 1 h. Uber o traslado privado a Giza (~1 h).</p></div></li>
-        <li class="ev"><span class="time">Noche</span><div><h3>Paseo en Giza y dormir allí</h3><p>Hotel con vistas a las pirámides; paseo corto y cena ligera.</p></div></li>
+        <li class="ev"><span class="time">21:25</span><div><h3>Llegada al aeropuerto de El Cairo</h3><p>Vuelo Madrid 14:20 → El Cairo 21:25, con escala en Atenas. Visado y aduana, cerca de 1 h.</p></div></li>
+        <li class="ev"><span class="time">Noche</span><div><h3>Traslado al hotel y cena ligera</h3><p>Hotel en el centro (Zamalek o Downtown), unos 45–60 min.</p></div></li>
       </ul>
     </section>
 
-    <section class="day giza" id="vie26">
-      <div class="date"><span class="dow">Viernes</span><span class="num">26</span><span class="place">Giza</span></div>
+    <section class="day giza" id="vie26" data-date="26" data-z="gold">
+      <div class="date"><span class="dow">Viernes</span><span class="num">26</span><span class="place">El Cairo y Giza</span></div>
       <ul class="events">
-        <li class="ev"><span class="time">8:00</span><div><h3>Pirámides y Esfinge</h3><p>Llegad a la apertura: menos calor y menos gente. Mirador Panorama incluido.</p></div></li>
-        <li class="ev"><span class="time">13:00</span><div><h3>Comida y siesta</h3><p>Recargad pilas en el hotel: hoy toca trasnochar.</p></div></li>
-        <li class="ev"><span class="time">19:00</span><div><h3>Rave en el complejo de las Grandes Pirámides</h3><p>Id cuando os apetezca y volved antes del final; el hotel está al lado.</p></div></li>
+        <li class="ev"><span class="time">8:00</span><div><h3>Desayuno y salida a Giza</h3><p>Desde el hotel del centro, unos 45–60 min según el tráfico.</p></div></li>
+        <li class="ev"><span class="time">9:00</span><div><h3>Grand Egyptian Museum</h3><p>Tutankamón, la Gran Escalinata y la barca de Keops (3–4 h). Entrada solo online y con hora.</p></div></li>
+        <li class="ev"><span class="time">13:30</span><div><h3>Comida cerca del museo</h3><p>Sin alejarse: la tarde es para descansar.</p></div></li>
+        <li class="ev"><span class="time">15:00</span><div><h3>Descanso en el hotel</h3><p>Siesta larga: hoy toca trasnochar.</p></div></li>
+        <li class="ev"><span class="time">Noche</span><div><h3>Rave en Giza</h3><p>En el complejo de las Grandes Pirámides. Reservad el coche de vuelta: el hotel está en el centro.</p></div></li>
       </ul>
     </section>
 
-    <section class="day giza" id="sab27">
-      <div class="date"><span class="dow">Sábado</span><span class="num">27</span><span class="place">Giza → centro</span></div>
+    <section class="day alex" id="sab27a" data-date="27" data-z="lapis" data-plan="a">
+      <div class="date"><span class="dow">Sábado</span><span class="num">27</span><span class="place">Alejandría</span></div>
       <ul class="events">
-        <li class="ev"><span class="time">Mañana</span><div><h3>Despertar tranquilo y check-out</h3><p>Día suave tras la rave.</p></div></li>
-        <li class="ev"><span class="time">13:00</span><div><h3>Grand Egyptian Museum</h3><p>A 10 min de las pirámides. Los sábados abre hasta tarde: id sin prisas, 3–4 h.</p></div></li>
-        <li class="ev"><span class="time">Noche</span><div><h3>Cambio de hotel al centro (Zamalek / Downtown)</h3><p>45–90 min según tráfico; base para el resto del viaje.</p></div></li>
+        <li class="ev"><span class="time">Mañana</span><div><h3>Recuperación hasta media mañana</h3><p>Desayuno sin prisa después de la rave.</p></div></li>
+        <li class="ev"><span class="time">10:30</span><div><h3>Tren o coche a Alejandría</h3><p>En tren, unas 2 h 20 min. Horario por verificar.</p></div></li>
+        <li class="ev"><span class="time">13:00</span><div><h3>Marisco en la Corniche</h3><p>Pescado del día frente al mar.</p></div></li>
+        <li class="ev"><span class="time">14:30</span><div><h3>Ciudadela de Qaitbay</h3><p>Fuerte sobre el solar del antiguo faro.</p></div></li>
+        <li class="ev"><span class="time">16:30</span><div><h3>Biblioteca de Alejandría</h3><p>El sábado abre con horario reducido (la web oficial indica hasta las 13:45): confirmadlo antes.</p></div></li>
+        <li class="ev"><span class="time">18:00</span><div><h3>Paseo por la Corniche al atardecer</h3><p>Junto al Puerto Este.</p></div></li>
+        <li class="ev"><span class="time">19:00</span><div><h3>Vuelta a El Cairo</h3><p>Llegada hacia las 21:30.</p></div></li>
       </ul>
     </section>
 
-    <section class="day cairo" id="dom28">
-      <div class="date"><span class="dow">Domingo</span><span class="num">28</span><span class="place">El Cairo</span><span class="badge">Cumpleaños</span></div>
+    <section class="day giza" id="sab27b" data-date="27" data-z="gold" data-plan="b">
+      <div class="date"><span class="dow">Sábado</span><span class="num">27</span><span class="place">Giza y Old Cairo</span></div>
       <ul class="events">
-        <li class="ev"><span class="time">9:00</span><div><h3>Old Cairo por la mañana</h3><p>El Cairo islámico: Ciudadela, parque Al-Azhar (opcional) y calle Al-Muizz.</p></div></li>
-        <li class="ev"><span class="time">16:30</span><div><h3>Barca en el Nilo</h3><p>Faluca al atardecer, de 1 a 2 h. Se puede pedir con tarta o flores.</p></div></li>
-        <li class="ev"><span class="time">20:30</span><div><h3>Cumpleaños con danza del vientre</h3><p>Cena en barco-restaurante por el Nilo con espectáculo de danza del vientre; reservad con antelación.</p></div></li>
+        <li class="ev"><span class="time">Mañana</span><div><h3>Recuperación, sin planes</h3><p>Después de la rave, dormid lo que haga falta.</p></div></li>
+        <li class="ev"><span class="time">14:30</span><div><h3>Pirámides y Esfinge de Giza</h3><p>Unas 3 h.</p></div></li>
+        <li class="ev"><span class="time">18:30</span><div><h3>Old Cairo y Khan el-Khalili</h3><p>Paseo, compras y shisha.</p></div></li>
+        <li class="ev"><span class="time">21:00</span><div><h3>Cena en Old Cairo</h3><p>En la zona del bazar.</p></div></li>
       </ul>
     </section>
 
-    <section class="day alex" id="lun29">
-      <div class="date"><span class="dow">Lunes</span><span class="num">29</span><span class="place">Alejandría</span></div>
+    <section class="day fayum" id="dom28a" data-date="28" data-z="papyrus" data-plan="a">
+      <div class="date"><span class="dow">Domingo</span><span class="num">28</span><span class="place">Giza → Fayún</span><span class="badge">Cumpleaños</span></div>
       <ul class="events">
-        <li class="ev"><span class="time">7:00</span><div><h3>Salida hacia Alejandría</h3><p>Tren desde Ramsés (~2,5 h) o coche privado (~3 h).</p></div></li>
-        <li class="ev"><span class="time">10:30</span><div><h3>Biblioteca de Alejandría</h3><p>Abre de domingo a jueves, así que el lunes es buen día.</p></div></li>
-        <li class="ev"><span class="time">13:30</span><div><h3>Ciudadela de Qaitbay y Corniche</h3><p>Fuerte sobre el antiguo faro; comida de marisco frente al mar.</p></div></li>
-        <li class="ev opt"><span class="time">16:00</span><div><h3>Catacumbas de Kom el-Shoqafa</h3><p>Si da tiempo antes de volver.</p></div></li>
-        <li class="ev"><span class="time">18:00</span><div><h3>Vuelta a El Cairo</h3><p>Llegada hacia las 21:00, cena tranquila.</p></div></li>
+        <li class="ev"><span class="time">8:30</span><div><h3>Pirámides y Esfinge de Giza</h3><p>Unas 3 h.</p></div></li>
+        <li class="ev"><span class="time">12:00</span><div><h3>Salida a Fayún</h3><p>Conductor privado, 1,5–2 h.</p></div></li>
+        <li class="ev"><span class="time">14:00</span><div><h3>Comida en Tunis Village</h3><p>Pueblo junto al lago Qarun.</p></div></li>
+        <li class="ev"><span class="time">16:00</span><div><h3>El pueblo de alfareros y el lago Qarun</h3><p>Talleres de cerámica y paseo por la orilla.</p></div></li>
+        <li class="ev"><span class="time">18:00</span><div><h3>Atardecer en el lago</h3><p>Con vistas al desierto de la otra orilla.</p></div></li>
+        <li class="ev"><span class="time">20:30</span><div><h3>Cena de cumpleaños</h3><p>En el alojamiento; noche en Fayún.</p></div></li>
       </ul>
     </section>
 
-    <section class="day sakkara" id="mar30">
-      <div class="date"><span class="dow">Martes</span><span class="num">30</span><span class="place">Saqqara y El Cairo</span></div>
+    <section class="day alex" id="dom28b" data-date="28" data-z="lapis" data-plan="b">
+      <div class="date"><span class="dow">Domingo</span><span class="num">28</span><span class="place">Alejandría</span><span class="badge">Cumpleaños</span></div>
       <ul class="events">
-        <li class="ev new"><span class="time">8:30</span><div><h3>Saqqara y Dahshur</h3><p>Pirámide escalonada, Pirámide Roja y Romboidal; mucha menos gente que en Giza.</p></div></li>
-        <li class="ev opt"><span class="time">15:00</span><div><h3>Buggies en el desierto</h3><p>Ruta de 1 a 2 h por el desierto de Saqqara con la luz del atardecer. Las compras pasan al miércoles.</p></div></li>
-        <li class="ev"><span class="time">19:00</span><div><h3>Old Cairo de noche</h3><p>Khan el-Khalili para compras, shisha en El Fishawy y cena en la zona.</p></div></li>
+        <li class="ev"><span class="time">7:00</span><div><h3>Tren de Ramsés a Alejandría</h3><p>Unas 2 h 20 min. Reservad con antelación.</p></div></li>
+        <li class="ev"><span class="time">9:30</span><div><h3>Ciudadela de Qaitbay</h3><p>Fuerte sobre el solar del antiguo faro.</p></div></li>
+        <li class="ev"><span class="time">11:00</span><div><h3>Biblioteca de Alejandría</h3><p>El domingo abre con horario completo.</p></div></li>
+        <li class="ev"><span class="time">13:30</span><div><h3>Marisco en la Corniche</h3><p>Pescado del día frente al mar.</p></div></li>
+        <li class="ev"><span class="time">15:00</span><div><h3>Catacumbas de Kom el-Shoqafa</h3><p>Estilos egipcio, griego y romano.</p></div></li>
+        <li class="ev"><span class="time">17:30</span><div><h3>Tren de vuelta a El Cairo</h3><p>Llegada hacia las 20:00.</p></div></li>
+        <li class="ev"><span class="time">21:00</span><div><h3>Cena de cumpleaños en barca por el Nilo</h3><p>Reservad con antelación.</p></div></li>
       </ul>
     </section>
 
-    <section class="day cairo" id="mie31">
-      <div class="date"><span class="dow">Miércoles</span><span class="num">31</span><span class="place">El Cairo</span></div>
+    <section class="day luxor" id="lun29a" data-date="29" data-z="terra" data-plan="a">
+      <div class="date"><span class="dow">Lunes</span><span class="num">29</span><span class="place">Fayún → Luxor</span></div>
       <ul class="events">
-        <li class="ev new"><span class="time">10:00</span><div><h3>Museo de las Momias (NMEC)</h3><p>Las momias reales, que no están en el GEM.</p></div></li>
-        <li class="ev"><span class="time">14:00</span><div><h3>Comida y últimas compras</h3><p>Dejad las maletas en el hotel.</p></div></li>
-        <li class="ev"><span class="time">16:30</span><div><h3>Paseo por Zamalek sin prisa</h3><p>Boutiques de diseño egipcio (algodón, joyería, perfumes), cafés y un té junto al Nilo antes de salir hacia el aeropuerto.</p></div></li>
-        <li class="ev"><span class="time">18:30</span><div><h3>Salida al aeropuerto</h3><p>Vuelo a las 22:25: tenéis que estar allí sobre las 19:30. Mucho tráfico.</p></div></li>
+        <li class="ev"><span class="time">8:00</span><div><h3>Cascadas y dunas de Wadi El Rayan</h3><p>Antes de dejar Fayún.</p></div></li>
+        <li class="ev"><span class="time">10:30</span><div><h3>Salida al aeropuerto de El Cairo</h3><p>Unas 3 h por carretera.</p></div></li>
+        <li class="ev"><span class="time">16:00</span><div><h3>Vuelo de El Cairo a Luxor</h3><p>Cerca de 1 h. Ajustar al horario disponible.</p></div></li>
+        <li class="ev"><span class="time">19:30</span><div><h3>Templo de Luxor iluminado y cena</h3><p>Noche en Luxor. Acostaos pronto: el globo sale antes del amanecer.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="day luxor" id="lun29b" data-date="29" data-z="terra" data-plan="b">
+      <div class="date"><span class="dow">Lunes</span><span class="num">29</span><span class="place">Luxor, orilla este</span></div>
+      <ul class="events">
+        <li class="ev"><span class="time">6:30</span><div><h3>Vuelo de El Cairo a Luxor</h3><p>Cerca de 1 h. Tras la cena del cumpleaños, hay que salir del hotel hacia las 4:30.</p></div></li>
+        <li class="ev"><span class="time">9:30</span><div><h3>Templo de Karnak</h3><p>Unas 3 h.</p></div></li>
+        <li class="ev"><span class="time">13:30</span><div><h3>Comida y descanso</h3><p>Dejad las maletas y dormid una siesta.</p></div></li>
+        <li class="ev"><span class="time">17:00</span><div><h3>Templo de Luxor al atardecer</h3><p>Se ilumina al caer la noche.</p></div></li>
+        <li class="ev"><span class="time">19:30</span><div><h3>Cena junto al Nilo</h3><p>Acostaos pronto: el globo sale antes del amanecer.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="day luxor" id="mar30" data-date="30" data-z="terra">
+      <div class="date"><span class="dow">Martes</span><span class="num">30</span><span class="place">Luxor, orilla oeste</span><span class="badge">Globo</span></div>
+      <ul class="events">
+        <li class="ev new"><span class="time">5:00</span><div><h3>Globo aerostático al amanecer</h3><p>Recogida en el hotel de madrugada y 45–60 min de vuelo sobre la orilla oeste. Depende del viento; el operador confirma la hora la víspera.</p></div></li>
+        <li class="ev"><span class="time">7:30</span><div><h3>Valle de los Reyes</h3><p>Entrada a las tumbas antes del calor fuerte.</p></div></li>
+        <li class="ev"><span class="time">9:30</span><div><h3>Templo de Hatshepsut</h3><p>El templo en terrazas de Deir el-Bahari.</p></div></li>
+        <li class="ev"><span class="time">11:00</span><div><h3>Colosos de Memnón y Medinet Habu</h3><p>Los colosos están junto a la carretera; Medinet Habu suele tener poca gente.</p></div></li>
+        <li class="ev"><span class="time">13:00</span><div><h3>Comida y descanso</h3><p>Tarde libre hasta la faluca.</p></div></li>
+        <li class="ev"><span class="time">17:30</span><div><h3>Paseo en faluca al atardecer</h3><p>Vela tradicional por el Nilo.</p></div></li>
+        <li class="ev"><span class="time">19:30</span><div><h3>Cena junto al Nilo</h3><p>Última noche en Luxor.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="day luxor" id="mie31a" data-date="31" data-z="terra" data-plan="a">
+      <div class="date"><span class="dow">Miércoles</span><span class="num">31</span><span class="place">Luxor → Madrid</span></div>
+      <ul class="events">
+        <li class="ev"><span class="time">7:30</span><div><h3>Templo de Karnak</h3><p>Unas 3 h.</p></div></li>
+        <li class="ev"><span class="time">11:30</span><div><h3>Check-out y comida</h3><p>Recoged las maletas.</p></div></li>
+        <li class="ev"><span class="time">14:30</span><div><h3>Vuelo de Luxor a El Cairo</h3><p>Horario por verificar.</p></div></li>
+        <li class="ev"><span class="time">19:25</span><div><h3>Aeropuerto de El Cairo</h3><p>Facturación del vuelo a Madrid, 3 h antes.</p></div></li>
+        <li class="ev"><span class="time">22:25</span><div><h3>Vuelo a Madrid</h3><p>Llegada el 1 de abril a las 03:25.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="day aswan" id="mie31b" data-date="31" data-z="plum" data-plan="b">
+      <div class="date"><span class="dow">Miércoles</span><span class="num">31</span><span class="place">Asuán → Madrid</span></div>
+      <ul class="events">
+        <li class="ev"><span class="time">6:30</span><div><h3>Salida de Luxor a Asuán</h3><p>Coche privado, 3–3,5 h.</p></div></li>
+        <li class="ev"><span class="time">10:00</span><div><h3>Templo de Philae</h3><p>Se llega en barca.</p></div></li>
+        <li class="ev"><span class="time">12:00</span><div><h3>Isla Elefantina y pueblo nubio</h3><p>En barca. Si el coche se retrasa, se acorta esta parada.</p></div></li>
+        <li class="ev"><span class="time">13:30</span><div><h3>Comida</h3><p>Cerca del embarcadero.</p></div></li>
+        <li class="ev"><span class="time">15:30</span><div><h3>Vuelo de Asuán a El Cairo</h3><p>Cerca de 1,5 h. Poco margen si se retrasa.</p></div></li>
+        <li class="ev"><span class="time">19:25</span><div><h3>Aeropuerto de El Cairo</h3><p>Facturación del vuelo a Madrid, 3 h antes.</p></div></li>
+        <li class="ev"><span class="time">22:25</span><div><h3>Vuelo a Madrid</h3><p>Llegada el 1 de abril a las 03:25.</p></div></li>
       </ul>
     </section>
 
@@ -447,15 +551,17 @@ html { scroll-padding-top: 4.5rem; }
       <h3>Qué incluye</h3>
       <ul>
         <li>Dos viajeros que comparten habitación, taxi y coche; las cifras son por persona.</li>
-        <li>Vuelos: €256 ida y vuelta por persona.</li>
-        <li>Alojamiento: 6 noches, 2 en Giza a ~€70 y 4 en Zamalek o Downtown a ~€64 por habitación. La noche del 31 no cuenta porque el vuelo sale a las 22:25.</li>
-        <li>Las actividades opcionales (Kom el-Shoqafa y los buggies) y la rave (€120), la entrada más cara del viaje.</li>
+        <li>Vuelos Madrid ⇄ El Cairo: €256 ida y vuelta por persona.</li>
+        <li>Los vuelos internos (~€90–100 cada uno) van en la columna de transporte.</li>
+        <li data-plan="a">Alojamiento: 6 noches, 3 en El Cairo a ~€64, 1 en Fayún a ~€60 y 2 en Luxor a ~€50 por habitación.</li>
+        <li data-plan="b">Alojamiento: 6 noches, 4 en El Cairo a ~€64 y 2 en Luxor a ~€50 por habitación.</li>
+        <li>El globo (~€80) y la rave (€120), las actividades más caras del viaje.</li>
       </ul>
     </div>
     <div>
       <h3>Qué no incluye</h3>
       <ul>
-        <li>Extras opcionales: interior de la Gran Pirámide (~€22), luz y sonido (~€20) y paseo en camello (~€12).</li>
+        <li>Extras opcionales: interior de la Gran Pirámide (~€22), tumbas premium del Valle de los Reyes (desde ~€12) y paseo en camello (~€12).</li>
         <li>Compras personales, propinas y seguro de viaje.</li>
         <li>Precios orientativos para extranjeros: confirma las tarifas en las webs oficiales antes de viajar.</li>
       </ul>
@@ -465,27 +571,52 @@ html { scroll-padding-top: 4.5rem; }
 
 <section class="notes" id="notas">
   <div class="wrap">
-    <div>
+    <div data-plan="a">
       <h2>Por qué este orden</h2>
       <ul>
-        <li><strong>El 26:</strong> pirámides por la mañana, siesta y rave. La rave queda en Giza y el hotel al lado.</li>
-        <li><strong>El 27:</strong> día tranquilo con el GEM, junto a las pirámides y antes del cambio de hotel. Lonely Planet indica 8:30–19:00 a diario y hasta las 22:00 los sábados y miércoles, aunque los horarios varían según la fuente. Calculad 3,5–4 h y comprad la entrada en tickets.gem.eg.</li>
-        <li><strong>El 28:</strong> Old Cairo por la mañana, faluca al atardecer y cena especial.</li>
-        <li><strong>El 29:</strong> según la web oficial, la taquilla de la Biblioteca abre de domingo a jueves de 9:30 a 18:30, el sábado de 9:45 a 13:45 y el viernes cierra. Es un día largo, de 5–6 h de ida y vuelta en total.</li>
-        <li><strong>El 30:</strong> Saqqara y Dahshur por la mañana, buggies opcionales por la tarde y Khan el-Khalili por la noche. Las compras de Zamalek pasan al día 31.</li>
-        <li><strong>El 31:</strong> día corto. Para un vuelo a las 22:25, salid hacia el aeropuerto sobre las 18:30.</li>
+        <li><strong>El 26:</strong> el museo por la mañana, siesta y rave.</li>
+        <li><strong>El 27:</strong> Alejandría con salida a media mañana. Es el día exigente, justo después de la rave. La Biblioteca cierra pronto los sábados: confirmad el horario o poned la visita antes que Qaitbay.</li>
+        <li><strong>El 28:</strong> pirámides por la mañana, Fayún por la tarde y cena de cumpleaños allí.</li>
+        <li><strong>El 29:</strong> de Fayún a Luxor, pasando por el aeropuerto de El Cairo.</li>
+        <li><strong>El 30:</strong> globo y orilla oeste; faluca por la tarde.</li>
+        <li><strong>El 31:</strong> Karnak y vuelo a El Cairo. Si el viento cancela el globo del 30, preguntad por volar el 31 y pasad Karnak a las 9:00.</li>
       </ul>
     </div>
-    <div>
-      <h2>Ideas extra si sobra energía</h2>
+    <div data-plan="a">
+      <h2>Reservas</h2>
       <ul>
-        <li>Espectáculo de luz y sonido de las pirámides, cualquier noche menos la de la rave.</li>
-        <li>Paseo en camello por el mirador Panorama.</li>
-        <li>Torre de El Cairo al anochecer.</li>
+        <li>Vuelos El Cairo → Luxor (29, por la tarde) y Luxor → El Cairo (31, hacia las 14:30).</li>
+        <li>Entrada del Grand Egyptian Museum el 26 a las 9:00 (solo online, con hora).</li>
+        <li>Globo en Luxor el 30, con un operador con seguro y reembolso si no se vuela.</li>
+        <li>Tren o coche El Cairo ⇄ Alejandría (27).</li>
+        <li>Conductor privado a Fayún (28) y de Fayún al aeropuerto (29).</li>
+        <li>Alojamiento en Fayún (1 noche), El Cairo (3) y Luxor (2).</li>
+      </ul>
+    </div>
+    <div data-plan="b">
+      <h2>Por qué este orden</h2>
+      <ul>
+        <li><strong>El 26:</strong> el museo por la mañana, siesta y rave.</li>
+        <li><strong>El 27:</strong> mañana libre, pirámides por la tarde y Old Cairo por la noche.</li>
+        <li><strong>El 28:</strong> Alejandría en tren y cena de cumpleaños en barca.</li>
+        <li><strong>El 29:</strong> primer vuelo a Luxor y orilla este. Se duerme poco.</li>
+        <li><strong>El 30:</strong> globo y orilla oeste; faluca por la tarde. No hay otro amanecer libre si el viento cancela el globo.</li>
+        <li><strong>El 31:</strong> Asuán en media jornada y vuelo directo a El Cairo. Si el coche se retrasa, se acorta Elefantina; con retraso en el vuelo queda poco margen para el de Madrid.</li>
+      </ul>
+    </div>
+    <div data-plan="b">
+      <h2>Reservas</h2>
+      <ul>
+        <li>Vuelos El Cairo → Luxor (29, primera hora) y Asuán → El Cairo (31, por la tarde).</li>
+        <li>Entrada del Grand Egyptian Museum el 26 a las 9:00 (solo online, con hora).</li>
+        <li>Globo en Luxor el 30, con un operador con seguro y reembolso si no se vuela.</li>
+        <li>Tren El Cairo ⇄ Alejandría y cena en barca por el Nilo (28).</li>
+        <li>Coche privado Luxor → Asuán (31, salida a las 6:30).</li>
+        <li>Alojamiento en El Cairo (4 noches) y Luxor (2).</li>
       </ul>
     </div>
     <div class="full warn">
-      <strong>Aviso:</strong> el Ramadán de 2027 acaba hacia el 9 de marzo, así que el viaje cae después y los horarios deberían ser los normales. Aun así, revisad las webs oficiales unas semanas antes.
+      <strong>Aviso:</strong> los horarios de vuelos y trenes de marzo de 2027 aún no están publicados o confirmados. El Ramadán de 2027 acaba hacia el 9 de marzo, así que el viaje cae después. Revisad las webs oficiales unas semanas antes.
     </div>
   </div>
 </section>
@@ -498,183 +629,192 @@ html { scroll-padding-top: 4.5rem; }
   var LBL = { act: 'Entradas', trans: 'Transporte', food: 'Comida', lodge: 'Alojamiento' };
   var KEYS = ['act', 'trans', 'food', 'lodge'];
   /* Habitación doble por noche (€), repartida entre dos personas. El 31 no hay noche: el vuelo sale a las 22:25. */
+  var cairo = { room: 64, n: 'El Cairo centro' }, luxor = { room: 50, n: 'Luxor' };
   var LODGE = {
-    jue25: { room: 70, n: 'Giza' }, vie26: { room: 70, n: 'Giza' },
-    sab27: { room: 64, n: 'Zamalek / Downtown' }, dom28: { room: 64, n: 'Zamalek / Downtown' },
-    lun29: { room: 64, n: 'Zamalek / Downtown' }, mar30: { room: 64, n: 'Zamalek / Downtown' }
+    jue25: cairo, vie26: cairo, sab27a: cairo, sab27b: cairo,
+    dom28a: { room: 60, n: 'Fayún' }, dom28b: cairo,
+    lun29a: luxor, lun29b: luxor, mar30: luxor
   };
   var eur = function (n) { return '€' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
-  var FLIGHT = 256; /* € por persona, ida y vuelta */
+  var FLIGHT = 256; /* € por persona, Madrid ⇄ El Cairo, ida y vuelta */
 
   /* ---------- Costes por evento (orden en cada día), € por persona ---------- */
   var COST = {
     jue25: ['act:23,trans:8', 'food:10'],
-    vie26: ['act:13,trans:3', 'food:12', 'act:120'],
-    sab27: ['', 'act:27,trans:5', 'trans:8'],
-    dom28: ['act:12,trans:4', 'act:8', 'food:50,trans:3'],
-    lun29: ['trans:10', 'act:4', 'act:4,food:18,trans:2', 'act:6', 'trans:10'],
-    mar30: ['act:15,trans:25', 'act:45', 'food:15'],
-    mie31: ['act:10,trans:4', 'food:12', 'food:4,note:Compras aparte', 'trans:8']
+    vie26: ['trans:4', 'act:27', 'food:12', 'trans:5', 'act:120,trans:6'],
+    sab27a: ['', 'trans:10', 'food:18', 'act:4,trans:2', 'act:4,trans:2', '', 'trans:10'],
+    sab27b: ['', 'act:13,trans:5', 'trans:4', 'food:15,trans:3'],
+    dom28a: ['act:13,trans:4', 'trans:25', 'food:12', 'act:3', '', 'food:25'],
+    dom28b: ['trans:10', 'act:4,trans:2', 'act:4,trans:2', 'food:18', 'act:6,trans:2', 'trans:10', 'food:50,trans:3'],
+    lun29a: ['act:5,trans:8', 'trans:30', 'trans:90', 'act:9,food:15,trans:4'],
+    lun29b: ['trans:94', 'act:11,trans:3', 'food:12', 'act:9', 'food:15,trans:2'],
+    mar30: ['act:80', 'act:13,trans:20', 'act:8', 'act:4', 'food:12', 'act:8', 'food:15,trans:2'],
+    mie31a: ['act:11,trans:3', 'food:12', 'trans:94', 'food:15', ''],
+    mie31b: ['trans:40', 'act:10,trans:6', 'trans:8', 'food:12', 'trans:100', 'food:15', '']
   };
   var EXTRA = {
-    jue25: {}, vie26: { food: 18, n: 'desayuno y cenas' }, sab27: { food: 25, n: 'desayuno y cenas' },
-    dom28: { food: 15, n: 'desayuno y comida' }, lun29: { food: 14, n: 'desayuno y cena' },
-    mar30: { food: 15, trans: 6, n: 'desayuno, comida y taxis' }, mie31: { food: 14, n: 'desayuno y cena' }
+    jue25: {}, vie26: { food: 14, n: 'desayuno y cena' },
+    sab27a: { food: 14, n: 'desayuno y cena' }, sab27b: { food: 18, n: 'desayuno y comida' },
+    dom28a: { food: 8, n: 'desayuno y agua' }, dom28b: { food: 6, n: 'desayuno' },
+    lun29a: { food: 16, n: 'desayuno y comida' }, lun29b: { food: 8, n: 'desayuno' },
+    mar30: { food: 8, n: 'desayuno' },
+    mie31a: { food: 8, n: 'desayuno' }, mie31b: { food: 8, n: 'desayuno' }
   };
-  var NAMES = { jue25: 'Jue 25', vie26: 'Vie 26', sab27: 'Sáb 27', dom28: 'Dom 28', lun29: 'Lun 29', mar30: 'Mar 30', mie31: 'Mié 31' };
 
-  /* ---------- Opciones de transporte, entradas y comida por día ---------- */
+  /* ---------- Opciones de transporte, entradas, comida y alojamiento ---------- */
+  var SLEEP = {
+    cairo: [
+      ['Hotel 4* en Zamalek', '€55–90 por habitación', 'Calles tranquilas, cafés a pie y cerca del Nilo. Estimado: €64 por noche.'],
+      ['Hotel 3–4* en Downtown', '€45–80 por habitación', 'Más céntrico y ruidoso; cerca de la estación de Ramsés y del metro.']
+    ],
+    fayum: [
+      ['Lodge o ecolodge en Tunis Village', '€45–90 por habitación', 'Pide cena en el alojamiento para el cumpleaños y avisa de que queréis tarta. Estimado: €60.'],
+      ['Casa de huéspedes en el pueblo', '€25–45 por habitación', 'Más sencilla; comprueba agua caliente y valoraciones.']
+    ],
+    luxor: [
+      ['Hotel 3–4* en la orilla este (29 y 30)', '€35–70 por habitación', 'Cerca del Templo de Luxor y de la Corniche. Estimado: €50.'],
+      ['Casa de huéspedes en la orilla oeste', '€25–50 por habitación', 'Más tranquila y junto a los yacimientos; para cenar en el centro hay que cruzar el río.']
+    ]
+  };
+  var BOAT_DINNER = ['Cena en barco por el Nilo', '€45–60 por persona', 'Muchos incluyen danza del vientre y tanoura. Pide mesa junto al escenario y avisa del cumpleaños. Estimado: €50.'];
+  var GEM = ['Grand Egyptian Museum', '~€27', 'Solo online, con franja horaria, en tickets.gem.eg. Descuento con carné de estudiante.'];
+  var PYR = ['Recinto de las pirámides y Esfinge', '~€13', 'El interior de la Gran Pirámide (~€22) es un extra.'];
+  var ALEX_TICK = [
+    ['Biblioteca de Alejandría', '~€4', 'Planetario y museos se pagan aparte. Los sábados cierra antes y los viernes no abre.'],
+    ['Ciudadela de Qaitbay', '~€4', 'Se paga en taquilla.']
+  ];
+  var ALEX_FOOD = ['Marisco frente al mar', '€15–25 por persona', 'En Anfushi el pescado se elige por peso y lo cocinan al momento.'];
+  var ALEX_TRAIN = ['Tren ENR Ramsés ⇄ Alejandría', '€8–12 por trayecto', 'Primera clase con aire acondicionado, unas 2 h 20. Compra con antelación.'];
+  var ALEX_TAXI = ['Taxi o Uber en Alejandría', '€1–4 por trayecto', 'Las paradas están a 3–6 km entre sí.'];
+  var BALLOON = ['Globo aerostático', '€60–120 por persona', 'Vuelo compartido de 45–60 min con traslado. Depende del viento: reserva con reembolso y confirma seguro. Estimado: €80.'];
+  var LX_TEMPLE = ['Templo de Luxor', '~€9', 'Abre hasta la noche; iluminado merece la pena.'];
+  var KARNAK = ['Templo de Karnak', '~€11', 'Calculad 3 h.'];
+  var LX_FOOD = ['Cena junto al Nilo', '€10–20 por persona', 'Terrazas en la Corniche o en la orilla oeste.'];
+  var LX_TAXI = ['Taxi en Luxor', '€2–5 por trayecto', 'Pacta el precio antes de subir.'];
+  var MADRID_DINNER = ['Cena en el aeropuerto', '€10–20', 'Hay tiempo de sobra antes del vuelo de las 22:25.'];
+  var BIG_BAGS = ['Maletas', '', 'Comprueba el equipaje incluido en el vuelo interno: suele ser menor que el del internacional.'];
+
   var OPTS = {
     jue25: {
       trans: [
-        ['Uber o Careem', '€12–18 por coche', 'Pídelo en la app al salir de la terminal. Unos 45–75 min hasta Giza a esa hora.'],
-        ['Traslado privado con cartel', '€25–35 por coche', 'Lo reserva el hotel o una agencia. Es lo más cómodo tras un vuelo nocturno.'],
-        ['Taxi oficial del aeropuerto', '€15–25', 'Pacta el precio total antes de subir; el taxímetro no suele usarse.']
+        ['Uber o Careem', '€10–18 por coche', 'Pídelo en la app al salir de la terminal. Unos 45–60 min hasta el centro.'],
+        ['Traslado privado con cartel', '€20–30 por coche', 'Lo reserva el hotel. Es lo más cómodo tras un vuelo nocturno.']
       ],
       tick: [
-        ['Visado a la llegada', '~€23', 'US$25 en ventanilla de banco antes de inmigración, o e-visa online por el mismo importe. Pasaporte con 6 meses de validez.'],
-        ['eSIM o SIM local', '€8–15', 'Opcional. Compra la eSIM antes de salir para tener datos al aterrizar.']
+        ['Visado a la llegada', '~€23', 'US$25 en ventanilla de banco antes de inmigración, o e-visa online. Pasaporte con 6 meses de validez.'],
+        ['eSIM o SIM local', '€8–15', 'Opcional. Compra la eSIM antes de salir.']
       ],
       food: [
-        ['Cena ligera cerca del hotel', '€6–12', 'Koshari, falafel (ta’amiya), ful o shawarma.'],
-        ['Terraza del hotel con vistas', '€15–25', 'Más cara, pero evita buscar nada a las 23:00.'],
+        ['Cena ligera cerca del hotel', '€6–12', 'Koshari, ta’amiya, ful o shawarma.'],
         ['Primer día', '', 'Agua embotellada y sin hielo ni ensaladas crudas hasta que el estómago se adapte.']
       ],
-      sleep: [
-        ['Hotel 3–4* con vistas a las pirámides (25 y 26)', '€45–90 por habitación', 'Zona de la avenida de las Pirámides o Nazlet el-Semman. Pide habitación con terraza o vista y confirma que incluye desayuno. Estimado: €70.'],
-        ['Apartamento o boutique en Giza', '€35–60 por habitación', 'Opción más barata, a costa de vistas y servicios.'],
-        ['Lujo clásico junto al recinto', '€200 o más', 'Fuera de este presupuesto.']
-      ]
+      sleep: SLEEP.cairo
     },
     vie26: {
       trans: [
-        ['Desde el hotel al recinto', '€0–3', 'A pie o en taxi corto. Llega a la apertura para evitar el calor.'],
-        ['Camello o caballo por la meseta', '€8–15', 'Negocia el precio total y la duración antes de montar. El mirador Panorama también se hace en coche.'],
-        ['A la rave', '€0–3', 'Se celebra en el complejo de las Grandes Pirámides, a pocos minutos del hotel: a pie o en taxi corto. Para volver de madrugada, pide el coche con antelación.']
+        ['Uber o Careem hotel ⇄ GEM', '€5–8 por trayecto', 'Unos 45–60 min desde el centro.'],
+        ['A la rave y vuelta', '€6–10 por trayecto', 'De madrugada pide el coche con antelación.']
       ],
-      tick: [
-        ['Recinto de las pirámides y Esfinge', '~€13', 'Taquilla en la entrada. Con carné de estudiante internacional suele haber descuento.'],
-        ['Interior de la Gran Pirámide', '~€22', 'Extra con cupo limitado; espacio estrecho y caluroso.'],
-        ['Pirámide de Kefrén (interior)', '~€5', 'Extra y menos concurrida.'],
-        ['Entrada de la rave', '€120', 'Es la partida más cara del viaje. Guarda la entrada o el QR antes de salir.']
-      ],
+      tick: [GEM, ['Entrada de la rave', '€120', 'Guarda la entrada o el QR antes de salir.']],
       food: [
-        ['Comida con vistas a las pirámides', '€12–20', 'Restaurantes de la avenida de las Pirámides; reserva mesa en terraza.'],
-        ['Antes de la rave', '€4–8', 'Koshari o shawarma rápido; lleva agua.'],
-        ['Desayuno', '', 'Suele incluirse en el hotel.']
+        ['Cafetería del GEM o cercanías', '€8–15', 'Práctica para volver pronto al hotel.'],
+        ['Antes de la rave', '€4–8', 'Algo rápido; lleva agua.']
       ]
     },
-    sab27: {
-      trans: [
-        ['Uber o Careem hotel → GEM', '€4–6 por coche', 'Unos 10–20 min. Deja las maletas en consigna del museo o con el hotel.'],
-        ['GEM → hotel del centro', '€8–15 por coche', '45–90 min según el tráfico. Pide el coche con maletero grande.'],
-        ['Traslado privado con espera', '€30–40', 'Un solo conductor para museo y cambio de hotel.']
-      ],
-      tick: [
-        ['Grand Egyptian Museum', '~€27', 'Compra en tickets.gem.eg y elige franja horaria. Descuento con carné de estudiante.'],
-        ['Audioguía o guía', '€8–15', 'Opcional. Se contrata en el museo.']
-      ],
-      food: [
-        ['Cafetería del GEM', '€8–15', 'Práctica para no salir y volver a entrar.'],
-        ['Cena de llegada en Zamalek', '€12–20', 'Cocina egipcia moderna o un pescado a la parrilla.'],
-        ['Para picar', '€3–6', 'Zumos frescos y pastas en cafés de Zamalek.']
-      ],
-      sleep: [
-        ['Hotel 4* en Zamalek (27 al 30)', '€55–90 por habitación', 'Calles tranquilas, cafés y tiendas a pie, y cerca del Nilo. Estimado: €64 por noche, 4 noches.'],
-        ['Hotel 3–4* en Downtown', '€45–80 por habitación', 'Más céntrico y ruidoso; cerca de museos y del metro.'],
-        ['Apartamento en Zamalek', '€40–70 por noche', 'Útil si queréis cocina; comprueba valoraciones y la conexión del edificio.']
-      ]
+    sab27a: {
+      trans: [ALEX_TRAIN, ['Coche privado todo el día', '€70–100', 'Ida y vuelta (~440 km) con paradas. Más flexible tras la rave.'], ALEX_TAXI],
+      tick: ALEX_TICK,
+      food: [ALEX_FOOD, ['Cena en ruta o en El Cairo', '€8–15', 'Llegáis hacia las 21:30.']]
     },
-    dom28: {
+    sab27b: {
       trans: [
-        ['Uber o Careem entre paradas', '€2–5 por trayecto', 'Es lo más práctico en Old Cairo; las distancias son cortas.'],
-        ['De la Ciudadela al parque Al-Azhar', '€1–2 en coche', 'Unos 2 km; 5–10 min en coche o 25 min a pie con calor.'],
-        ['Conductor para la mañana', '€25–35', 'Medio día con espera, si prefieres no pedir coches.']
+        ['Uber o Careem hotel → Giza', '€5–8 por coche', 'Unos 45–60 min.'],
+        ['Giza → Old Cairo', '€5–9 por coche', 'Con tráfico de tarde, cerca de 1 h.']
       ],
-      tick: [
-        ['Parque Al-Azhar (opcional)', '~€2', 'Pausa con vistas al Cairo islámico. Cierra por la noche; salta esta parada si vais con prisa.'],
-        ['Ciudadela de Saladino', '~€10', 'Incluye la mezquita de Alabastro; algunos museos van aparte.'],
-        ['Calle Al-Muizz', 'Gratis', 'El paseo es libre; mezquitas y minaretes cobran €2–5 cada uno.'],
-        ['Faluca al atardecer', '€10–20 por barca', 'Pacta precio total y duración. Pide tarta o flores a un hotel o pastelería con antelación.']
-      ],
-      food: [
-        ['Desayuno y almuerzo en Old Cairo', '€4–10', 'Cafés de Al-Muizz o el parque Al-Azhar.'],
-        ['Cena en barco por el Nilo con danza del vientre', '€45–60 por persona', 'Cena y espectáculo de danza del vientre (a menudo con tanoura). Pregunta si las bebidas están incluidas y pide mesa junto al escenario. Estimado: €50.'],
-        ['Rooftop sin espectáculo', '€30–50 por persona', 'Zamalek o Downtown. Alternativa más tranquila, con vistas al Nilo.'],
-        ['Danza del vientre en un hotel o restaurante', '€40–70 por persona', 'Si el barco está completo; muchos salones de hoteles de 5* programan espectáculo. Reserva con días de antelación.']
-      ]
+      tick: [PYR, ['Khan el-Khalili', 'Gratis', 'Regatea entre un 30% y un 50% del primer precio.'], ['Té y shisha en El Fishawy', '€1–6', 'Té de menta €1–2, shisha €3–6.']],
+      food: [['Cena en Old Cairo', '€12–20', 'Café Naguib Mahfouz u otros restaurantes del bazar.'], ['Comida', '€6–12', 'Antes de salir hacia Giza.']]
     },
-    lun29: {
+    dom28a: {
       trans: [
-        ['Tren ENR Ramsés → Alejandría', '€8–12 por trayecto', 'Primera clase con aire acondicionado, unas 2 h 30. Compra con antelación en la estación o en la web de ferrocarriles.'],
-        ['Autobús (Go Bus, Blue Bus)', '€5–8 por trayecto', 'Unas 3 h; sale de las estaciones de autobús, no de Ramsés.'],
-        ['Coche privado todo el día', '€70–100', 'Ida y vuelta (~440 km) con paradas en Alejandría.'],
-        ['Taxi o Uber en Alejandría', '€1–4 por trayecto', 'Las paradas están a 3–6 km entre sí.']
+        ['Conductor privado hotel → pirámides → Fayún', '€45–70 por coche', 'Con las maletas en el maletero. Acordad también la mañana del 29.']
       ],
-      tick: [
-        ['Biblioteca de Alejandría', '~€4', 'Planetario y museos, €2–6 extra. Taquilla de domingo a jueves.'],
-        ['Ciudadela de Qaitbay', '~€4', 'Se paga en taquilla; lleva efectivo.'],
-        ['Catacumbas de Kom el-Shoqafa', '~€6', 'Opcional; cierra a primera hora de la tarde.']
-      ],
+      tick: [PYR, ['Talleres de cerámica de Tunis', 'Gratis', 'Se entra libremente; las piezas se compran en el taller.']],
       food: [
-        ['Marisco frente al mar', '€15–25 por persona', 'En Anfushi hay locales de pescado por peso: eliges, lo pesan y lo cocinan.'],
-        ['Ful y falafel al desayuno', '€2–4', 'Puestos y locales populares del centro.'],
-        ['Café histórico', '€5–8', 'Plaza Saad Zaghloul o la Corniche.'],
-        ['Cena en El Cairo', '€10–15', 'Llegáis hacia las 21:00; algo sencillo cerca del hotel.']
-      ]
+        ['Comida en Tunis Village', '€8–15', 'Pato o paloma a la brasa, platos de la zona.'],
+        ['Cena de cumpleaños en el alojamiento', '€20–30 por persona', 'Pide el menú y la tarta con antelación. Estimado: €25.']
+      ],
+      sleep: SLEEP.fayum
+    },
+    dom28b: {
+      trans: [ALEX_TRAIN, ALEX_TAXI],
+      tick: ALEX_TICK.concat([['Catacumbas de Kom el-Shoqafa', '~€6', 'Cierran a media tarde.']]),
+      food: [ALEX_FOOD, BOAT_DINNER]
+    },
+    lun29a: {
+      trans: [
+        ['Conductor Fayún → Wadi El Rayan → aeropuerto', '€60–90 por coche', 'Unas 3 h desde Fayún hasta la terminal. Salid con margen.'],
+        ['Vuelo El Cairo → Luxor', '€60–130 por persona', 'EgyptAir o Air Cairo, cerca de 1 h. Estimado: €90.'],
+        BIG_BAGS
+      ],
+      tick: [['Wadi El Rayan', '~€5', 'Área protegida con cascadas y dunas.'], LX_TEMPLE],
+      food: [['Comida en ruta', '€6–12', 'O en el aeropuerto de El Cairo.'], LX_FOOD],
+      sleep: SLEEP.luxor
+    },
+    lun29b: {
+      trans: [
+        ['Vuelo El Cairo → Luxor', '€60–130 por persona', 'Primera hora, cerca de 1 h. Estimado: €90.'],
+        ['Taxi al aeropuerto de El Cairo', '€8–15 por coche', 'Pedidlo la víspera para las 4:30.'],
+        LX_TAXI, BIG_BAGS
+      ],
+      tick: [KARNAK, LX_TEMPLE],
+      food: [['Comida cerca del hotel', '€8–15', 'Algo ligero antes de la siesta.'], LX_FOOD],
+      sleep: SLEEP.luxor
     },
     mar30: {
       trans: [
-        ['Coche privado con conductor', '€45–60 por coche', 'Saqqara y Dahshur en 4–5 h, con espera. Es lo más práctico.'],
-        ['Excursión de medio día con guía', '€25–40 por persona', 'Recogen en el hotel; menos flexible.'],
-        ['Uber o Careem Zamalek ↔ Khan el-Khalili', '€3–5 por trayecto', 'Mejor pedir el coche a pie de calle ancha.'],
-        ['Hasta el punto de salida de los buggies', '€0–20 por persona', 'El conductor de Saqqara puede esperar. Con operador, la recogida en el hotel cuesta €10–20 por persona.']
+        ['Coche con conductor en la orilla oeste', '€30–45 por coche', 'Recoge tras el globo y espera en cada yacimiento.'],
+        ['Barca pública entre orillas', '<€1', 'Alternativa al puente para cruzar el Nilo.'],
+        LX_TAXI
       ],
       tick: [
-        ['Saqqara', '~€10', 'Pirámide de Zoser y tumbas; Serapeum y algunas tumbas se pagan aparte.'],
-        ['Dahshur', '~€5', 'Pirámides Roja y Romboidal; se puede entrar a la Roja.'],
-        ['Buggies o quads en el desierto (opcional)', '~€45 por persona', 'Buggy de 2 plazas €60–120 por 1–2 h, o quad €20–35 por hora. Con puesta de sol €40–70. Confirma casco, gafas, buff y seguro, y reserva con antelación.'],
-        ['Khan el-Khalili', 'Gratis', 'El mercado es libre. Regatea entre un 30% y un 50% del primer precio.'],
-        ['Té y shisha en El Fishawy', '€1–6', 'Té de menta €1–2, shisha €3–6.']
+        BALLOON,
+        ['Valle de los Reyes', '~€13', 'Incluye tres tumbas; las premium (Tutankamón, Seti I) se pagan aparte.'],
+        ['Hatshepsut y Medinet Habu', '~€8 y ~€4', 'Los Colosos de Memnón son gratis. Lleva tarjeta: muchas taquillas no aceptan efectivo.'],
+        ['Faluca', '€10–20 por barca', 'Pacta precio total y duración.']
       ],
-      food: [
-        ['Comida en ruta', '€6–12', 'Pollo a la parrilla y ensaladas en locales de carretera.'],
-        ['Cena cerca de Khan el-Khalili', '€12–20', 'Café Naguib Mahfouz u otros restaurantes del bazar.'],
-        ['Té y agua en la ruta de buggies', '€2–4', 'Muchos operadores incluyen un té beduino al final.']
-      ]
+      food: [['Comida en la orilla oeste', '€8–15', 'Restaurantes junto a Medinet Habu.'], LX_FOOD]
     },
-    mie31: {
+    mie31a: {
       trans: [
-        ['Uber o Careem al NMEC', '€4–6 por coche', 'Está en Fustat, cerca del Cairo copto.'],
-        ['Paseo por Zamalek', 'Gratis', 'A pie desde el hotel; la isla se recorre en 30–40 min con paradas.'],
-        ['Hotel → aeropuerto', '€10–18 por coche', 'Entre 1 h y 1 h 30. Sal a las 18:30 como máximo.'],
-        ['Traslado privado reservado', '€25–30', 'Más seguro para no perder el vuelo de las 22:25.']
+        LX_TAXI,
+        ['Vuelo Luxor → El Cairo', '€60–130 por persona', 'Hacia las 14:30, cerca de 1 h. Estimado: €90.'],
+        BIG_BAGS
       ],
-      tick: [
-        ['Museo de las Momias (NMEC)', '~€10', 'Taquilla en el museo. Reserva 2 h para las momias reales.']
+      tick: [KARNAK],
+      food: [['Comida antes de volar', '€8–15', 'Cerca del hotel.'], MADRID_DINNER]
+    },
+    mie31b: {
+      trans: [
+        ['Coche privado Luxor → Asuán', '€70–100 por coche', '3–3,5 h. Que os deje en el aeropuerto de Asuán. Estimado: €40 por persona.'],
+        ['Barcas a Philae y Elefantina', '€10–20 por barca', 'Pacta precio total con espera.'],
+        ['Vuelo Asuán → El Cairo', '€70–140 por persona', 'Cerca de 1,5 h. Elige el que deje más margen para el de Madrid. Estimado: €100.'],
+        BIG_BAGS
       ],
-      food: [
-        ['Koshari de comida', '€2–4', 'Abu Tarek, en Downtown, es la parada clásica.'],
-        ['Última comida tranquila en Zamalek', '€10–15', 'Algo sentado y sin prisas antes de recoger las maletas.'],
-        ['Cena en el aeropuerto', '€10–20', 'Más cara que en la ciudad; cena antes si puedes.']
-      ]
+      tick: [['Templo de Philae', '~€10', 'La barca se paga aparte.'], ['Pueblo nubio', 'Gratis', 'Se visita en barca desde Asuán o Elefantina.']],
+      food: [['Comida junto al Nilo', '€8–15', 'En el pueblo nubio o cerca del embarcadero.'], MADRID_DINNER]
     }
   };
 
   /* ---------- Geografía (lon, lat) ---------- */
   var P = {
-    air: { lon: 31.405, lat: 30.112, l: 'Aeropuerto', full: 'Aeropuerto de El Cairo (CAI)', t: 'hub' },
-    hg: { lon: 31.1435, lat: 29.9795, l: 'Hotel Giza', full: 'Hotel en Giza, junto a las pirámides', t: 'hotel' },
+    air: { lon: 31.405, lat: 30.112, l: 'Aeropuerto CAI', full: 'Aeropuerto de El Cairo (CAI)', t: 'hub' },
+    hz: { lon: 31.2195, lat: 30.0625, l: 'Hotel El Cairo', full: 'Hotel en El Cairo (Zamalek / Downtown)', t: 'hotel' },
+    gem: { lon: 31.1166, lat: 29.9941, l: 'GEM', full: 'Grand Egyptian Museum', t: 'mus' },
+    rave: { lon: 31.1298, lat: 29.9762, l: 'Rave', full: 'Rave en el complejo de las Grandes Pirámides de Guiza (punto aproximado)', t: 'party' },
     piram: { lon: 31.1342, lat: 29.9792, l: 'Gran Pirámide', full: 'Gran Pirámide de Keops', t: 'pyr' },
     esf: { lon: 31.1376, lat: 29.9753, l: 'Esfinge', full: 'Gran Esfinge', t: 'pyr' },
-    pan: { lon: 31.1215, lat: 29.967, l: 'Mirador Panorama', full: 'Mirador Panorama', t: 'hub' },
-    gem: { lon: 31.1166, lat: 29.9941, l: 'GEM', full: 'Grand Egyptian Museum', t: 'mus' },
-    hz: { lon: 31.2195, lat: 30.0625, l: 'Hotel Zamalek', full: 'Hotel en Zamalek', t: 'hotel' },
-    ibn: { lon: 31.2497, lat: 30.0288, l: 'Ibn Tulun', full: 'Mezquita de Ibn Tulun', t: 'mon' },
-    cit: { lon: 31.2611, lat: 30.0287, l: 'Ciudadela', full: 'Ciudadela de Saladino', t: 'mon' },
-    muz: { lon: 31.2583, lat: 30.04, l: 'Calle Al-Muizz', full: 'Calle Al-Muizz (Bab Zuweila)', t: 'mon' },
-    fal: { lon: 31.23, lat: 30.042, l: 'Faluca', full: 'Embarcadero de faluca en la Corniche', t: 'hub' },
-    cena: { lon: 31.2255, lat: 30.056, l: 'Cena', full: 'Cena de cumpleaños en barco con danza del vientre', t: 'food' },
+    khan: { lon: 31.2625, lat: 30.0478, l: 'Khan el-Khalili', full: 'Old Cairo: Khan el-Khalili y El Fishawy', t: 'mon' },
+    cena: { lon: 31.2255, lat: 30.056, l: 'Cena en barca', full: 'Cena de cumpleaños en barca por el Nilo', t: 'food' },
     ram: { lon: 31.2465, lat: 30.0626, l: 'Ramsés', full: 'Estación de Ramsés (El Cairo)', t: 'hub' },
     ben: { lon: 31.19, lat: 30.46, l: 'Benha', full: 'Benha', t: 'sm' },
     tan: { lon: 31.0, lat: 30.79, l: 'Tanta', full: 'Tanta', t: 'sm' },
@@ -683,18 +823,36 @@ html { scroll-padding-top: 4.5rem; }
     alxr: { lon: 29.906, lat: 31.193, l: 'Alejandría', full: 'Alejandría (estación Misr)', t: 'hub' },
     bib: { lon: 29.9092, lat: 31.2087, l: 'Biblioteca', full: 'Biblioteca de Alejandría', t: 'mus' },
     qai: { lon: 29.8855, lat: 31.2138, l: 'Qaitbay', full: 'Ciudadela de Qaitbay', t: 'mon' },
-    mar: { lon: 29.8905, lat: 31.208, l: 'Marisco', full: 'Comida de marisco en Anfushi', t: 'food' },
+    mar: { lon: 29.8905, lat: 31.208, l: 'Marisco', full: 'Comida de marisco en la Corniche', t: 'food' },
     kom: { lon: 29.8934, lat: 31.1779, l: 'Kom el-Shoqafa', full: 'Catacumbas de Kom el-Shoqafa', t: 'pyr' },
-    saq: { lon: 31.2163, lat: 29.8713, l: 'Saqqara', full: 'Saqqara (Pirámide escalonada)', t: 'pyr' },
-    dah: { lon: 31.2075, lat: 29.8, l: 'Dahshur', full: 'Dahshur (Pirámides Roja y Romboidal)', t: 'pyr' },
-    bug: { lon: 31.2185, lat: 29.84, l: 'Buggies', full: 'Buggies en el desierto de Saqqara (opcional, punto aproximado)', t: 'party' },
-    khan: { lon: 31.2625, lat: 30.0478, l: 'Khan el-Khalili', full: 'Khan el-Khalili y El Fishawy', t: 'mon' },
-    nmec: { lon: 31.251, lat: 29.999, l: 'NMEC', full: 'Museo de las Momias (NMEC)', t: 'mus' },
-    rave: { lon: 31.1298, lat: 29.9762, l: 'Rave', full: 'Rave en el complejo de las Grandes Pirámides de Guiza (punto aproximado)', t: 'party' },
-    azh: { lon: 31.2653, lat: 30.0405, l: 'Al-Azhar', full: 'Parque Al-Azhar', t: 'hub' }
+    tunis: { lon: 30.478, lat: 29.398, l: 'Tunis Village', full: 'Tunis Village (Fayún)', t: 'hotel' },
+    qarun: { lon: 30.56, lat: 29.445, l: 'Lago Qarun', full: 'Atardecer en el lago Qarun', t: 'hub' },
+    rayan: { lon: 30.415, lat: 29.205, l: 'Wadi El Rayan', full: 'Cascadas y dunas de Wadi El Rayan', t: 'hub' },
+    lxr: { lon: 32.707, lat: 25.671, l: 'Aeropuerto LXR', full: 'Aeropuerto de Luxor (LXR)', t: 'hub' },
+    lxh: { lon: 32.646, lat: 25.694, l: 'Hotel Luxor', full: 'Hotel en Luxor, orilla este', t: 'hotel' },
+    lxt: { lon: 32.6391, lat: 25.6995, l: 'Templo de Luxor', full: 'Templo de Luxor', t: 'mon' },
+    kar: { lon: 32.6573, lat: 25.7188, l: 'Karnak', full: 'Templo de Karnak', t: 'mon' },
+    bal: { lon: 32.617, lat: 25.709, l: 'Globo', full: 'Globo aerostático sobre la orilla oeste (despegue aproximado)', t: 'party' },
+    vok: { lon: 32.6014, lat: 25.7402, l: 'Valle de los Reyes', full: 'Valle de los Reyes', t: 'pyr' },
+    hat: { lon: 32.6075, lat: 25.7372, l: 'Hatshepsut', full: 'Templo de Hatshepsut', t: 'mon' },
+    mem: { lon: 32.6105, lat: 25.7206, l: 'Memnón', full: 'Colosos de Memnón', t: 'mon' },
+    hab: { lon: 32.6008, lat: 25.7197, l: 'Medinet Habu', full: 'Templo de Medinet Habu', t: 'mon' },
+    flx: { lon: 32.632, lat: 25.69, l: 'Faluca', full: 'Faluca al atardecer en Luxor', t: 'hub' },
+    lxc: { lon: 32.648, lat: 25.706, l: 'Cena', full: 'Cena junto al Nilo en Luxor', t: 'food' },
+    asw: { lon: 32.82, lat: 23.964, l: 'Aeropuerto ASW', full: 'Aeropuerto de Asuán (ASW)', t: 'hub' },
+    phi: { lon: 32.8844, lat: 24.0257, l: 'Philae', full: 'Templo de Philae', t: 'mon' },
+    ele: { lon: 32.886, lat: 24.085, l: 'Elefantina', full: 'Isla Elefantina', t: 'mon' },
+    nub: { lon: 32.866, lat: 24.064, l: 'Pueblo nubio', full: 'Pueblo nubio de Gharb Soheil', t: 'hub' }
   };
 
-  var NILE = [[31.125, 30.19], [31.17, 30.14], [31.215, 30.10], [31.22, 30.075], [31.225, 30.05], [31.228, 30.03], [31.23, 30.01], [31.235, 29.99], [31.25, 29.96], [31.265, 29.92], [31.28, 29.88], [31.285, 29.84], [31.285, 29.78], [31.28, 29.74]];
+  var NILE = [[31.125, 30.19], [31.17, 30.14], [31.215, 30.10], [31.22, 30.075], [31.225, 30.05], [31.228, 30.03], [31.23, 30.01], [31.235, 29.99], [31.25, 29.96], [31.265, 29.92], [31.28, 29.88], [31.285, 29.84], [31.285, 29.78], [31.28, 29.74],
+    [31.25, 29.50], [31.10, 29.07], [30.90, 28.50], [30.75, 28.10], [30.85, 27.75], [31.18, 27.18], [31.70, 26.56], [32.00, 26.33], [32.25, 26.05], [32.72, 26.17], [32.75, 25.95], [32.69, 25.78], [32.665, 25.75], [32.652, 25.727], [32.636, 25.70], [32.62, 25.672], [32.60, 25.64], [32.55, 25.45], [32.55, 25.29], [32.87, 24.98], [32.93, 24.70], [32.945, 24.45], [32.89, 24.20], [32.892, 24.09], [32.875, 24.04], [32.878, 23.97], [32.89, 23.85]];
+  var LAKES = [
+    [[30.36, 29.47], [30.48, 29.43], [30.62, 29.45], [30.74, 29.49], [30.84, 29.53], [30.70, 29.54], [30.52, 29.51], [30.40, 29.50]],
+    [[30.36, 29.27], [30.42, 29.23], [30.46, 29.25], [30.41, 29.30]],
+    [[30.38, 29.17], [30.44, 29.15], [30.45, 29.20], [30.40, 29.21]]
+  ];
+  var REDSEA = [[32.55, 29.95], [32.35, 29.60], [32.65, 29.10], [33.10, 28.40], [33.60, 27.80], [33.85, 27.20], [34.00, 26.60], [34.30, 26.00], [34.90, 25.10], [35.50, 24.00], [37.0, 24.0], [37.0, 28.0], [34.75, 28.1], [34.25, 27.75], [33.60, 28.30], [33.20, 28.80], [32.75, 29.60]];
   var RES = [[31.125, 30.19], [31.05, 30.45], [30.95, 30.65], [30.82, 30.82], [30.6, 31.0], [30.45, 31.25], [30.40, 31.45]];
   var DAM = [[31.125, 30.19], [31.25, 30.45], [31.35, 30.75], [31.38, 31.04], [31.55, 31.3], [31.75, 31.45]];
   var DELTA = RES.concat([[30.40, 31.52], [31.8, 31.52]], DAM.slice().reverse());
@@ -702,6 +860,8 @@ html { scroll-padding-top: 4.5rem; }
     reg: [[29.6, 31.10], [29.70, 31.10], [29.80, 31.14], [29.90, 31.21], [30.00, 31.28], [30.07, 31.32], [30.20, 31.40], [30.40, 31.48], [30.60, 31.52], [31.95, 31.52], [31.95, 32.2], [29.6, 32.2]],
     city: [[29.85, 31.232], [29.85, 31.20], [29.872, 31.2085], [29.884, 31.2128], [29.8875, 31.2145], [29.8925, 31.2095], [29.8965, 31.202], [29.901, 31.2], [29.906, 31.2045], [29.9095, 31.2088], [29.925, 31.215], [29.955, 31.226], [29.955, 31.232]]
   };
+  var NAMES = { jue25: 'Jue 25', vie26: 'Vie 26', sab27a: 'Sáb 27', sab27b: 'Sáb 27', dom28a: 'Dom 28', dom28b: 'Dom 28', lun29a: 'Lun 29', lun29b: 'Lun 29', mar30: 'Mar 30', mie31a: 'Mié 31', mie31b: 'Mié 31' };
+
   /* t: hw autopista, main vía principal, st calle histórica, rail vía férrea */
   var ROADS = [
     { n: 'Ring Road', t: 'hw', minS: 10, p: [[31.27, 29.935], [31.33, 29.955], [31.385, 30.02], [31.405, 30.085], [31.34, 30.13], [31.25, 30.14], [31.17, 30.115], [31.105, 30.07], [31.095, 30.01], [31.13, 29.95], [31.2, 29.925], [31.27, 29.935]], lbl: [31.255, 30.1425, 0, -6] },
@@ -712,7 +872,12 @@ html { scroll-padding-top: 4.5rem; }
     { n: 'Carretera de Saqqara', t: 'main', minS: 10, p: [[31.17, 30.003], [31.185, 29.95], [31.205, 29.90], [31.216, 29.871], [31.2095, 29.80]], lbl: [31.185, 29.95, -12, 0, 'end'] },
     { n: 'Autostrad sur', t: 'main', minS: 10, p: [[31.262, 30.026], [31.265, 29.995], [31.258, 29.97], [31.25, 29.94]], lbl: null },
     { n: 'Calle Al-Muizz', t: 'st', minS: 30, p: [[31.2635, 30.048], [31.259, 30.04], [31.2595, 30.031]], lbl: null },
-    { n: 'Autopista del Desierto (El Cairo – Alejandría)', t: 'hw', minS: 0, maxS: 8, p: [[31.10, 30.02], [30.75, 30.20], [30.35, 30.42], [30.05, 30.72], [29.92, 31.0], [29.93, 31.16]], lbl: [30.33, 30.42, 14, 20, 'start'] },
+    { n: 'Carretera El Cairo – Fayún', t: 'hw', minS: 0, maxS: 20, p: [[31.134, 29.987], [31.05, 29.93], [30.98, 29.75], [30.90, 29.50], [30.84, 29.32]], lbl: [30.98, 29.75, 12, 0, 'start'], lblMin: 3 },
+    { n: 'Fayún – Tunis', t: 'main', minS: 3, maxS: 30, p: [[30.84, 29.32], [30.70, 29.34], [30.58, 29.38], [30.478, 29.398]], lbl: null },
+    { n: 'Pista a Wadi El Rayan', t: 'main', minS: 3, maxS: 30, p: [[30.478, 29.398], [30.46, 29.31], [30.415, 29.205]], lbl: null },
+    { n: 'Carretera Luxor – Asuán', t: 'hw', minS: 0, maxS: 8, p: [[32.65, 25.69], [32.58, 25.29], [32.89, 24.98], [32.96, 24.47], [32.93, 24.09], [32.89, 24.03]], lbl: [32.96, 24.47, 14, 0, 'start'] },
+    { n: 'Carretera de la orilla oeste', t: 'main', minS: 30, p: [[32.628, 25.718], [32.611, 25.722], [32.601, 25.72], [32.606, 25.732], [32.61, 25.743], [32.6014, 25.7402]], lbl: null },
+    { n: 'Autopista del Desierto (El Cairo – Alejandría)', t: 'hw', minS: 0, maxS: 8, p: [[31.10, 30.02], [30.75, 30.20], [30.35, 30.42], [30.05, 30.72], [29.92, 31.0], [29.93, 31.16]], lbl: [30.33, 30.42, 14, 20, 'start'], lblMin: 1.5 },
     { n: 'Corniche de Alejandría', t: 'main', minS: 40, p: [[29.8885, 31.2125], [29.8935, 31.208], [29.8985, 31.2005], [29.904, 31.201], [29.909, 31.207], [29.925, 31.2135], [29.953, 31.224]], lbl: [29.935, 31.2175, 0, 26], lblMin: 40 },
     { n: 'Av. Horreya (aprox.)', t: 'main', minS: 40, p: [[29.8985, 31.201], [29.91, 31.1945], [29.923, 31.1885], [29.953, 31.172]], lbl: [29.93, 31.1855, 0, 24] },
     { n: 'Vía férrea a El Cairo', t: 'rail', minS: 40, p: [[29.9063, 31.193], [29.93, 31.18], [29.955, 31.17]], lbl: [29.935, 31.1775, 0, 24] },
@@ -721,54 +886,94 @@ html { scroll-padding-top: 4.5rem; }
   var GEO = [
     { t: 'Mar Mediterráneo', p: [29.78, 31.44], maxS: 8 },
     { t: 'Delta del Nilo', p: [31.0, 31.15], maxS: 8 },
-    { t: 'Desierto occidental', p: [30.2, 30.1], maxS: 8 },
+    { t: 'Desierto occidental', p: [30.2, 30.1], minS: 1.5, maxS: 8 },
+    { t: 'Desierto occidental', p: [29.6, 27.0], maxS: 1.5 },
     { t: 'Nilo', p: [31.285, 29.83], minS: 10, maxS: 40 },
     { t: 'Mar Mediterráneo', p: [29.86, 31.226], minS: 40 },
+    { t: 'Mar Rojo', p: [35.2, 26.2], maxS: 8 },
+    { t: 'Lago Qarun', p: [30.68, 29.485], minS: 3, maxS: 30 },
+    { t: 'Nilo', p: [32.624, 25.668], minS: 10 },
     { t: 'Puerto Este', p: [29.9, 31.212], minS: 40 }
   ];
 
   /* ---------- Mapas por día ---------- */
+  var toCentre = [[31.208, 30.012], [31.205, 30.05]];
+  var trainMap = { title: 'En tren de El Cairo a Alejandría', box: [29.75, 31.65, 31.5, 29.95], mode: 'rail',
+    route: ['ram', 'ben', 'tan', 'dam', 'alxr'],
+    lab: { ram: [-16, 6, 'end'], ben: [-16, 5, 'end'], tan: [-16, 5, 'end'], dam: [16, 22, 'start'], alxr: [18, 26, 'start'] } };
+  var luxorFlight = { title: 'Vuelo de El Cairo a Luxor', box: [27.5, 36, 30.6, 25.2], mode: 'air', route: ['air', 'lxr'],
+    lab: { air: [16, 6, 'start'], lxr: [16, 6, 'start'] } };
+  var homeFlight = function (from, title) {
+    return { title: title, box: [27.5, 36, 30.6, 23.4], mode: 'air', route: [from, 'air'],
+      lab: { air: [16, 6, 'start'], lxr: [16, 6, 'start'], asw: [-16, 6, 'end'] } };
+  };
+  var alexBox = [29.86, 29.955, 31.225, 31.165];
   var MAPS = {
-    jue25: [{ title: 'Del aeropuerto a Giza', box: [31.08, 31.45, 30.15, 29.94], mode: 'car',
-      route: ['air', [31.37, 30.10], [31.33, 30.075], [31.29, 30.045], [31.24, 30.052], [31.20, 30.053], [31.208, 30.012], [31.17, 30.002], 'hg'],
-      lab: { air: [-16, -6, 'end'], hg: [-16, 28, 'start'] } }],
-    vie26: [{ title: 'Meseta de Giza', box: [31.10, 31.16, 29.995, 29.96], mode: 'walk',
-      route: ['hg', 'piram', 'esf', 'pan', 'hg', 'rave', 'hg'],
-      lab: { hg: [18, 6, 'start'], piram: [-16, -16, 'end'], esf: [16, 28, 'start'], pan: [-16, 8, 'end'], rave: [-18, 22, 'end'] },
-      note: 'La rave se celebra en el complejo de las Grandes Pirámides de Guiza; su punto exacto en el mapa es aproximado.' }],
-    sab27: [{ title: 'Del GEM al hotel del centro', box: [31.08, 31.30, 30.10, 29.94], mode: 'car',
-      route: ['hg', [31.134, 29.987], 'gem', [31.134, 29.987], [31.17, 30.002], [31.208, 30.012], [31.205, 30.05], 'hz'],
-      lab: { hg: [16, 26, 'start'], gem: [-16, -12, 'end'], hz: [16, 5, 'start'] } }],
-    dom28: [{ title: 'Old Cairo, faluca y cena', box: [31.19, 31.30, 30.075, 29.995], mode: 'car',
-      route: ['hz', [31.232, 30.05], [31.2335, 30.032], [31.245, 30.027], 'cit', 'azh', 'muz', 'fal', [31.2315, 30.05], 'cena'],
-      lab: { hz: [-16, 6, 'end'], cit: [18, 12, 'start'], azh: [18, 5, 'start'], muz: [-6, 32, 'end'], fal: [-18, 8, 'end'], cena: [-18, -10, 'end'] } }],
-    lun29: [
-      { title: 'En tren de El Cairo a Alejandría', box: [29.75, 31.65, 31.5, 29.95], mode: 'rail',
-        route: ['ram', 'ben', 'tan', 'dam', 'alxr'],
-        lab: { ram: [-16, 6, 'end'], ben: [-16, 5, 'end'], tan: [-16, 5, 'end'], dam: [16, 22, 'start'], alxr: [18, 26, 'start'] } },
-      { title: 'Alejandría: biblioteca, fuerte y catacumbas', box: [29.86, 29.955, 31.225, 31.165], mode: 'car', city: true,
-        route: ['alx', [29.904, 31.2015], 'bib', [29.9085, 31.2065], [29.904, 31.201], [29.8985, 31.2005], [29.8935, 31.208], 'qai', 'mar', [29.8925, 31.195], [29.8925, 31.185], 'kom', [29.9, 31.183], 'alx'],
-        lab: { alx: [18, 8, 'start'], bib: [18, -10, 'start'], qai: [-16, -14, 'start'], mar: [16, 22, 'start'], kom: [18, 6, 'start'] } }
-    ],
-    mar30: [{ title: 'Saqqara, Dahshur, buggies y bazar', box: [31.0, 31.36, 30.08, 29.77], mode: 'car',
-      route: ['hz', [31.208, 30.012], [31.17, 30.003], [31.185, 29.95], [31.205, 29.90], 'saq', 'dah', 'bug', [31.205, 29.90], [31.185, 29.95], [31.17, 30.003], [31.208, 30.012], 'khan'],
-      lab: { hz: [-18, -8, 'end'], saq: [-18, 6, 'end'], dah: [-18, 6, 'end'], bug: [18, 5, 'start'], khan: [18, 5, 'start'] },
-      note: 'Los buggies son opcionales. La posición exacta de la salida depende del operador.' }],
-    mie31: [{ title: 'Momias, hotel y aeropuerto', box: [31.19, 31.43, 30.13, 29.97], mode: 'car',
-      route: ['nmec', [31.2425, 30.0], [31.232, 30.03], 'hz', [31.245, 30.052], [31.29, 30.045], [31.33, 30.075], [31.37, 30.10], 'air'],
-      lab: { nmec: [-18, 6, 'end'], hz: [-18, -6, 'end'], air: [-18, 24, 'end'] },
-      note: 'El paseo por Zamalek (16:30) parte del hotel y no suma kilómetros en coche.' }]
+    jue25: [{ title: 'Del aeropuerto al centro', box: [31.17, 31.45, 30.14, 30.0], mode: 'car',
+      route: ['air', [31.37, 30.10], [31.33, 30.075], [31.29, 30.045], [31.24, 30.052], 'hz'],
+      lab: { air: [-16, -6, 'end'], hz: [-16, 28, 'end'] } }],
+    vie26: [{ title: 'Museo, hotel y rave', box: [31.08, 31.30, 30.10, 29.94], mode: 'car',
+      route: ['hz'].concat(toCentre.slice().reverse(), [[31.17, 30.002], [31.134, 29.987], 'gem', [31.134, 29.987], [31.17, 30.002]], toCentre, ['hz'], toCentre.slice().reverse(), [[31.17, 30.002], 'rave']),
+      lab: { hz: [16, 5, 'start'], gem: [-16, -12, 'end'], rave: [-16, 24, 'end'] },
+      note: 'El punto exacto de la rave es aproximado. La vuelta de madrugada repite el trayecto.' }],
+    sab27a: [trainMap,
+      { title: 'Alejandría: Corniche, fuerte y biblioteca', box: alexBox, mode: 'car', city: true,
+        route: ['alx', [29.8985, 31.2005], [29.8935, 31.208], 'mar', 'qai', [29.8935, 31.208], [29.8985, 31.2005], [29.904, 31.201], 'bib', [29.904, 31.2015], 'alx'],
+        lab: { alx: [18, 8, 'start'], bib: [18, -10, 'start'], qai: [-16, -14, 'start'], mar: [16, 22, 'start'] },
+        note: 'La vuelta en tren repite el trayecto del primer mapa.' }],
+    sab27b: [{ title: 'Pirámides por la tarde, Old Cairo por la noche', box: [31.08, 31.30, 30.10, 29.94], mode: 'car',
+      route: ['hz'].concat(toCentre.slice().reverse(), [[31.17, 30.002], 'piram', 'esf', [31.17, 30.002]], toCentre, [[31.24, 30.052], 'khan', 'hz']),
+      lab: { hz: [-16, -8, 'end'], piram: [-16, -16, 'end'], esf: [16, 28, 'start'], khan: [-6, 32, 'end'] } }],
+    dom28a: [{ title: 'De las pirámides a Fayún', box: [30.3, 31.3, 30.09, 29.3], mode: 'car',
+      route: ['hz', [31.208, 30.012], 'piram', 'esf', [31.05, 29.93], [30.98, 29.75], [30.90, 29.50], [30.84, 29.32], [30.58, 29.38], 'tunis', 'qarun'],
+      lab: { hz: [-4, -18, 'end'], piram: [-16, -12, 'end'], esf: [14, 26, 'start'], tunis: [-6, 30, 'middle'], qarun: [16, -8, 'start'] } }],
+    dom28b: [trainMap,
+      { title: 'Alejandría: fuerte, biblioteca y catacumbas', box: alexBox, mode: 'car', city: true,
+        route: ['alx', [29.8985, 31.2005], [29.8935, 31.208], 'qai', [29.8935, 31.208], [29.904, 31.201], 'bib', [29.904, 31.201], 'mar', [29.8925, 31.195], [29.8925, 31.185], 'kom', [29.9, 31.183], 'alx'],
+        lab: { alx: [18, 8, 'start'], bib: [18, -10, 'start'], qai: [-16, -14, 'start'], mar: [16, 22, 'start'], kom: [18, 6, 'start'] },
+        note: 'La cena en barca es en El Cairo, junto a Zamalek.' }],
+    lun29a: [
+      { title: 'De Wadi El Rayan al aeropuerto', box: [30.2, 31.6, 30.2, 29.1], mode: 'car',
+        route: ['tunis', 'rayan', [30.46, 29.31], [30.58, 29.38], [30.84, 29.32], [30.90, 29.50], [30.98, 29.75], [31.05, 29.93], [31.2, 29.93], [31.33, 29.955], [31.385, 30.02], 'air'],
+        lab: { tunis: [-16, -6, 'end'], rayan: [16, 8, 'start'], air: [-16, -8, 'end'] } },
+      luxorFlight,
+      { title: 'Noche en Luxor', box: [32.60, 32.74, 25.73, 25.66], mode: 'car', route: ['lxr', 'lxh', 'lxt'],
+        lab: { lxr: [-10, -18, 'end'], lxh: [16, 22, 'start'], lxt: [-16, -10, 'end'] } }],
+    lun29b: [luxorFlight,
+      { title: 'Luxor, orilla este', box: [32.60, 32.74, 25.735, 25.66], mode: 'car', route: ['lxr', 'kar', 'lxh', 'lxt', 'lxc'],
+        lab: { lxr: [-10, -18, 'end'], kar: [16, 5, 'start'], lxh: [16, 26, 'start'], lxt: [-16, 8, 'end'], lxc: [16, -6, 'start'] } }],
+    mar30: [{ title: 'Globo y orilla oeste', box: [32.56, 32.68, 25.752, 25.682], mode: 'car',
+      route: ['lxh', 'bal', 'vok', 'hat', 'mem', 'hab', 'lxh', 'flx', 'lxc'],
+      lab: { lxh: [16, 5, 'start'], bal: [16, 22, 'start'], vok: [-16, -8, 'end'], hat: [16, 14, 'start'], mem: [16, -8, 'start'], hab: [-16, 14, 'end'], flx: [-16, 18, 'end'], lxc: [16, -8, 'start'] },
+      note: 'Los cruces del Nilo van en línea recta: en barca o por el puente, que alarga el trayecto unos 15 km.' }],
+    mie31a: [
+      { title: 'Karnak y aeropuerto', box: [32.60, 32.74, 25.735, 25.66], mode: 'car', route: ['lxh', 'kar', 'lxh', 'lxr'],
+        lab: { lxh: [-16, 6, 'end'], kar: [16, 5, 'start'], lxr: [-10, -18, 'end'] } },
+      homeFlight('lxr', 'Vuelo de Luxor a El Cairo')],
+    mie31b: [
+      { title: 'De Luxor a Asuán por carretera', box: [30.9, 34.6, 25.9, 23.8], mode: 'car',
+        route: ['lxh', [32.58, 25.29], [32.89, 24.98], [32.96, 24.47], [32.93, 24.09], 'phi'],
+        lab: { lxh: [16, 6, 'start'], phi: [-16, 8, 'end'] } },
+      { title: 'Asuán: Philae, Elefantina y aeropuerto', box: [32.79, 32.95, 24.11, 23.95], mode: 'car',
+        route: ['phi', [32.89, 24.035], 'ele', 'nub', 'asw'],
+        lab: { phi: [16, 6, 'start'], ele: [16, 5, 'start'], nub: [-16, 6, 'end'], asw: [16, 6, 'start'] },
+        note: 'Philae, Elefantina y el pueblo nubio se enlazan en barca.' },
+      homeFlight('asw', 'Vuelo de Asuán a El Cairo')]
   };
 
   /* ---------- Lugares: foto y por qué ir ---------- */
   var PLACE = {
  "air": {
   "img": "air",
-  "why": "Es la puerta de entrada: llegáis a las 21:25. Con el visado resuelto y el coche reservado, salís pronto hacia Giza."
+  "why": "Es la puerta de entrada y de salida: llegáis el 25 a las 21:25 y voláis a Madrid el 31 a las 22:25."
  },
- "hg": {
+ "gem": {
+  "img": "gem",
+  "why": "El mayor museo arqueológico del mundo dedicado a una sola civilización. Reúne el tesoro completo de Tutankamón y está a 10 min de las pirámides."
+ },
+ "rave": {
   "img": "giza",
-  "why": "Dormir junto al recinto permite entrar a la apertura, con menos calor y menos gente, y volver a descansar en minutos."
+  "why": "Una rave en el complejo de las Grandes Pirámides de Guiza: bailar con las pirámides de fondo."
  },
  "piram": {
   "img": "piram",
@@ -778,33 +983,13 @@ html { scroll-padding-top: 4.5rem; }
   "img": "esf",
   "why": "Escultura monumental de unos 73 m de largo tallada en la roca, junto a la pirámide de Kefrén. Es la foto clásica de Giza."
  },
- "pan": {
-  "img": "giza",
-  "why": "Desde este mirador se ven juntas las tres pirámides principales. Es el punto de las fotos panorámicas y del paseo en camello."
- },
- "gem": {
-  "img": "gem",
-  "why": "El mayor museo arqueológico del mundo dedicado a una sola civilización. Reúne el tesoro completo de Tutankamón y está a 10 min de las pirámides."
- },
- "hz": {
-  "img": "zam",
-  "why": "Isla del Nilo tranquila, con cafés, galerías y boutiques de diseño egipcio. Buena base para el resto del viaje, lejos del caos del centro."
- },
- "cit": {
-  "img": "cit",
-  "why": "Fortaleza medieval del siglo XII que domina El Cairo. Dentro está la mezquita de Muhammad Ali, con vistas de toda la ciudad."
- },
- "muz": {
-  "img": "muz",
-  "why": "Calle peatonal con la mayor concentración de arquitectura islámica medieval de El Cairo: mezquitas, madrasas y puertas históricas."
- },
- "fal": {
-  "img": "fal",
-  "why": "Barca de vela tradicional del Nilo. Al atardecer ofrece otra vista de la ciudad y es el plan más tranquilo para un cumpleaños."
+ "khan": {
+  "img": "khan",
+  "why": "Bazar fundado en el siglo XIV en el corazón del Cairo islámico: especias, joyería y el café histórico El Fishawy."
  },
  "cena": {
   "img": "cena",
-  "why": "Cena con danza del vientre en un barco por el Nilo: una experiencia muy de El Cairo para celebrar el cumpleaños."
+  "why": "Cenar navegando por el Nilo, con las luces de El Cairo alrededor, para celebrar el cumpleaños."
  },
  "ram": {
   "img": "ram",
@@ -814,49 +999,9 @@ html { scroll-padding-top: 4.5rem; }
   "img": "alx",
   "why": "Segunda ciudad de Egipto, fundada por Alejandro Magno en el 331 a. C. Aporta otro ambiente: mar, marisco y brisa mediterránea."
  },
- "bib": {
-  "img": "bib",
-  "why": "Biblioteca moderna que rinde homenaje a la antigua Biblioteca de Alejandría. Su edificio circular y sus muros con escrituras de muchos idiomas son únicos."
- },
- "qai": {
-  "img": "qai",
-  "why": "Fuerte del siglo XV levantado sobre el solar del antiguo Faro de Alejandría, otra maravilla antigua, con piedras del propio faro."
- },
- "kom": {
-  "img": "kom",
-  "why": "Catacumbas de los siglos I–II con una mezcla única de estilos egipcio, griego y romano. Se baja por una escalera de caracol."
- },
- "mar": {
-  "img": null,
-  "why": "Alejandría es famosa por su pescado y marisco fresco, y comer frente al puerto forma parte de la visita."
- },
- "saq": {
-  "img": "saq",
-  "why": "Necrópolis de Menfis con la pirámide escalonada de Zoser (~2650 a. C.), la pirámide más antigua que se conoce."
- },
- "dah": {
-  "img": "dah",
-  "why": "Aquí están la Pirámide Roja y la Romboidal, los primeros intentos de pirámide lisa. Hay mucha menos gente que en Giza y se puede entrar a la Roja."
- },
- "bug": {
-  "img": "bug",
-  "why": "Plan de aventura por las dunas del desierto con luz de atardecer. Es lo más parecido al desierto abierto sin salir de la zona de El Cairo."
- },
- "khan": {
-  "img": "khan",
-  "why": "Bazar fundado en el siglo XIV, el mercado más famoso de El Cairo: especias, joyería y el café histórico El Fishawy."
- },
- "nmec": {
-  "img": "nmec",
-  "why": "Aquí se exponen las momias reales, que no están en el GEM, en una sala pensada para ellas."
- },
- "azh": {
-  "img": "azh",
-  "why": "Parque con vistas del Cairo islámico y de la Ciudadela. Un descanso verde en medio de la ciudad."
- },
- "rave": {
-  "img": "giza",
-  "why": "Una rave en el complejo de las Grandes Pirámides de Guiza: bailar con las pirámides de fondo."
+ "alxr": {
+  "img": "alx",
+  "why": "Segunda ciudad de Egipto, fundada por Alejandro Magno en el 331 a. C. Aporta otro ambiente: mar, marisco y brisa mediterránea."
  },
  "ben": {
   "img": null,
@@ -870,9 +1015,97 @@ html { scroll-padding-top: 4.5rem; }
   "img": null,
   "why": "Parada del tren entre El Cairo y Alejandría."
  },
- "alxr": {
-  "img": "alx",
-  "why": "Segunda ciudad de Egipto, fundada por Alejandro Magno en el 331 a. C. Aporta otro ambiente: mar, marisco y brisa mediterránea."
+ "bib": {
+  "img": "bib",
+  "why": "Biblioteca moderna que rinde homenaje a la antigua Biblioteca de Alejandría. Su edificio circular y sus muros con escrituras de muchos idiomas son únicos."
+ },
+ "qai": {
+  "img": "qai",
+  "why": "Fuerte del siglo XV levantado sobre el solar del antiguo Faro de Alejandría, otra maravilla antigua, con piedras del propio faro."
+ },
+ "mar": {
+  "img": null,
+  "why": "Alejandría es famosa por su pescado y marisco fresco, y comer frente al puerto forma parte de la visita."
+ },
+ "kom": {
+  "img": "kom",
+  "why": "Catacumbas de los siglos I–II con una mezcla única de estilos egipcio, griego y romano. Se baja por una escalera de caracol."
+ },
+ "hz": {
+  "img": "zam",
+  "why": "Zamalek y Downtown quedan cerca del Nilo, de la estación de Ramsés y de Old Cairo: una base cómoda para casi todas las salidas."
+ },
+ "tunis": {
+  "img": null,
+  "why": "Pueblo de alfareros junto al lago Qarun, con talleres de cerámica y alojamientos tranquilos. Un respiro tras El Cairo."
+ },
+ "qarun": {
+  "img": null,
+  "why": "Uno de los lagos naturales más antiguos de Egipto, con el desierto en la otra orilla. Buen sitio para el atardecer."
+ },
+ "rayan": {
+  "img": null,
+  "why": "Dos lagos en pleno desierto unidos por pequeñas cascadas, rodeados de dunas."
+ },
+ "lxr": {
+  "img": null,
+  "why": "Aeropuerto pequeño y a unos 15 min del centro."
+ },
+ "lxh": {
+  "img": null,
+  "why": "En la orilla este se puede ir a pie al Templo de Luxor y a la Corniche."
+ },
+ "lxt": {
+  "img": null,
+  "why": "Templo en pleno centro de la ciudad, levantado sobre todo por Amenhotep III y Ramsés II. Iluminado de noche impresiona."
+ },
+ "kar": {
+  "img": null,
+  "why": "El mayor complejo religioso del antiguo Egipto. Su sala hipóstila tiene 134 columnas gigantes."
+ },
+ "bal": {
+  "img": null,
+  "why": "Ver amanecer desde el aire los templos, los campos verdes y el Nilo: la experiencia más especial de Luxor."
+ },
+ "vok": {
+  "img": null,
+  "why": "La necrópolis de los faraones del Imperio Nuevo, con tumbas excavadas en la roca y pinturas que conservan el color."
+ },
+ "hat": {
+  "img": null,
+  "why": "Templo en terrazas al pie de un acantilado, dedicado a una de las pocas mujeres que reinaron como faraón."
+ },
+ "mem": {
+  "img": null,
+  "why": "Dos estatuas sedentes de Amenhotep III, de unos 18 m, que guardaban su templo funerario."
+ },
+ "hab": {
+  "img": null,
+  "why": "Templo funerario de Ramsés III, con relieves muy bien conservados y menos visitantes."
+ },
+ "flx": {
+  "img": "fal",
+  "why": "Barca de vela tradicional del Nilo: la forma más tranquila de ver caer el sol."
+ },
+ "lxc": {
+  "img": null,
+  "why": "Una cena tranquila junto al río para cerrar el día."
+ },
+ "asw": {
+  "img": null,
+  "why": "Desde aquí sale el vuelo de vuelta a El Cairo."
+ },
+ "phi": {
+  "img": null,
+  "why": "Templo de Isis trasladado piedra a piedra a otra isla para salvarlo del agua de la presa. Se llega en barca."
+ },
+ "ele": {
+  "img": null,
+  "why": "Isla del Nilo frente a Asuán, con ruinas antiguas y pueblos nubios."
+ },
+ "nub": {
+  "img": null,
+  "why": "Casas de colores junto al Nilo y cultura nubia, con té y artesanía."
  }
 };
   var PH = {
@@ -899,10 +1132,6 @@ html { scroll-padding-top: 4.5rem; }
  "zam": {
   "by": "Abdallah (talk)",
   "lic": "CC BY-SA 3.0"
- },
- "cit": {
-  "by": "Ahmed Al.Badawy from Cairo, Egypt",
-  "lic": "CC BY-SA 2.0"
  },
  "fal": {
   "by": "Marc Ryckaert (MJJR)",
@@ -932,36 +1161,19 @@ html { scroll-padding-top: 4.5rem; }
   "by": "Bilal Detailz",
   "lic": "CC BY-SA 4.0"
  },
- "saq": {
-  "by": "Olaf Tausch",
-  "lic": "CC BY 3.0"
- },
- "dah": {
-  "by": "Olaf Tausch",
-  "lic": "CC BY 3.0"
- },
- "bug": {
-  "by": "Roland Unger",
-  "lic": "CC BY-SA 3.0"
- },
  "khan": {
   "by": "Heba otefy",
   "lic": "CC BY-SA 4.0"
- },
- "nmec": {
-  "by": "Roland Unger",
-  "lic": "CC BY-SA 4.0"
- },
- "muz": {
-  "by": "R Prazeres",
-  "lic": "CC BY-SA 4.0"
- },
- "azh": {
-  "by": "Yasser Nazmi",
-  "lic": "CC BY-SA 3.0"
  }
 };
-  var EVP = { jue25: ['air', 'hg'], vie26: ['piram', 'hg', 'rave'], sab27: ['hg', 'gem', 'hz'], dom28: ['cit', 'fal', 'cena'], lun29: ['ram', 'bib', 'qai', 'kom', 'alx'], mar30: ['saq', 'bug', 'khan'], mie31: ['nmec', 'hz', 'hz', 'air'] };
+  var EVP = {
+    jue25: ['air', 'hz'], vie26: ['hz', 'gem', null, 'hz', 'rave'],
+    sab27a: [null, 'ram', 'mar', 'qai', 'bib', null, 'alx'], sab27b: [null, 'piram', 'khan', null],
+    dom28a: ['piram', null, 'tunis', null, 'qarun', null], dom28b: ['ram', 'qai', 'bib', 'mar', 'kom', 'alx', 'cena'],
+    lun29a: ['rayan', 'air', 'lxr', 'lxt'], lun29b: ['lxr', 'kar', 'lxh', 'lxt', 'lxc'],
+    mar30: ['bal', 'vok', 'hat', 'hab', null, 'flx', 'lxc'],
+    mie31a: ['kar', 'lxh', 'lxr', 'air', null], mie31b: [null, 'phi', 'ele', null, 'asw', 'air', null]
+  };
 
   /* ---------- Utilidades ---------- */
   function S(tag, attrs, parent) {
@@ -982,7 +1194,7 @@ html { scroll-padding-top: 4.5rem; }
     return h + ' h' + (r ? ' ' + (r < 10 ? '0' : '') + r + ' min' : '');
   }
   function fmtK(k) { return k < 1 ? '~' + Math.round(k * 10) / 10 + ' km' : k < 10 ? '~' + (Math.round(k * 2) / 2) + ' km' : '~' + Math.round(k) + ' km'; }
-  var MODE = { car: 'en coche', rail: 'en tren', walk: 'a pie' };
+  var MODE = { car: 'en coche', rail: 'en tren', air: 'en avión' };
 
   function drawMap(cfg, day) {
     var W = 600, b = cfg.box, lon0 = b[0], lon1 = b[1], latT = b[2], latB = b[3];
@@ -998,6 +1210,7 @@ html { scroll-padding-top: 4.5rem; }
     S('rect', { width: W, height: H, fill: 'var(--dune-a)', opacity: .42 }, svg);
     var cityMap = !!cfg.city;
     if (cityMap) S('path', { d: D(SEA.city, true), fill: 'var(--water)', opacity: .5 }, svg);
+    if (s < 8) S('path', { d: D(REDSEA, true), fill: 'var(--water)', opacity: .5 }, svg);
     if (s < 8) {
       S('path', { d: D(SEA.reg, true), fill: 'var(--water)', opacity: .5 }, svg);
       S('path', { d: D(DELTA, true), fill: 'var(--papyrus)', opacity: .28 }, svg);
@@ -1008,6 +1221,8 @@ html { scroll-padding-top: 4.5rem; }
       S('path', { d: D(NILE), fill: 'none', stroke: 'var(--papyrus)', 'stroke-width': Math.min(70, 4 * s), opacity: .3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
       S('path', { d: D(NILE), fill: 'none', stroke: 'var(--water)', 'stroke-width': Math.max(4, Math.min(14, 0.45 * s)), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
     }
+
+    LAKES.forEach(function (l) { S('path', { d: D(l, true), fill: 'var(--water)', opacity: .65 }, svg); });
 
     var vis = ROADS.filter(function (r) { return s >= (r.minS || 0) && s <= (r.maxS || 1e9); });
     var W3 = { hw: [9, 6], main: [7, 4.5], st: [5, 3] };
@@ -1038,7 +1253,7 @@ html { scroll-padding-top: 4.5rem; }
         if (order.indexOf(it) < 0) order.push(it);
       } else path.push(it);
     });
-    var rp = S('path', { d: D(path), fill: 'none', stroke: 'currentColor', 'stroke-width': cfg.mode === 'rail' ? 5 : 4, 'stroke-dasharray': cfg.mode === 'rail' ? 'none' : '11 7', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+    var rp = S('path', { d: D(path), fill: 'none', stroke: 'currentColor', 'stroke-width': cfg.mode === 'rail' ? 5 : 4, 'stroke-dasharray': cfg.mode === 'rail' ? 'none' : cfg.mode === 'air' ? '2 10' : '11 7', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
     if (cfg.mode === 'rail') {
       rp.setAttribute('opacity', '.85');
       S('path', { d: D(path), fill: 'none', stroke: 'var(--bg)', 'stroke-width': 2, 'stroke-dasharray': '3 9' }, svg);
@@ -1047,9 +1262,9 @@ html { scroll-padding-top: 4.5rem; }
     for (var k = 0; k < pins.length - 1; k++) {
       var i0 = pins[k][0], i1 = pins[k + 1][0], len = 0;
       for (var j = i0; j < i1; j++) len += hv(path[j], path[j + 1]);
-      var f = cfg.mode === 'rail' ? 1.1 : cfg.mode === 'walk' ? 1.25 : (i1 - i0 > 1 ? 1.15 : 1.35);
+      var f = cfg.mode === 'rail' ? 1.1 : cfg.mode === 'air' ? 1 : (i1 - i0 > 1 ? 1.15 : 1.35);
       var km = len * f;
-      var sp = cfg.mode === 'rail' ? 85 : cfg.mode === 'walk' ? 4 : km < 8 ? 20 : km < 60 ? 38 : 75;
+      var sp = cfg.mode === 'rail' ? 85 : cfg.mode === 'air' ? 500 : km < 8 ? 20 : km < 60 ? 38 : 75;
       var min = km / sp * 60; total += km; totalMin += min;
       legs.push({ a: order.indexOf(pins[k][1]) + 1, b: order.indexOf(pins[k + 1][1]) + 1, km: km, min: min });
       /* etiqueta de distancia en el punto medio */
@@ -1077,7 +1292,7 @@ html { scroll-padding-top: 4.5rem; }
     });
 
     /* Escala y norte */
-    var nice = [0.2, 0.5, 1, 2, 5, 10, 20, 50, 100], kmS = 5;
+    var nice = [0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200], kmS = 5;
     for (var z = 0; z < nice.length; z++) if (nice[z] * s >= 70 && nice[z] * s <= 220) { kmS = nice[z]; break; }
     var bl = kmS * s, bx = W - 16 - bl, by = H - 14;
     S('path', { d: 'M' + bx + ' ' + (by - 6) + 'V' + by + 'H' + (bx + bl) + 'V' + (by - 6), fill: 'none', stroke: 'var(--fg)', 'stroke-width': 2 }, svg);
@@ -1098,13 +1313,13 @@ html { scroll-padding-top: 4.5rem; }
       '<li>' + sw('<polygon points="15,1 24,14 6,14" fill="var(--terra)"/>') + 'Pirámides y yacimientos</li>' +
       '<li>' + sw('<rect x="8" y="2" width="14" height="12" rx="2" fill="var(--lapis)"/>') + 'Museos y bibliotecas</li>' +
       '<li>' + sw('<polygon points="15,0 23,8 15,16 7,8" fill="var(--gold)"/>') + 'Mezquitas, iglesias y fuertes</li>' +
-      '<li>' + sw('<circle cx="15" cy="8" r="6" fill="var(--nile)"/>') + 'Hotel, estación y otras paradas</li></ul></div>';
+      '<li>' + sw('<circle cx="15" cy="8" r="6" fill="var(--nile)"/>') + 'Hotel, aeropuerto y otras paradas</li></ul></div>';
     var rows = legs.map(function (l) {
       return '<tr><td><span class="nb">' + l.a + '</span>→<span class="nb">' + l.b + '</span> ' + P[order[l.a - 1]].l + ' → ' + P[order[l.b - 1]].l + '</td><td>' + fmtK(l.km) + '</td><td>' + fmtT(l.min) + '</td></tr>';
     }).join('');
     var names = order.map(function (id, n) { return '<span class="nb">' + (n + 1) + '</span> ' + P[id].full; }).join(' · ');
     var dist = '<div><h4>Distancias (' + MODE[cfg.mode] + ')</h4><table class="dist"><tbody>' + rows + '<tr class="tot"><td>Total</td><td>' + fmtK(total) + '</td><td>' + fmtT(totalMin) + '</td></tr></tbody></table></div>';
-    leg.innerHTML = dist + '<details class="symleg"><summary>Leyenda de símbolos y calles</summary>' + sym + '</details><p class="mnote">' + names + '. Distancias por carretera aproximadas; el tiempo supone tráfico normal de El Cairo.' + (cfg.note ? ' ' + cfg.note : '') + '</p>';
+    leg.innerHTML = dist + '<details class="symleg"><summary>Leyenda de símbolos y calles</summary>' + sym + '</details><p class="mnote">' + names + (cfg.mode === 'air' ? '. Distancia en línea recta; el tiempo es solo de vuelo.' : cfg.mode === 'rail' ? '. Distancias y tiempos de tren aproximados.' : '. Distancias por carretera aproximadas; el tiempo supone tráfico normal.') + (cfg.note ? ' ' + cfg.note : '') + '</p>';
     fig.appendChild(leg);
 
     var box = document.createElement('div'); box.className = 'mapbox'; box.appendChild(fig);
@@ -1112,7 +1327,7 @@ html { scroll-padding-top: 4.5rem; }
   }
 
   /* ---------- Montaje de cada día ---------- */
-  var rows = [], grand = { act: 0, trans: 0, food: 0, lodge: 0 };
+  var rows = [];
   document.querySelectorAll('.day').forEach(function (day) {
     (MAPS[day.id] || []).forEach(function (m) { try { drawMap(m, day); } catch (e) { if (window.console) console.error(e); } });
 
@@ -1159,8 +1374,7 @@ html { scroll-padding-top: 4.5rem; }
       (ex.n ? '<p>Incluye ' + eur((ex.food || 0) + (ex.trans || 0)) + ' en ' + ex.n + ' que no figuran arriba.</p>' : '') +
       (lg ? '<p>Alojamiento: habitación doble a ~' + eur(lg.room) + ' la noche (' + lg.n + '), repartida entre dos.</p>' : '<p>Sin alojamiento: el vuelo sale a las 22:25.</p>');
     day.querySelector('.events').appendChild(sum);
-    rows.push([NAMES[day.id], t, total]);
-    KEYS.forEach(function (k) { grand[k] += t[k]; });
+    rows.push({ name: NAMES[day.id], plan: day.dataset.plan, t: t, total: total });
 
     var head = day.querySelector('.date'), dt = document.createElement('span');
     dt.className = 'daytotal'; dt.innerHTML = 'Día: <b>~' + eur(total) + '</b> por persona';
@@ -1205,11 +1419,8 @@ html { scroll-padding-top: 4.5rem; }
       show(0);
       day.appendChild(wrap);
     }
-    var nx = day.nextElementSibling;
     var link = document.createElement('a');
     link.className = 'nextday';
-    link.href = nx ? '#' + nx.id : '#presupuesto';
-    link.innerHTML = '<span>' + (nx ? 'Siguiente día: ' + NAMES[nx.id] : 'Ver el presupuesto') + '</span><span aria-hidden="true">↓</span>';
     day.appendChild(link);
   });
 
@@ -1279,8 +1490,8 @@ html { scroll-padding-top: 4.5rem; }
   /* ---------- Navegación: día activo y progreso ---------- */
   (function () {
     var list = document.getElementById('navList'), prog = document.getElementById('navProg');
-    var links = {}, ids = [];
-    list.querySelectorAll('a').forEach(function (a) { var id = a.getAttribute('href').slice(1); links[id] = a; ids.push(id); });
+    var links = {}, els = Array.prototype.slice.call(document.querySelectorAll('.day, #presupuesto, #notas'));
+    list.querySelectorAll('a').forEach(function (a) { links[a.dataset.date || a.getAttribute('href').slice(1)] = a; });
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var setActive = function (id) {
       Object.keys(links).forEach(function (k) { if (k === id) links[k].setAttribute('aria-current', 'true'); else links[k].removeAttribute('aria-current'); });
@@ -1289,9 +1500,9 @@ html { scroll-padding-top: 4.5rem; }
     };
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id); });
+        es.forEach(function (e) { if (e.isIntersecting) setActive(e.target.dataset.date || e.target.id); });
       }, { rootMargin: '-25% 0px -65% 0px' });
-      ids.forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+      els.forEach(function (el) { io.observe(el); });
     }
     var tick = false;
     var upd = function () {
@@ -1323,46 +1534,87 @@ html { scroll-padding-top: 4.5rem; }
   })();
 
   /* ---------- Presupuesto ---------- */
-  var gt = grand.act + grand.trans + grand.food + grand.lodge;
-  var all = gt + FLIGHT;
-  var days = rows.length;
-  var tiles = [
-    ['main', 'Total con vuelos', eur(all), 'por persona'],
-    ['', 'Para dos personas', eur(all * 2), 'vuelos incluidos'],
-    ['', 'En destino', eur(gt), 'sin vuelos'],
-    ['', 'Media diaria en destino', eur(Math.round(gt / days)), days + ' días']
-  ];
-  document.getElementById('budgetTiles').innerHTML = tiles.map(function (t) {
-    return '<div class="tile ' + t[0] + '"><small>' + t[1] + '</small><b>' + t[2] + '</b><span>' + t[3] + '</span></div>';
-  }).join('');
-
-  var CAT = [['act', 'Entradas', grand.act], ['trans', 'Transporte', grand.trans], ['food', 'Comida', grand.food], ['lodge', 'Alojamiento', grand.lodge], ['flight', 'Vuelos', FLIGHT]];
-  var bar = document.getElementById('budgetBar'), leg = document.getElementById('budgetLeg');
-  CAT.forEach(function (c) {
-    var pct = c[2] / all * 100, sp = document.createElement('span');
-    sp.className = c[0]; sp.style.width = pct + '%'; sp.title = c[1] + ': ' + eur(c[2]);
-    bar.appendChild(sp);
-    var li = document.createElement('li');
-    li.className = c[0];
-    li.innerHTML = '<i></i>' + c[1] + '<b>' + eur(c[2]) + '</b><span>' + Math.round(pct) + '%</span>';
-    leg.appendChild(li);
-  });
-
+  var budget = function (plan) {
+    var mine = rows.filter(function (r) { return !r.plan || r.plan === plan; });
+    var grand = { act: 0, trans: 0, food: 0, lodge: 0 };
+    mine.forEach(function (r) { KEYS.forEach(function (k) { grand[k] += r.t[k]; }); });
+    var gt = grand.act + grand.trans + grand.food + grand.lodge;
+    return { rows: mine, grand: grand, gt: gt, all: gt + FLIGHT };
+  };
   var mini = function (t, tot) {
     return '<div class="mini" aria-hidden="true">' + KEYS.map(function (k) {
       return t[k] ? '<span class="' + k + '" style="width:' + (t[k] / tot * 100) + '%"></span>' : '';
     }).join('') + '</div>';
   };
-  var tb = document.getElementById('budgetRows');
-  rows.forEach(function (r) {
-    var tr = document.createElement('tr');
-    tr.innerHTML = '<th scope="row">' + r[0] + '</th><td>' + eur(r[1].act) + '</td><td>' + eur(r[1].trans) + '</td><td>' + eur(r[1].food) + '</td><td>' + (r[1].lodge ? eur(r[1].lodge) : '<span class="dim0">Sin noche</span>') + '</td><td>' + mini(r[1], r[2]) + '</td><td><b>' + eur(r[2]) + '</b></td>';
-    tb.appendChild(tr);
+  var renderBudget = function (plan) {
+    var b = budget(plan), grand = b.grand, gt = b.gt, all = b.all, days = b.rows.length;
+    var tiles = [
+      ['main', 'Total con vuelos', eur(all), 'por persona, opción ' + plan.toUpperCase()],
+      ['', 'Para dos personas', eur(all * 2), 'vuelos incluidos'],
+      ['', 'En destino', eur(gt), 'sin el vuelo desde Madrid'],
+      ['', 'Media diaria en destino', eur(Math.round(gt / days)), days + ' días']
+    ];
+    document.getElementById('budgetTiles').innerHTML = tiles.map(function (t) {
+      return '<div class="tile ' + t[0] + '"><small>' + t[1] + '</small><b>' + t[2] + '</b><span>' + t[3] + '</span></div>';
+    }).join('');
+
+    var CAT = [['act', 'Entradas', grand.act], ['trans', 'Transporte', grand.trans], ['food', 'Comida', grand.food], ['lodge', 'Alojamiento', grand.lodge], ['flight', 'Vuelos desde Madrid', FLIGHT]];
+    var bar = document.getElementById('budgetBar'), leg = document.getElementById('budgetLeg');
+    bar.textContent = ''; leg.textContent = '';
+    CAT.forEach(function (c) {
+      var pct = c[2] / all * 100, sp = document.createElement('span');
+      sp.className = c[0]; sp.style.width = pct + '%'; sp.title = c[1] + ': ' + eur(c[2]);
+      bar.appendChild(sp);
+      var li = document.createElement('li');
+      li.className = c[0];
+      li.innerHTML = '<i></i>' + c[1] + '<b>' + eur(c[2]) + '</b><span>' + Math.round(pct) + '%</span>';
+      leg.appendChild(li);
+    });
+
+    document.getElementById('budgetRows').innerHTML = b.rows.map(function (r) {
+      return '<tr><th scope="row">' + r.name + '</th><td>' + eur(r.t.act) + '</td><td>' + eur(r.t.trans) + '</td><td>' + eur(r.t.food) + '</td><td>' + (r.t.lodge ? eur(r.t.lodge) : '<span class="dim0">Sin noche</span>') + '</td><td>' + mini(r.t, r.total) + '</td><td><b>' + eur(r.total) + '</b></td></tr>';
+    }).join('');
+    document.getElementById('budgetFoot').innerHTML =
+      '<tr class="sub"><th scope="row">Total en destino</th><td>' + eur(grand.act) + '</td><td>' + eur(grand.trans) + '</td><td>' + eur(grand.food) + '</td><td>' + eur(grand.lodge) + '</td><td>' + mini(grand, gt) + '</td><td>~' + eur(gt) + '</td></tr>' +
+      '<tr class="fl"><th scope="row">Vuelos</th><td colspan="5">Madrid ⇄ El Cairo, ida y vuelta</td><td>' + eur(FLIGHT) + '</td></tr>' +
+      '<tr class="grand"><th scope="row" colspan="6">Total con vuelos</th><td>~' + eur(all) + '</td></tr>';
+  };
+
+  /* ---------- Opción A / B ---------- */
+  var setPlan = function (plan) {
+    var current = document.querySelector('#navList a[aria-current="true"]');
+    document.querySelectorAll('[data-plan]').forEach(function (el) { el.hidden = el.dataset.plan !== plan; });
+    document.querySelectorAll('[data-pick]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pick === plan ? 'true' : 'false'); });
+    document.querySelectorAll('.compare tbody tr').forEach(function (tr) {
+      tr.querySelectorAll('td').forEach(function (td, i) { td.classList.toggle('on', 'ab'[i] === plan); });
+    });
+    var shown = Array.prototype.filter.call(document.querySelectorAll('.day'), function (d) { return !d.hidden; });
+    shown.forEach(function (day, i) {
+      var nx = shown[i + 1], link = day.querySelector('.nextday');
+      link.href = nx ? '#' + nx.id : '#presupuesto';
+      link.innerHTML = '<span>' + (nx ? 'Siguiente día: ' + NAMES[nx.id] : 'Ver el presupuesto') + '</span><span aria-hidden="true">↓</span>';
+      var a = document.querySelector('#navList a[data-date="' + day.dataset.date + '"]');
+      a.href = '#' + day.id; a.style.setProperty('--z', 'var(--' + day.dataset.z + ')');
+    });
+    renderBudget(plan);
+    return current;
+  };
+  document.querySelectorAll('[data-total]').forEach(function (el) { el.textContent = '~' + eur(budget(el.dataset.total).all); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-pick]');
+    if (!b) return;
+    var fromNav = !!b.closest('.nav');
+    var current = setPlan(b.dataset.pick);
+    try { localStorage.setItem('plan', b.dataset.pick); } catch (err) {}
+    /* Desde la barra, seguir en la misma fecha */
+    if (fromNav && current && current.dataset.date) document.querySelector(current.getAttribute('href')).scrollIntoView();
   });
-  document.getElementById('budgetFoot').innerHTML =
-    '<tr class="sub"><th scope="row">Total en destino</th><td>' + eur(grand.act) + '</td><td>' + eur(grand.trans) + '</td><td>' + eur(grand.food) + '</td><td>' + eur(grand.lodge) + '</td><td>' + mini(grand, gt) + '</td><td>~' + eur(gt) + '</td></tr>' +
-    '<tr class="fl"><th scope="row">Vuelos</th><td colspan="5">Ida y vuelta, por persona</td><td>' + eur(FLIGHT) + '</td></tr>' +
-    '<tr class="grand"><th scope="row" colspan="6">Total con vuelos</th><td>~' + eur(all) + '</td></tr>';
+  var saved = 'a';
+  try { if (localStorage.getItem('plan') === 'b') saved = 'b'; } catch (e) {}
+  /* Un enlace a un día concreto (#dom28b) abre su opción */
+  var linked = document.getElementById(location.hash.slice(1));
+  setPlan(linked && linked.dataset.plan || saved);
+  if (linked) linked.scrollIntoView();
 })();
 </script>
 </body>
