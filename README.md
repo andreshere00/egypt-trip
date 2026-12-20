@@ -11,7 +11,9 @@ Las dos incluyen un vuelo en globo aerostático en Luxor el 30 al amanecer.
 
 ## Qué incluye
 
-- **Selector de opción** (A o B) con tabla comparativa y coste total de cada una. La elección se recuerda, y un enlace a un día concreto (por ejemplo `#dom28b`) abre su opción.
+- **Inicio** con cuenta atrás hasta el 25 de marzo de 2027, un resumen de estado (siguiente paso, reservas pendientes y coste de la opción elegida) y una ilustración de cabecera.
+- **Selector de opción** (A o B) en la barra superior, con la tabla «Dos rutas, una diferencia» y el coste total de cada una. La elección se recuerda, y un enlace a un día concreto (por ejemplo `#dom28b`) abre su opción.
+- **Reservas por hacer** de cada opción, con una casilla por reserva. Lo que marquéis se guarda en el navegador y actualiza el «siguiente paso» del inicio.
 - **Itinerario día a día**, con horarios y notas de cada actividad.
 - **Mapas por día** dibujados en SVG, con autopistas, vías principales, calles históricas, el Nilo y los monumentos numerados en el orden de la ruta.
 - **Leyenda y distancias**: kilómetros y tiempo aproximado de cada tramo, con el total del día y una escala.
@@ -19,9 +21,10 @@ Las dos incluyen un vuelo en globo aerostático en Luxor el 30 al amanecer.
 - **Alojamiento** con buena relación calidad-precio (El Cairo, Fayún y Luxor).
 - **Presupuesto** por día y total (entradas, transporte, comida y alojamiento), por persona.
 - **Fotos y fichas «por qué ir»** de cada lugar: miniatura en el itinerario y ficha emergente al pasar el ratón, enfocar o tocar un pin del mapa o un evento.
-- **Recorrido día a día**: la navegación fija marca el día visible, muestra el progreso del scroll y cada tarjeta enlaza con el día siguiente.
+- **Recorrido día a día**: el selector de días queda fijo bajo la barra superior, marca el día visible (con etiquetas para el cumpleaños del 28 y el globo del 30), muestra el progreso del scroll y cada tarjeta enlaza con el día siguiente.
+- **Navegación** con Inicio, Itinerario, Presupuesto y Notas: arriba en escritorio y como barra inferior en el móvil.
 - **Tarjetas por día** con cabecera (fecha, zona y coste del día), mapa, itinerario y pestañas de transporte, entradas, comida y alojamiento.
-- **Modo nocturno** con botón en la barra, que recuerda tu elección y respeta la preferencia del sistema.
+- **Modo nocturno** con botón en la barra. Claro y oscuro son dos paletas distintas, con el contraste comprobado; se recuerda tu elección y se respeta la preferencia del sistema.
 - **Diseño adaptado al móvil**: mapas, tablas y fichas se adaptan a pantallas estrechas (la ficha se muestra como panel inferior).
 
 ## Estructura
@@ -36,7 +39,11 @@ Las dos incluyen un vuelo en globo aerostático en Luxor el 30 al amanecer.
 └── README.md
 ```
 
-No hay dependencias ni paso de compilación. Las únicas peticiones externas son las fuentes de Google Fonts (Cinzel y Alegreya Sans); sin conexión, el navegador usa fuentes de respaldo.
+No hay dependencias ni paso de compilación. Las únicas peticiones externas son las fuentes de Google Fonts (EB Garamond y Alegreya Sans); sin conexión, el navegador usa fuentes de respaldo.
+
+## Diseño
+
+Sigue un sistema de diseño tipo «cuaderno de ruta»: lienzo blanco, líneas de 1 px, esquinas de 4 px y sin sombras salvo en las capas flotantes. Los colores salen de variables CSS al inicio de `<style>`: terracota para las acciones, azul Nilo para la navegación y el estado, y dorado solo como relleno pequeño en las etiquetas «Cumpleaños» y «Globo». El color nunca es la única señal: siempre hay icono o texto. Titulares en EB Garamond y texto en Alegreya Sans.
 
 ## Cómo está construida
 
