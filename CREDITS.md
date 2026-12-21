@@ -1,6 +1,6 @@
 # Créditos de las fotos
 
-Las fotos de `assets/img/` proceden de [Wikimedia Commons](https://commons.wikimedia.org/) y se publican bajo las licencias que se indican. Se han reducido de tamaño (como máximo 960 px de ancho) para que la web cargue rápido. Cada una enlaza a su página de origen, donde figuran la atribución completa y los términos de la licencia.
+Las fotos de `legacy/assets/img/` proceden de [Wikimedia Commons](https://commons.wikimedia.org/) y se publican bajo las licencias que se indican. Se han reducido de tamaño (como máximo 960 px de ancho) para que la web cargue rápido. Cada una enlaza a su página de origen, donde figuran la atribución completa y los términos de la licencia.
 
 | Lugar | Archivo | Autor | Licencia |
 | --- | --- | --- | --- |

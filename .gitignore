@@ -24,5 +24,9 @@
 .cache/
 tmp/
 
-# Node (in case tooling is added later)
+# Node
 node_modules/
+web/dist/
+
+# Local dev server config
+.claude/launch.json

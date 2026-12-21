@@ -1,6 +1,6 @@
 # Egipto 25–31 de marzo
 
-Itinerario interactivo de un viaje de siete días por Egipto, publicado como página estática en GitHub Pages. Tiene dos opciones, con un selector A/B:
+Itinerario interactivo de un viaje de siete días por Egipto, publicado en GitHub Pages. Tiene dos opciones, con un selector A/B:
 
 - **A, con Fayún:** El Cairo, Alejandría, Fayún y Luxor.
 - **B, con Asuán:** El Cairo, Alejandría, Luxor y Asuán.
@@ -9,10 +9,22 @@ Las dos incluyen un vuelo en globo aerostático en Luxor el 30 al amanecer.
 
 **Web:** https://andreshere00.github.io/egypt-trip/
 
+## Las dos webs
+
+- **Web principal** (`web/`): aplicación React 19 con TypeScript, Vite, Tailwind 4 y componentes al estilo shadcn/ui. Cuatro páginas (Inicio, Itinerario, Presupuesto y Notas) con enrutado por hash.
+- **Web anterior** (`legacy/`): la versión de un solo HTML con CSS y JavaScript propios. Sigue publicada en [`/legacy/`](https://andreshere00.github.io/egypt-trip/legacy/) y es la **fuente de los datos**: la web principal lee de ella los precios, horarios, mapas y fichas en cada compilación (ver [docs/arquitectura.md](docs/arquitectura.md)). Comparte con la web principal la opción elegida, las reservas marcadas y el tema.
+
+```bash
+cd web
+npm install
+npm run dev      # servidor local con recarga
+npm run build    # comprueba tipos y genera web/dist
+```
+
 ## Qué incluye
 
 - **Inicio** con cuenta atrás hasta el 25 de marzo de 2027, un resumen de estado (siguiente paso, reservas pendientes y coste de la opción elegida) y una ilustración de cabecera.
-- **Selector de opción** (A o B) en la barra superior, con la tabla «Dos rutas, una diferencia» y el coste total de cada una. La elección se recuerda, y un enlace a un día concreto (por ejemplo `#dom28b`) abre su opción.
+- **Selector de opción** (A o B) en la barra superior, con la tabla «Dos rutas, una diferencia» y el coste total de cada una. La elección se recuerda, y un enlace a un día concreto (por ejemplo `#/itinerario?dia=28`) lo abre.
 - **Reservas por hacer** de cada opción, con una casilla por reserva. Lo que marquéis se guarda en el navegador y actualiza el «siguiente paso» del inicio.
 - **Itinerario día a día**, con horarios y notas de cada actividad.
 - **Mapas por día** dibujados en SVG, con autopistas, vías principales, calles históricas, el Nilo y los monumentos numerados en el orden de la ruta.
@@ -20,7 +32,7 @@ Las dos incluyen un vuelo en globo aerostático en Luxor el 30 al amanecer.
 - **Opciones de transporte, entradas y comida** para cada día, con precios estimados.
 - **Alojamiento** con buena relación calidad-precio (El Cairo, Fayún y Luxor).
 - **Presupuesto** por día y total (entradas, transporte, comida y alojamiento), por persona.
-- **Fotos y fichas «por qué ir»** de cada lugar: miniatura en el itinerario y ficha emergente al pasar el ratón, enfocar o tocar un pin del mapa o un evento.
+- **Fotos y fichas «por qué ir»** de cada lugar: botón «¿Por qué ir?» en cada evento del itinerario y ficha al tocar un pin del mapa.
 - **Recorrido día a día**: el selector de días queda fijo bajo la barra superior, marca el día visible (con etiquetas para el cumpleaños del 28 y el globo del 30), muestra el progreso del scroll y cada tarjeta enlaza con el día siguiente.
 - **Navegación** con Inicio, Itinerario, Presupuesto y Notas: arriba en escritorio y como barra inferior en el móvil.
 - **Tarjetas por día** con cabecera (fecha, zona y coste del día), mapa, itinerario y pestañas de transporte, entradas, comida y alojamiento.
@@ -31,23 +43,32 @@ Las dos incluyen un vuelo en globo aerostático en Luxor el 30 al amanecer.
 
 ```
 .
-├── index.html   # toda la web: HTML, CSS y JavaScript en un solo archivo
-├── assets/img/  # fotos de los lugares (Wikimedia Commons, ≤ 960 px)
-├── CREDITS.md   # autores y licencias de las fotos
-├── .nojekyll    # evita el procesado con Jekyll en GitHub Pages
+├── web/                    # web principal (React + Vite + Tailwind)
+│   ├── plugins/legacy-data.ts   # lee los datos de legacy/ al compilar
+│   └── src/                # páginas, componentes, estado y estilos
+├── legacy/                 # web anterior, publicada en /legacy/
+│   ├── index.html          # contenido de cada día
+│   └── assets/
+│       ├── css/main.css
+│       ├── js/app.js       # datos (COST, MAPS, PLACE…) y dibujo de mapas
+│       └── img/            # fotos de los lugares (Wikimedia Commons, ≤ 960 px)
+├── docs/arquitectura.md    # cómo se conectan las dos webs
+├── DESIGN.md               # sistema de diseño
+├── CREDITS.md              # autores y licencias de las fotos
+├── .github/workflows/pages.yml   # compila web/ y publica con GitHub Pages
 ├── .gitignore
 └── README.md
 ```
 
-No hay dependencias ni paso de compilación. Las únicas peticiones externas son las fuentes de Google Fonts (EB Garamond y Alegreya Sans); sin conexión, el navegador usa fuentes de respaldo.
+La web principal sirve las fuentes desde el propio paquete (`@fontsource`), sin peticiones externas. La web anterior usa Google Fonts; sin conexión, el navegador usa fuentes de respaldo.
 
 ## Diseño
 
-Sigue un sistema de diseño tipo «cuaderno de ruta»: lienzo blanco, líneas de 1 px, esquinas de 4 px y sin sombras salvo en las capas flotantes. Los colores salen de variables CSS al inicio de `<style>`: terracota para las acciones, azul Nilo para la navegación y el estado, y dorado solo como relleno pequeño en las etiquetas «Cumpleaños» y «Globo». El color nunca es la única señal: siempre hay icono o texto. Titulares en EB Garamond y texto en Alegreya Sans.
+Sigue un sistema de diseño tipo «cuaderno de ruta»: lienzo blanco, líneas de 1 px, esquinas de 4 px y sin sombras salvo en las capas flotantes. Los colores salen de variables CSS (`web/src/index.css`, y `legacy/assets/css/main.css` en la anterior): terracota para las acciones, azul Nilo para la navegación y el estado, y dorado solo como relleno pequeño en las etiquetas «Cumpleaños» y «Globo». El color nunca es la única señal: siempre hay icono o texto. Titulares en EB Garamond y texto en Alegreya Sans.
 
 ## Cómo está construida
 
-`index.html` contiene el contenido de cada día como HTML y genera mapas, costes y presupuesto con JavaScript a partir de unos bloques de datos al inicio del `<script>`:
+`legacy/index.html` contiene el contenido de cada día como HTML y `legacy/assets/js/app.js` genera mapas, costes y presupuesto a partir de unos bloques de datos al inicio. La web principal los reutiliza tal cual:
 
 | Bloque | Qué define |
 | --- | --- |
@@ -68,21 +89,23 @@ Las distancias se calculan con la fórmula de Haversine sobre la ruta, multiplic
 1. Cambia el texto del evento en la sección del día (`<section class="day" id="...">`). Los días propios de una opción llevan `data-plan="a"` o `"b"` y un id con ese sufijo; los demás son comunes. La tabla comparativa y las notas están escritas a mano.
 2. Ajusta su coste en `COST` (el orden del array es el de los eventos).
 3. Si cambia una parada, edita su punto en `P`, la ruta del día en `MAPS` y, si tiene foto, su entrada en `PLACE` y `EVP`.
-4. Abre `index.html` en el navegador y comprueba el mapa, la leyenda y el presupuesto en las dos opciones.
+4. Ejecuta `npm run dev` en `web/` (o abre `legacy/index.html`) y comprueba el mapa, la leyenda y el presupuesto en las dos opciones.
+
+Si tocas la estructura de `legacy/index.html` (clases de las secciones de día, lista de reservas, tabla comparativa) o mueves las marcas `var NS =` y `/* ---------- Montaje de cada día`, la compilación de `web/` falla indicando qué falta.
 
 ## Probar en local
 
-Abre `index.html` directamente en el navegador, o sirve la carpeta:
+La web principal: `cd web && npm run dev`. La anterior, sirviendo la raíz del repositorio:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Después visita http://localhost:8000.
+Después visita http://localhost:8000/legacy/.
 
 ## Despliegue
 
-La web se publica desde la rama `main`, carpeta raíz, con GitHub Pages. Cada `git push` a `main` la actualiza en uno o dos minutos.
+El workflow [`pages.yml`](.github/workflows/pages.yml) compila `web/`, copia `legacy/` a `dist/legacy` y publica con GitHub Pages en cada `push` a `main`. En *Settings → Pages*, la fuente debe ser **GitHub Actions**.
 
 ## Supuestos y límites
 
