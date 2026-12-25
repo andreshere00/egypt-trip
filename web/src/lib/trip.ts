@@ -44,7 +44,7 @@ const write = (key: string, value: unknown) => {
 /* The current site stores the plan as a bare "a" / "b" string. */
 let plan: Plan = (() => {
   try {
-    return localStorage.getItem('plan') === 'b' ? 'b' : 'a';
+    return localStorage.getItem('plan2') === 'b' ? 'b' : 'a';
   } catch {
     return 'a';
   }
@@ -53,7 +53,7 @@ export const getPlan = () => plan;
 export function setPlan(next: Plan) {
   plan = next;
   try {
-    localStorage.setItem('plan', next);
+    localStorage.setItem('plan2', next);
   } catch {
     /* see above */
   }
@@ -71,7 +71,7 @@ export function toggleBooked(key: string, on: boolean) {
 /* ---------- Days and costs ---------- */
 export const DAYS: TripDay[] = TEXT.days;
 export const daysFor = (p: Plan) => DAYS.filter((d) => !d.plan || d.plan === p);
-export const planLabel = (p: Plan) => (p === 'a' ? 'Opción A · con Fayún' : 'Opción B · con Asuán');
+export const planLabel = (p: Plan) => (p === 'a' ? 'Opción A · con Asuán' : 'Opción B · con Fayún');
 
 export interface Chip {
   kind: Cost | 'note';

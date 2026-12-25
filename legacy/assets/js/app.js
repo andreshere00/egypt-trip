@@ -3,11 +3,11 @@
   var LBL = { act: 'Entradas', trans: 'Transporte', food: 'Comida', lodge: 'Alojamiento' };
   var KEYS = ['act', 'trans', 'food', 'lodge'];
   /* Habitación doble por noche (€), repartida entre dos personas. El 31 no hay noche: el vuelo sale a las 22:25. */
-  var cairo = { room: 64, n: 'El Cairo centro' }, luxor = { room: 50, n: 'Luxor' };
+  var cairo = { room: 64, n: 'El Cairo centro' }, aswan = { room: 55, n: 'Asuán' }, luxor = { room: 50, n: 'Luxor' };
   var LODGE = {
-    jue25: cairo, vie26: cairo, sab27a: cairo, sab27b: cairo,
-    dom28a: { room: 60, n: 'Fayún' }, dom28b: cairo,
-    lun29a: luxor, lun29b: luxor, mar30: luxor
+    jue25: cairo, vie26: cairo, sab27b: cairo, sab27a: cairo,
+    dom28b: { room: 60, n: 'Fayún' }, dom28a: aswan,
+    lun29b: luxor, lun29a: luxor, mar30: luxor
   };
   var eur = function (n) { return '€' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
   var FLIGHT = 256; /* € por persona, Madrid ⇄ El Cairo, ida y vuelta */
@@ -16,27 +16,31 @@
   var COST = {
     jue25: ['act:23,trans:8', 'food:10'],
     vie26: ['trans:4', 'act:27', 'food:12', 'trans:5', 'act:120,trans:6'],
-    sab27a: ['', 'trans:10', 'food:18', 'act:4,trans:2', 'act:4,trans:2', '', 'trans:10'],
-    sab27b: ['', 'act:13,trans:5', 'trans:4', 'food:15,trans:3'],
-    dom28a: ['act:13,trans:4', 'trans:25', 'food:12', 'act:3', '', 'food:25'],
-    dom28b: ['trans:10', 'act:4,trans:2', 'act:4,trans:2', 'food:18', 'act:6,trans:2', 'trans:10', 'food:50,trans:3'],
-    lun29a: ['act:5,trans:8', 'trans:30', 'trans:90', 'act:9,food:15,trans:4'],
-    lun29b: ['trans:94', 'act:11,trans:3', 'food:12', 'act:9', 'food:15,trans:2'],
+    sab27b: ['', 'trans:10', 'food:18', 'act:4,trans:2', 'act:4,trans:2', '', 'trans:10'],
+    sab27a: ['', 'act:13,trans:5', 'trans:4', 'food:15,trans:3'],
+    dom28b: ['act:13,trans:4', 'trans:25', 'food:12', 'act:3', '', 'food:25'],
+    dom28a: ['trans:95', 'act:10,trans:6', 'food:12', 'trans:8', 'food:20,trans:5'],
+    lun29b: ['act:5,trans:8', 'trans:30', 'trans:90', 'act:9,food:15,trans:4'],
+    lun29a: ['trans:50', 'act:8', 'act:10', 'food:10', 'act:9,food:15,trans:4'],
     mar30: ['act:80', 'act:13,trans:20', 'act:8', 'act:4', 'food:12', 'act:8', 'food:15,trans:2'],
-    mie31a: ['act:11,trans:3', 'food:12', 'trans:94', 'food:15', ''],
-    mie31b: ['trans:40', 'act:10,trans:6', 'trans:8', 'food:12', 'trans:100', 'food:15', '']
+    mie31b: ['act:11,trans:3', 'food:12', 'trans:94', 'food:15', ''],
+    mie31a: ['act:11,trans:3', 'food:12', 'trans:94', 'food:15', '']
   };
   var EXTRA = {
     jue25: {}, vie26: { food: 14, n: 'desayuno y cena' },
-    sab27a: { food: 14, n: 'desayuno y cena' }, sab27b: { food: 18, n: 'desayuno y comida' },
-    dom28a: { food: 8, n: 'desayuno y agua' }, dom28b: { food: 6, n: 'desayuno' },
-    lun29a: { food: 16, n: 'desayuno y comida' }, lun29b: { food: 8, n: 'desayuno' },
+    sab27b: { food: 14, n: 'desayuno y cena' }, sab27a: { food: 18, n: 'desayuno y comida' },
+    dom28b: { food: 8, n: 'desayuno y agua' }, dom28a: { food: 6, n: 'desayuno' },
+    lun29b: { food: 16, n: 'desayuno y comida' }, lun29a: { food: 8, n: 'desayuno' },
     mar30: { food: 8, n: 'desayuno' },
-    mie31a: { food: 8, n: 'desayuno' }, mie31b: { food: 8, n: 'desayuno' }
+    mie31b: { food: 8, n: 'desayuno' }, mie31a: { food: 8, n: 'desayuno' }
   };
 
   /* ---------- Opciones de transporte, entradas, comida y alojamiento ---------- */
   var SLEEP = {
+    aswan: [
+      ['Hotel o casa nubia junto al Nilo', '€35–75 por habitación', 'En Gharb Soheil o Elefantina; se llega en barca o taxi. Estimado: €55.'],
+      ['Hotel 3–4* en la Corniche', '€40–80 por habitación', 'Más céntrico y práctico para la salida temprana del 29.']
+    ],
     cairo: [
       ['Hotel 4* en Zamalek', '€55–90 por habitación', 'Calles tranquilas, cafés a pie y cerca del Nilo. Estimado: €64 por noche.'],
       ['Hotel 3–4* en Downtown', '€45–80 por habitación', 'Más céntrico y ruidoso; cerca de la estación de Ramsés y del metro.']
@@ -68,6 +72,25 @@
   var MADRID_DINNER = ['Cena en el aeropuerto', '€10–20', 'Hay tiempo de sobra antes del vuelo de las 22:25.'];
   var BIG_BAGS = ['Maletas', '', 'Comprueba el equipaje incluido en el vuelo interno: suele ser menor que el del internacional.'];
 
+  var OPTS_ASWAN = {
+    dom28a: {
+      trans: [
+        ['Vuelo El Cairo → Asuán', '€60–130 por persona', 'Primera hora, cerca de 1 h 20. Estimado: €90.'],
+        ['Barcas en Asuán', '€10–20 por barca', 'Pacta precio total con espera.'],
+        BIG_BAGS
+      ],
+      tick: [['Templo de Philae', '~€10', 'La barca se paga aparte.'], ['Pueblo nubio', 'Gratis', 'Se visita en barca desde Asuán o Elefantina.']],
+      food: [['Cena de cumpleaños nubia', '€15–25 por persona', 'Pide menú y tarta con antelación. Estimado: €20.']],
+      sleep: SLEEP.aswan
+    },
+    lun29a: {
+      trans: [['Coche privado Asuán → Luxor', '€80–130 por coche', 'Unas 6–7 h con Kom Ombo y Edfu. Estimado: €50 por persona.'], LX_TAXI],
+      tick: [['Templo de Kom Ombo', '~€8', 'Se paga en taquilla.'], ['Templo de Edfu', '~€10', 'Se paga en taquilla.'], LX_TEMPLE],
+      food: [['Comida en ruta', '€6–12', 'En Edfu o ya en Luxor.'], LX_FOOD],
+      sleep: SLEEP.luxor
+    }
+  };
+
   var OPTS = {
     jue25: {
       trans: [
@@ -95,12 +118,12 @@
         ['Antes de la rave', '€4–8', 'Algo rápido; lleva agua.']
       ]
     },
-    sab27a: {
+    sab27b: {
       trans: [ALEX_TRAIN, ['Coche privado todo el día', '€70–100', 'Ida y vuelta (~440 km) con paradas. Más flexible tras la rave.'], ALEX_TAXI],
       tick: ALEX_TICK,
       food: [ALEX_FOOD, ['Cena en ruta o en El Cairo', '€8–15', 'Llegáis hacia las 21:30.']]
     },
-    sab27b: {
+    sab27a: {
       trans: [
         ['Uber o Careem hotel → Giza', '€5–8 por coche', 'Unos 45–60 min.'],
         ['Giza → Old Cairo', '€5–9 por coche', 'Con tráfico de tarde, cerca de 1 h.']
@@ -108,7 +131,7 @@
       tick: [PYR, ['Khan el-Khalili', 'Gratis', 'Regatea entre un 30% y un 50% del primer precio.'], ['Té y shisha en El Fishawy', '€1–6', 'Té de menta €1–2, shisha €3–6.']],
       food: [['Cena en Old Cairo', '€12–20', 'Café Naguib Mahfouz u otros restaurantes del bazar.'], ['Comida', '€6–12', 'Antes de salir hacia Giza.']]
     },
-    dom28a: {
+    dom28b: {
       trans: [
         ['Conductor privado hotel → pirámides → Fayún', '€45–70 por coche', 'Con las maletas en el maletero. Acordad también la mañana del 29.']
       ],
@@ -119,12 +142,12 @@
       ],
       sleep: SLEEP.fayum
     },
-    dom28b: {
+    dom28a: {
       trans: [ALEX_TRAIN, ALEX_TAXI],
       tick: ALEX_TICK.concat([['Catacumbas de Kom el-Shoqafa', '~€6', 'Cierran a media tarde.']]),
       food: [ALEX_FOOD, BOAT_DINNER]
     },
-    lun29a: {
+    lun29b: {
       trans: [
         ['Conductor Fayún → Wadi El Rayan → aeropuerto', '€60–90 por coche', 'Unas 3 h desde Fayún hasta la terminal. Salid con margen.'],
         ['Vuelo El Cairo → Luxor', '€60–130 por persona', 'EgyptAir o Air Cairo, cerca de 1 h. Estimado: €90.'],
@@ -134,7 +157,7 @@
       food: [['Comida en ruta', '€6–12', 'O en el aeropuerto de El Cairo.'], LX_FOOD],
       sleep: SLEEP.luxor
     },
-    lun29b: {
+    lun29a: {
       trans: [
         ['Vuelo El Cairo → Luxor', '€60–130 por persona', 'Primera hora, cerca de 1 h. Estimado: €90.'],
         ['Taxi al aeropuerto de El Cairo', '€8–15 por coche', 'Pedidlo la víspera para las 4:30.'],
@@ -158,7 +181,7 @@
       ],
       food: [['Comida en la orilla oeste', '€8–15', 'Restaurantes junto a Medinet Habu.'], LX_FOOD]
     },
-    mie31a: {
+    mie31b: {
       trans: [
         LX_TAXI,
         ['Vuelo Luxor → El Cairo', '€60–130 por persona', 'Hacia las 14:30, cerca de 1 h. Estimado: €90.'],
@@ -167,7 +190,7 @@
       tick: [KARNAK],
       food: [['Comida antes de volar', '€8–15', 'Cerca del hotel.'], MADRID_DINNER]
     },
-    mie31b: {
+    mie31a: {
       trans: [
         ['Coche privado Luxor → Asuán', '€70–100 por coche', '3–3,5 h. Que os deje en el aeropuerto de Asuán. Estimado: €40 por persona.'],
         ['Barcas a Philae y Elefantina', '€10–20 por barca', 'Pacta precio total con espera.'],
@@ -178,6 +201,10 @@
       food: [['Comida junto al Nilo', '€8–15', 'En el pueblo nubio o cerca del embarcadero.'], MADRID_DINNER]
     }
   };
+
+  OPTS.dom28a = OPTS_ASWAN.dom28a;
+  OPTS.lun29a = OPTS_ASWAN.lun29a;
+  OPTS.mie31a = OPTS.mie31b;
 
   /* ---------- Geografía (lon, lat) ---------- */
   var P = {
@@ -219,6 +246,9 @@
     nub: { lon: 32.866, lat: 24.064, l: 'Pueblo nubio', full: 'Pueblo nubio de Gharb Soheil', t: 'hub' }
   };
 
+  P.kombo = { lon: 32.928, lat: 24.452, l: 'Kom Ombo', full: 'Templo de Kom Ombo', t: 'mon' };
+  P.edfu = { lon: 32.873, lat: 24.978, l: 'Edfu', full: 'Templo de Edfu', t: 'mon' };
+
   var NILE = [[31.125, 30.19], [31.17, 30.14], [31.215, 30.10], [31.22, 30.075], [31.225, 30.05], [31.228, 30.03], [31.23, 30.01], [31.235, 29.99], [31.25, 29.96], [31.265, 29.92], [31.28, 29.88], [31.285, 29.84], [31.285, 29.78], [31.28, 29.74],
     [31.25, 29.50], [31.10, 29.07], [30.90, 28.50], [30.75, 28.10], [30.85, 27.75], [31.18, 27.18], [31.70, 26.56], [32.00, 26.33], [32.25, 26.05], [32.72, 26.17], [32.75, 25.95], [32.69, 25.78], [32.665, 25.75], [32.652, 25.727], [32.636, 25.70], [32.62, 25.672], [32.60, 25.64], [32.55, 25.45], [32.55, 25.29], [32.87, 24.98], [32.93, 24.70], [32.945, 24.45], [32.89, 24.20], [32.892, 24.09], [32.875, 24.04], [32.878, 23.97], [32.89, 23.85]];
   var LAKES = [
@@ -234,7 +264,7 @@
     reg: [[29.6, 31.10], [29.70, 31.10], [29.80, 31.14], [29.90, 31.21], [30.00, 31.28], [30.07, 31.32], [30.20, 31.40], [30.40, 31.48], [30.60, 31.52], [31.95, 31.52], [31.95, 32.2], [29.6, 32.2]],
     city: [[29.85, 31.232], [29.85, 31.20], [29.872, 31.2085], [29.884, 31.2128], [29.8875, 31.2145], [29.8925, 31.2095], [29.8965, 31.202], [29.901, 31.2], [29.906, 31.2045], [29.9095, 31.2088], [29.925, 31.215], [29.955, 31.226], [29.955, 31.232]]
   };
-  var NAMES = { jue25: 'Jue 25', vie26: 'Vie 26', sab27a: 'Sáb 27', sab27b: 'Sáb 27', dom28a: 'Dom 28', dom28b: 'Dom 28', lun29a: 'Lun 29', lun29b: 'Lun 29', mar30: 'Mar 30', mie31a: 'Mié 31', mie31b: 'Mié 31' };
+  var NAMES = { jue25: 'Jue 25', vie26: 'Vie 26', sab27b: 'Sáb 27', sab27a: 'Sáb 27', dom28b: 'Dom 28', dom28a: 'Dom 28', lun29b: 'Lun 29', lun29a: 'Lun 29', mar30: 'Mar 30', mie31b: 'Mié 31', mie31a: 'Mié 31' };
 
   /* t: hw autopista, main vía principal, st calle histórica, rail vía férrea */
   var ROADS = [
@@ -290,49 +320,49 @@
       route: ['hz'].concat(toCentre.slice().reverse(), [[31.17, 30.002], [31.134, 29.987], 'gem', [31.134, 29.987], [31.17, 30.002]], toCentre, ['hz'], toCentre.slice().reverse(), [[31.17, 30.002], 'rave']),
       lab: { hz: [16, 5, 'start'], gem: [-16, -12, 'end'], rave: [-16, 24, 'end'] },
       note: 'El punto exacto de la rave es aproximado. La vuelta de madrugada repite el trayecto.' }],
-    sab27a: [trainMap,
+    sab27b: [trainMap,
       { title: 'Alejandría: Corniche, fuerte y biblioteca', box: alexBox, mode: 'car', city: true,
         route: ['alx', [29.8985, 31.2005], [29.8935, 31.208], 'mar', 'qai', [29.8935, 31.208], [29.8985, 31.2005], [29.904, 31.201], 'bib', [29.904, 31.2015], 'alx'],
         lab: { alx: [18, 8, 'start'], bib: [18, -10, 'start'], qai: [-16, -14, 'start'], mar: [16, 22, 'start'] },
         note: 'La vuelta en tren repite el trayecto del primer mapa.' }],
-    sab27b: [{ title: 'Pirámides por la tarde, Old Cairo por la noche', box: [31.08, 31.30, 30.10, 29.94], mode: 'car',
+    sab27a: [{ title: 'Pirámides por la tarde, Old Cairo por la noche', box: [31.08, 31.30, 30.10, 29.94], mode: 'car',
       route: ['hz'].concat(toCentre.slice().reverse(), [[31.17, 30.002], 'piram', 'esf', [31.17, 30.002]], toCentre, [[31.24, 30.052], 'khan', 'hz']),
       lab: { hz: [-16, -8, 'end'], piram: [-16, -16, 'end'], esf: [16, 28, 'start'], khan: [-6, 32, 'end'] } }],
-    dom28a: [{ title: 'De las pirámides a Fayún', box: [30.3, 31.3, 30.09, 29.3], mode: 'car',
+    dom28b: [{ title: 'De las pirámides a Fayún', box: [30.3, 31.3, 30.09, 29.3], mode: 'car',
       route: ['hz', [31.208, 30.012], 'piram', 'esf', [31.05, 29.93], [30.98, 29.75], [30.90, 29.50], [30.84, 29.32], [30.58, 29.38], 'tunis', 'qarun'],
       lab: { hz: [-4, -18, 'end'], piram: [-16, -12, 'end'], esf: [14, 26, 'start'], tunis: [-6, 30, 'middle'], qarun: [16, -8, 'start'] } }],
-    dom28b: [trainMap,
-      { title: 'Alejandría: fuerte, biblioteca y catacumbas', box: alexBox, mode: 'car', city: true,
-        route: ['alx', [29.8985, 31.2005], [29.8935, 31.208], 'qai', [29.8935, 31.208], [29.904, 31.201], 'bib', [29.904, 31.201], 'mar', [29.8925, 31.195], [29.8925, 31.185], 'kom', [29.9, 31.183], 'alx'],
-        lab: { alx: [18, 8, 'start'], bib: [18, -10, 'start'], qai: [-16, -14, 'start'], mar: [16, 22, 'start'], kom: [18, 6, 'start'] },
-        note: 'La cena en barca es en El Cairo, junto a Zamalek.' }],
-    lun29a: [
+    dom28a: [
+      { title: 'Vuelo de El Cairo a Asuán', box: [27.5, 36, 30.6, 23.4], mode: 'air', route: ['air', 'asw'],
+        lab: { air: [16, 6, 'start'], asw: [-16, 6, 'end'] } },
+      { title: 'Asuán: Philae, Elefantina y pueblo nubio', box: [32.79, 32.95, 24.11, 23.95], mode: 'car',
+        route: ['asw', 'phi', [32.89, 24.035], 'ele', 'nub'],
+        lab: { phi: [16, 6, 'start'], ele: [16, 5, 'start'], nub: [-16, 6, 'end'], asw: [16, 6, 'start'] },
+        note: 'Philae, Elefantina y el pueblo nubio se enlazan en barca.' }],
+    lun29b: [
       { title: 'De Wadi El Rayan al aeropuerto', box: [30.2, 31.6, 30.2, 29.1], mode: 'car',
         route: ['tunis', 'rayan', [30.46, 29.31], [30.58, 29.38], [30.84, 29.32], [30.90, 29.50], [30.98, 29.75], [31.05, 29.93], [31.2, 29.93], [31.33, 29.955], [31.385, 30.02], 'air'],
         lab: { tunis: [-16, -6, 'end'], rayan: [16, 8, 'start'], air: [-16, -8, 'end'] } },
       luxorFlight,
       { title: 'Noche en Luxor', box: [32.60, 32.74, 25.73, 25.66], mode: 'car', route: ['lxr', 'lxh', 'lxt'],
         lab: { lxr: [-10, -18, 'end'], lxh: [16, 22, 'start'], lxt: [-16, -10, 'end'] } }],
-    lun29b: [luxorFlight,
-      { title: 'Luxor, orilla este', box: [32.60, 32.74, 25.735, 25.66], mode: 'car', route: ['lxr', 'kar', 'lxh', 'lxt', 'lxc'],
-        lab: { lxr: [-10, -18, 'end'], kar: [16, 5, 'start'], lxh: [16, 26, 'start'], lxt: [-16, 8, 'end'], lxc: [16, -6, 'start'] } }],
+    lun29a: [
+      { title: 'De Asuán a Luxor por Kom Ombo y Edfu', box: [30.9, 34.6, 25.9, 23.8], mode: 'car',
+        route: ['nub', [32.93, 24.09], 'kombo', [32.96, 24.75], 'edfu', [32.58, 25.29], 'lxh'],
+        lab: { nub: [-16, 6, 'end'], kombo: [16, 6, 'start'], edfu: [16, 6, 'start'], lxh: [16, 6, 'start'] } },
+      { title: 'Noche en Luxor', box: [32.60, 32.74, 25.73, 25.66], mode: 'car', route: ['lxh', 'lxt'],
+        lab: { lxh: [16, 22, 'start'], lxt: [-16, -10, 'end'] } }],
     mar30: [{ title: 'Globo y orilla oeste', box: [32.56, 32.68, 25.752, 25.682], mode: 'car',
       route: ['lxh', 'bal', 'vok', 'hat', 'mem', 'hab', 'lxh', 'flx', 'lxc'],
       lab: { lxh: [16, 5, 'start'], bal: [16, 22, 'start'], vok: [-16, -8, 'end'], hat: [16, 14, 'start'], mem: [16, -8, 'start'], hab: [-16, 14, 'end'], flx: [-16, 18, 'end'], lxc: [16, -8, 'start'] },
       note: 'Los cruces del Nilo van en línea recta: en barca o por el puente, que alarga el trayecto unos 15 km.' }],
-    mie31a: [
+    mie31b: [
       { title: 'Karnak y aeropuerto', box: [32.60, 32.74, 25.735, 25.66], mode: 'car', route: ['lxh', 'kar', 'lxh', 'lxr'],
         lab: { lxh: [-16, 6, 'end'], kar: [16, 5, 'start'], lxr: [-10, -18, 'end'] } },
       homeFlight('lxr', 'Vuelo de Luxor a El Cairo')],
-    mie31b: [
-      { title: 'De Luxor a Asuán por carretera', box: [30.9, 34.6, 25.9, 23.8], mode: 'car',
-        route: ['lxh', [32.58, 25.29], [32.89, 24.98], [32.96, 24.47], [32.93, 24.09], 'phi'],
-        lab: { lxh: [16, 6, 'start'], phi: [-16, 8, 'end'] } },
-      { title: 'Asuán: Philae, Elefantina y aeropuerto', box: [32.79, 32.95, 24.11, 23.95], mode: 'car',
-        route: ['phi', [32.89, 24.035], 'ele', 'nub', 'asw'],
-        lab: { phi: [16, 6, 'start'], ele: [16, 5, 'start'], nub: [-16, 6, 'end'], asw: [16, 6, 'start'] },
-        note: 'Philae, Elefantina y el pueblo nubio se enlazan en barca.' },
-      homeFlight('asw', 'Vuelo de Asuán a El Cairo')]
+    mie31a: [
+      { title: 'Karnak y aeropuerto', box: [32.60, 32.74, 25.735, 25.66], mode: 'car', route: ['lxh', 'kar', 'lxh', 'lxr'],
+        lab: { lxh: [-16, 6, 'end'], kar: [16, 5, 'start'], lxr: [-10, -18, 'end'] } },
+      homeFlight('lxr', 'Vuelo de Luxor a El Cairo')]
   };
 
   /* ---------- Lugares: foto y por qué ir ---------- */
@@ -594,12 +624,15 @@
 };
   var EVP = {
     jue25: ['air', 'hz'], vie26: ['hz', 'gem', null, 'hz', 'rave'],
-    sab27a: [null, 'ram', 'mar', 'qai', 'bib', null, 'alx'], sab27b: [null, 'piram', 'khan', null],
-    dom28a: ['piram', null, 'tunis', null, 'qarun', null], dom28b: ['ram', 'qai', 'bib', 'mar', 'kom', 'alx', 'cena'],
-    lun29a: ['rayan', 'air', 'lxr', 'lxt'], lun29b: ['lxr', 'kar', 'lxh', 'lxt', 'lxc'],
+    sab27b: [null, 'ram', 'mar', 'qai', 'bib', null, 'alx'], sab27a: [null, 'piram', 'khan', null],
+    dom28b: ['piram', null, 'tunis', null, 'qarun', null], dom28a: ['air', 'phi', null, 'ele', 'nub'],
+    lun29b: ['rayan', 'air', 'lxr', 'lxt'], lun29a: [null, 'kombo', 'edfu', null, 'lxt'],
     mar30: ['bal', 'vok', 'hat', 'hab', null, 'flx', 'lxc'],
-    mie31a: ['kar', 'lxh', 'lxr', 'air', null], mie31b: [null, 'phi', 'ele', null, 'asw', 'air', null]
+    mie31b: ['kar', 'lxh', 'lxr', 'air', null], mie31a: ['kar', 'lxh', 'lxr', 'air', null]
   };
+
+  PLACE.kombo = { img: null, why: 'Templo doble junto al Nilo, dedicado a la vez a Sobek, el dios cocodrilo, y a Horus.' };
+  PLACE.edfu = { img: null, why: 'Templo de Horus, uno de los mejor conservados de Egipto.' };
 
   /* ---------- Utilidades ---------- */
   function S(tag, attrs, parent) {
@@ -1083,13 +1116,13 @@
     if (!b) return;
     var fromNav = !!b.closest('.nav, .topbar');
     var current = setPlan(b.dataset.pick);
-    try { localStorage.setItem('plan', b.dataset.pick); } catch (err) {}
+    try { localStorage.setItem('plan2', b.dataset.pick); } catch (err) {}
     /* Desde la barra, seguir en la misma fecha */
     if (fromNav && current && current.dataset.date) document.querySelector(current.getAttribute('href')).scrollIntoView();
   });
   var saved = 'a';
-  try { if (localStorage.getItem('plan') === 'b') saved = 'b'; } catch (e) {}
-  /* Un enlace a un día concreto (#dom28b) abre su opción */
+  try { if (localStorage.getItem('plan2') === 'b') saved = 'b'; } catch (e) {}
+  /* Un enlace a un día concreto (#dom28a) abre su opción */
   var linked = document.getElementById(location.hash.slice(1));
   setPlan(linked && linked.dataset.plan || saved);
   if (linked) {

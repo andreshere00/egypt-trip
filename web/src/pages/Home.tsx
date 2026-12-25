@@ -24,7 +24,7 @@ export function Home() {
           <p className="text-sm font-bold tracking-widest text-nile uppercase">25–31 de marzo de 2027 · dos viajeros</p>
           <h1 className="mt-1 text-[2.75rem] leading-[1.05] md:text-[4rem]">Egipto en siete días</h1>
           <p className="mt-2 max-w-[60ch] text-muted-foreground">
-            El Cairo, Alejandría y Luxor, con un globo al amanecer. Dos rutas para elegir: Fayún o Asuán.{' '}
+            El Cairo, Asuán y Luxor, con un globo al amanecer. Alternativa: Alejandría y Fayún.{' '}
             <b className="text-foreground">{left > 0 ? `Faltan ${left} días.` : left === 0 ? 'Es hoy.' : 'El viaje ya empezó.'}</b>
           </p>
         </div>
@@ -81,7 +81,7 @@ export function Home() {
                       className={cn('inline-flex min-h-11 items-center gap-1 rounded-md border px-3 text-left font-bold', plan === p ? 'border-nile bg-accent text-accent-foreground' : 'border-input hover:bg-secondary')}
                     >
                       {plan === p && <Check aria-hidden className="size-4" />}
-                      Opción {p.toUpperCase()}: {p === 'a' ? 'con Fayún' : 'con Asuán'}
+                      Opción {p.toUpperCase()}: {p === 'a' ? 'con Asuán' : 'con Fayún'}
                     </button>
                   </TH>
                 ))}

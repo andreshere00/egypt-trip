@@ -4,8 +4,8 @@ import type { Plan } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
 const LABEL: Record<Plan, { short: string; long: string }> = {
-  a: { short: 'Opción A', long: 'con Fayún' },
-  b: { short: 'Opción B', long: 'con Asuán' },
+  a: { short: 'Opción A', long: 'con Asuán' },
+  b: { short: 'Opción B', long: 'con Fayún' },
 };
 
 /** The A/B selector: a check and a fill, never colour alone. */
