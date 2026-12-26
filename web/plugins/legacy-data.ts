@@ -31,7 +31,7 @@ function parseHtml(html: string) {
     }));
     return { id: m[2], zone: m[1], date: +m[3], plan: m[5] ?? '', dow: span('dow'), place: span('place'), badge: span('badge'), events };
   });
-  if (days.length !== 11 || days.some((d) => !d.events.length)) throw new Error('legacy-data: the day sections of legacy/index.html changed shape');
+  if (days.length !== 14 || days.some((d) => !d.events.length)) throw new Error('legacy-data: the day sections of legacy/index.html changed shape');
 
   const resvBlock = (plan: string) => html.match(new RegExp(`<ul class="resv" data-plan="${plan}">([\\s\\S]*?)</ul>`))?.[1] ?? '';
   const resv = Object.fromEntries(

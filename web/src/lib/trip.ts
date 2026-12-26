@@ -71,7 +71,7 @@ export function toggleBooked(key: string, on: boolean) {
 /* ---------- Days and costs ---------- */
 export const DAYS: TripDay[] = TEXT.days;
 export const daysFor = (p: Plan) => DAYS.filter((d) => !d.plan || d.plan === p);
-export const planLabel = (p: Plan) => (p === 'a' ? 'Opción A · con Asuán' : 'Opción B · con Fayún');
+export const planLabel = (p: Plan) => (p === 'a' ? 'Opción A · con Hurghada' : 'Opción B · con Fayún');
 
 export interface Chip {
   kind: Cost | 'note';
