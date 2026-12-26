@@ -2,10 +2,10 @@
 
 Itinerario interactivo de un viaje de siete días por Egipto, publicado en GitHub Pages. Tiene dos opciones, con un selector A/B:
 
-- **A, con Asuán (preferida):** El Cairo, Asuán, Kom Ombo, Edfu y Luxor.
+- **A, con Hurghada (preferida):** El Cairo, Luxor y Hurghada (Mar Rojo).
 - **B, con Fayún:** El Cairo, Alejandría, Fayún y Luxor.
 
-Las dos incluyen un vuelo en globo aerostático en Luxor el 30 al amanecer.
+Las dos incluyen un vuelo en globo aerostático en Luxor al amanecer (el 29 en la A, el 30 en la B).
 
 **Web:** https://andreshere00.github.io/egypt-trip/
 
@@ -30,10 +30,10 @@ npm run build    # comprueba tipos y genera web/dist
 - **Mapas por día** dibujados en SVG, con autopistas, vías principales, calles históricas, el Nilo y los monumentos numerados en el orden de la ruta.
 - **Leyenda y distancias**: kilómetros y tiempo aproximado de cada tramo, con el total del día y una escala.
 - **Opciones de transporte, entradas y comida** para cada día, con precios estimados.
-- **Alojamiento** con buena relación calidad-precio (El Cairo, Asuán, Fayún y Luxor).
+- **Alojamiento** con buena relación calidad-precio (El Cairo, Luxor, Hurghada y Fayún).
 - **Presupuesto** por día y total (entradas, transporte, comida y alojamiento), por persona.
 - **Fotos y fichas «por qué ir»** de cada lugar: botón «¿Por qué ir?» en cada evento del itinerario y ficha al tocar un pin del mapa.
-- **Recorrido día a día**: el selector de días queda fijo bajo la barra superior, marca el día visible (con etiquetas para el cumpleaños del 28 y el globo del 30), muestra el progreso del scroll y cada tarjeta enlaza con el día siguiente.
+- **Recorrido día a día**: el selector de días queda fijo bajo la barra superior, marca el día visible (con etiquetas para el cumpleaños del 28 y el globo), muestra el progreso del scroll y cada tarjeta enlaza con el día siguiente.
 - **Navegación** con Inicio, Itinerario, Presupuesto y Notas: arriba en escritorio y como barra inferior en el móvil.
 - **Tarjetas por día** con cabecera (fecha, zona y coste del día), mapa, itinerario y pestañas de transporte, entradas, comida y alojamiento.
 - **Modo nocturno** con botón en la barra. Claro y oscuro son dos paletas distintas, con el contraste comprobado; se recuerda tu elección y se respeta la preferencia del sistema.

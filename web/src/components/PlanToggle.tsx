@@ -4,7 +4,7 @@ import type { Plan } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
 const LABEL: Record<Plan, { short: string; long: string }> = {
-  a: { short: 'Opción A', long: 'con Asuán' },
+  a: { short: 'Opción A', long: 'con Hurghada' },
   b: { short: 'Opción B', long: 'con Fayún' },
 };
 

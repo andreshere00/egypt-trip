@@ -18,7 +18,7 @@ const GROUPS: { key: keyof OptionGroups; label: string; color: string }[] = [
   { key: 'sleep', label: 'Dónde dormir', color: 'var(--nile)' },
 ];
 
-const MARK: Record<number, string> = { 28: 'Cumple', 30: 'Globo' };
+const marks = (plan: string): Record<number, string> => ({ 28: 'Cumple', [plan === 'a' ? 29 : 30]: 'Globo' });
 
 export function Itinerary({ params }: { params: URLSearchParams }) {
   useTrip();
@@ -28,6 +28,7 @@ export function Itinerary({ params }: { params: URLSearchParams }) {
   const day = days.find((d) => d.date === wanted) ?? days[0];
   const idx = days.indexOf(day);
   const next = days[idx + 1];
+  const mark = marks(plan);
   const list = useRef<HTMLUListElement>(null);
   /* Keep the chosen day in view in the sideways-scrolling picker (without moving the page). */
   useEffect(() => {
@@ -56,7 +57,7 @@ export function Itinerary({ params }: { params: URLSearchParams }) {
               >
                 <b className="font-serif text-xl">{d.date}</b>
                 <span className="text-sm">{d.dow.slice(0, 3)}</span>
-                {MARK[d.date] && <em className="mt-0.5 rounded-sm bg-gold px-1 text-[0.7rem] font-bold tracking-wide text-black uppercase not-italic">{MARK[d.date]}</em>}
+                {mark[d.date] && <em className="mt-0.5 rounded-sm bg-gold px-1 text-[0.7rem] font-bold tracking-wide text-black uppercase not-italic">{mark[d.date]}</em>}
               </a>
             </li>
           ))}
@@ -175,7 +176,7 @@ function DayCard({ day }: { day: TripDay }) {
         </dl>
         {cost.extra.n && <p className="mt-2 text-sm text-muted-foreground">Incluye {eur(cost.extra.amount)} en {cost.extra.n} que no figuran arriba.</p>}
         <p className="mt-1 text-sm text-muted-foreground">
-          {cost.lodge ? `Alojamiento: habitación doble a ~${eur(cost.lodge.room)} la noche (${cost.lodge.n}), repartida entre dos.` : 'Sin alojamiento: el vuelo sale a las 22:25.'}
+          {cost.lodge ? `Alojamiento: habitación doble a ~${eur(cost.lodge.room)} la noche (${cost.lodge.n}), repartida entre dos.` : 'Sin alojamiento: el vuelo sale por la noche.'}
         </p>
       </section>
 

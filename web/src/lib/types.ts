@@ -35,7 +35,8 @@ export type OptionGroups = Partial<Record<'trans' | 'tick' | 'food' | 'sleep', O
 export interface MapCfg {
   title: string;
   box: number[];
-  mode: 'car' | 'rail' | 'air';
+  mode: 'car' | 'rail' | 'air' | 'boat';
+  sea?: boolean;
 }
 
 export interface Place {
