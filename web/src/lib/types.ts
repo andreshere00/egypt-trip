@@ -25,6 +25,8 @@ export interface Reservation {
   next: string;
   when: string;
   key: string;
+  /** Already booked for everyone; a mark saved in the browser wins. */
+  booked: boolean;
   title: string;
   detail: string;
 }

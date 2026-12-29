@@ -61,7 +61,8 @@ export function setPlan(next: Plan) {
 }
 
 let booked: Record<string, boolean> = read('reservas', {});
-export const isBooked = (key: string) => !!booked[key];
+const bookedByDefault = new Set(Object.values(TEXT.resv).flat().filter((r) => r.booked).map((r) => r.key));
+export const isBooked = (key: string) => booked[key] ?? bookedByDefault.has(key);
 export function toggleBooked(key: string, on: boolean) {
   booked = { ...booked, [key]: on };
   write('reservas', booked);

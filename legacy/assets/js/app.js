@@ -1091,7 +1091,8 @@
   try { resvDone = JSON.parse(localStorage.getItem(RESV_KEY) || '{}') || {}; } catch (e) { resvDone = {}; }
   var syncResv = function () {
     document.querySelectorAll('.resv input[data-r]').forEach(function (cb) {
-      cb.checked = !!resvDone[cb.dataset.r];
+      var mark = resvDone[cb.dataset.r];
+      cb.checked = mark === undefined ? cb.defaultChecked : !!mark;
       var tag = cb.parentNode.querySelector('.tag');
       tag.textContent = cb.checked ? 'Reservado' : 'Sin reservar';
     });

@@ -89,7 +89,8 @@ Las distancias se calculan con la fórmula de Haversine sobre la ruta, multiplic
 1. Cambia el texto del evento en la sección del día (`<section class="day" id="...">`). Los días propios de una opción llevan `data-plan="a"` o `"b"` y un id con ese sufijo; los demás son comunes. La tabla comparativa y las notas están escritas a mano.
 2. Ajusta su coste en `COST` (el orden del array es el de los eventos).
 3. Si cambia una parada, edita su punto en `P`, la ruta del día en `MAPS` y, si tiene foto, su entrada en `PLACE` y `EVP`.
-4. Ejecuta `npm run dev` en `web/` (o abre `legacy/index.html`) y comprueba el mapa, la leyenda y el presupuesto en las dos opciones.
+4. Si una reserva ya está hecha, añade `checked` a su casilla (`<input type="checkbox" data-r="..." checked>`): saldrá como reservada para todos, salvo que alguien la haya cambiado en su navegador.
+5. Ejecuta `npm run dev` en `web/` (o abre `legacy/index.html`) y comprueba el mapa, la leyenda y el presupuesto en las dos opciones.
 
 Si tocas la estructura de `legacy/index.html` (clases de las secciones de día, lista de reservas, tabla comparativa) o mueves las marcas `var NS =` y `/* ---------- Montaje de cada día`, la compilación de `web/` falla indicando qué falta.
 
