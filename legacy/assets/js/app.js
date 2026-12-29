@@ -19,12 +19,12 @@
     sab27b: ['', 'trans:10', 'food:18', 'act:4,trans:2', 'act:4,trans:2', '', 'trans:10'],
     sab27a: ['', '', 'trans:4', 'act:13', '', 'food:10', 'trans:5', 'act:40', 'trans:4'],
     dom28b: ['act:13,trans:4', 'trans:25', 'food:12', 'act:3', '', 'food:25'],
-    dom28a: ['trans:6', 'trans:90', 'food:10,trans:3', 'act:11,trans:3', 'act:9', 'food:15'],
+    dom28a: ['trans:6', 'trans:143', 'food:10,trans:3', 'act:11,trans:3', 'act:9', 'food:15'],
     lun29b: ['act:5,trans:8', 'trans:30', 'trans:90', 'act:9,food:15,trans:4'],
     lun29a: ['', 'act:80', 'food:6', 'act:13,trans:20', 'food:12', 'act:8', 'trans:70', 'food:15'],
     mar30: ['act:80', 'act:13,trans:20', 'act:8', 'act:4', 'food:12', 'act:8', 'food:15,trans:2'],
     mie31b: ['act:11,trans:3', 'food:12', 'trans:94', 'food:15', ''],
-    mie31a: ['food:6', 'trans:3', 'trans:8', 'trans:70', '', 'food:18,trans:6', 'trans:5', '', ''],
+    mie31a: ['food:6', 'trans:3', 'trans:8', 'trans:108', '', 'food:18,trans:6', 'trans:5', '', ''],
     jue25a: ['act:23,trans:8', 'food:10'],
     vie26a: ['trans:4', 'act:27', 'food:12', 'trans:5', '', 'act:120,trans:6'],
     mar30a: ['food:6', 'act:35', '', 'food:15,trans:4']
@@ -203,7 +203,7 @@
     food: [['Comida cerca de Giza', '€6–12', 'Rápida, antes del punto de encuentro.'], ['Cena', '€8–15', 'En el centro, al volver.']]
   };
   OPTS.dom28a = {
-    trans: [['Vuelo El Cairo → Luxor', '€60–130 por persona', 'Cerca de 1 h. Estimado: €90.'], LX_TAXI, BIG_BAGS],
+    trans: [['Vuelo El Cairo → Luxor', '€143 por persona', 'Reservado. Cerca de 1 h.'], LX_TAXI, BIG_BAGS],
     tick: [KARNAK, LX_TEMPLE],
     food: [['Comida al llegar', '€8–15', 'Cerca del hotel.'], LX_FOOD],
     sleep: SLEEP.luxor
@@ -224,7 +224,7 @@
     sleep: SLEEP.hurghada
   };
   OPTS.mie31a = {
-    trans: [['Vuelo Hurghada → El Cairo', '€50–100 por persona', 'Cerca de 1 h. Estimado: €70.'], ['Taxi a Almaza y al aeropuerto', '€5–12 por coche', 'City Centre Almaza está cerca del aeropuerto.'], ['Maletas', '', 'Preguntad por consigna o llevadlas con vosotros en el centro comercial.']],
+    trans: [['Vuelo Hurghada → El Cairo', '€108 por persona', 'Reservado. Cerca de 1 h.'], ['Taxi a Almaza y al aeropuerto', '€5–12 por coche', 'City Centre Almaza está cerca del aeropuerto.'], ['Maletas', '', 'Preguntad por consigna o llevadlas con vosotros en el centro comercial.']],
     food: [['Comida en City Centre Almaza', '€10–20', 'Hay restaurantes y cafés.'], ['Cena en el aeropuerto', '€10–20', 'Antes del vuelo de las 22:00.']]
   };
 
