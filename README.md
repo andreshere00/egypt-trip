@@ -114,5 +114,5 @@ El workflow [`pages.yml`](.github/workflows/pages.yml) compila `web/`, copia `le
 - El presupuesto incluye los vuelos desde Madrid (€256 ida y vuelta por persona), los vuelos internos y 6 noches de alojamiento. No incluye compras personales, propinas ni seguro.
 - Los mapas son esquemas con trazados aproximados. Sirven para orientarse, no para navegar, y la posición de algunos puntos (por ejemplo la rave o el despegue del globo) es aproximada.
 - Las fotos son de Wikimedia Commons y se acreditan en [CREDITS.md](CREDITS.md). Los aeropuertos de Luxor y Asuán, el hotel y la cena de Luxor no tienen foto.
-- Los horarios de vuelos y trenes de marzo de 2027 no están confirmados.
+- Los vuelos internos de la opción A están reservados: El Cairo → Luxor (28 de marzo, 12:40–13:45) y Hurghada → El Cairo (31 de marzo, 12:30–13:30). El resto de horarios de vuelos y trenes no están confirmados.
 - Los horarios de museos y yacimientos cambian según la fuente. Revisa las webs oficiales unas semanas antes.
