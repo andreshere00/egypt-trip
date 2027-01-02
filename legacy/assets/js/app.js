@@ -27,7 +27,7 @@
     mie31a: ['food:6', 'trans:3', 'trans:8', 'trans:108', '', 'food:18,trans:6', 'trans:5', '', ''],
     jue25a: ['act:23,trans:8', 'food:10'],
     vie26a: ['trans:4', 'act:27', 'food:12', 'trans:5', '', 'act:120,trans:6'],
-    mar30a: ['', 'act:50', '', 'food:15,trans:4']
+    mar30a: ['', 'act:55', '', 'food:15,trans:4']
   };
   var EXTRA = {
     jue25: {}, vie26: { food: 14, n: 'desayuno y cena' },
@@ -219,7 +219,7 @@
   };
   OPTS.mar30a = {
     trans: [['Taxi en Hurghada', '€2–6 por trayecto', 'Pactad el precio antes de subir.']],
-    tick: [['Excursión en yate con snorkel', '€50 por persona', 'Reservada, de 8:30 a 16:30. Incluye desayuno y comida.']],
+    tick: [['Excursión en yate con snorkel', '€50 por persona', 'Reservada, de 8:30 a 16:30. Incluye desayuno, comida y equipo de snorkel.'], ['Tasa de la reserva natural', '€5 por persona', 'No incluida en la excursión. En efectivo, con Visa o por enlace de pago.']],
     food: [['Cena en el puerto deportivo', '€10–20', 'Hurghada Marina.']],
     sleep: SLEEP.hurghada
   };
@@ -376,7 +376,7 @@
       { title: 'De Luxor a Hurghada', box: [31.9, 35.0, 27.6, 25.4], mode: 'car', route: ['lxh', [32.72, 26.17], [33.30, 26.50], [33.93, 26.75], [33.87, 27.05], 'hrg'],
         lab: { lxh: [16, 6, 'start'], hrg: [-16, -6, 'end'] } }],
     mar30a: [{ title: 'Barco por el Mar Rojo', box: [33.75, 34.01, 27.28, 27.16], mode: 'boat', sea: true, route: ['mrn', 'snk', 'mrn'],
-      lab: { mrn: [-16, -10, 'end'], snk: [-16, 24, 'end'] }, note: 'La zona de snorkel depende del operador.' }],
+      lab: { mrn: [-16, -10, 'end'], snk: [-16, 24, 'end'] }, note: 'El barco sale de la playa de Adén, no del puerto deportivo; el recorrido es aproximado y no muestra todas las paradas.' }],
     mar30: [{ title: 'Globo y orilla oeste', box: [32.56, 32.68, 25.752, 25.682], mode: 'car',
       route: ['lxh', 'bal', 'vok', 'hat', 'mem', 'hab', 'lxh', 'flx', 'lxc'],
       lab: { lxh: [16, 5, 'start'], bal: [16, 22, 'start'], vok: [-16, -8, 'end'], hat: [16, 14, 'start'], mem: [16, -8, 'start'], hab: [-16, 14, 'end'], flx: [-16, 18, 'end'], lxc: [16, -8, 'start'] },
