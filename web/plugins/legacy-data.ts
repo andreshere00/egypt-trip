@@ -37,8 +37,8 @@ function parseHtml(html: string) {
   const resv = Object.fromEntries(
     ['a', 'b'].map((plan) => [
       plan,
-      all(/<li data-next="([^"]*)" data-when="([^"]*)"><label><input type="checkbox" data-r="([^"]*)"( checked)?><span><b>([\s\S]*?)<\/b><span class="det">([\s\S]*?)<\/span>/g, resvBlock(plan)).map((r) => ({
-        next: r[1], when: r[2], key: r[3], booked: !!r[4], title: strip(r[5]), detail: strip(r[6]),
+      all(/<li data-next="([^"]*)" data-when="([^"]*)"><label><input type="checkbox" data-r="([^"]*)"( checked)?><span><b>([\s\S]*?)<\/b><span class="det">([\s\S]*?)<\/span>(?:<a class="rlink" href="([^"]*)"[^>]*>([^<]*)<\/a>)?/g, resvBlock(plan)).map((r) => ({
+        next: r[1], when: r[2], key: r[3], booked: !!r[4], title: strip(r[5]), detail: strip(r[6]), url: r[7] ?? '', linkText: r[8] ?? '',
       })),
     ]),
   );

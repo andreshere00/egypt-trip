@@ -213,7 +213,7 @@
       ['Coche privado Luxor → Hurghada', '€130–170 por coche', 'Entre 4 y 5 h. Estimado: €70 por persona.'],
       ['Coche con conductor en la orilla oeste', '€30–45 por coche', 'Espera en cada yacimiento.']
     ],
-    tick: [['Globo aerostático', '€65 por persona', 'Reservado para las 4:30. Unos 30 min de vuelo; depende del viento.'], ['Valle de los Reyes', '~€13', 'Las tumbas premium se pagan aparte.'], ['Templo de Hatshepsut', '~€8', 'Opcional.']],
+    tick: [['Globo aerostático', '€65 por persona', 'Reservado para las 4:30 en GetYourGuide. Unos 30 min de vuelo, con recogida en el hotel; depende del viento. Cancelación gratuita hasta 24 h antes.'], ['Valle de los Reyes', '~€13', 'Las tumbas premium se pagan aparte.'], ['Templo de Hatshepsut', '~€8', 'Opcional.']],
     food: [['Comida en la orilla oeste', '€8–15', 'Antes de salir hacia Hurghada.'], ['Cena junto al mar', '€10–20', 'Al llegar.']],
     sleep: SLEEP.hurghada
   };

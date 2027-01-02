@@ -29,6 +29,9 @@ export interface Reservation {
   booked: boolean;
   title: string;
   detail: string;
+  /** Page of the booked activity, or empty. */
+  url: string;
+  linkText: string;
 }
 
 export type OptionItem = [title: string, price: string, note: string];

@@ -119,6 +119,9 @@ export function Home() {
                     <span className="min-w-0 flex-1">
                       <b className={cn('block', done && 'line-through decoration-1')}>{r.title}</b>
                       <span className="block text-muted-foreground">{r.detail}</span>
+                      {r.url && (
+                        <a href={r.url} target="_blank" rel="noopener noreferrer" className="inline-block py-1 font-bold text-nile underline underline-offset-4">{r.linkText}</a>
+                      )}
                     </span>
                     <Badge variant={done ? 'done' : 'pending'}>{done && <Check aria-hidden />}{done ? 'Reservado' : 'Sin reservar'}</Badge>
                   </label>
