@@ -21,7 +21,7 @@
     dom28b: ['act:13,trans:4', 'trans:25', 'food:12', 'act:3', '', 'food:25'],
     dom28a: ['trans:6', 'trans:143', 'food:10,trans:3', 'act:11,trans:3', 'act:9', 'food:15'],
     lun29b: ['act:5,trans:8', 'trans:30', 'trans:90', 'act:9,food:15,trans:4'],
-    lun29a: ['', 'act:80', 'food:6', 'act:13,trans:20', 'food:12', 'act:8', 'trans:70', 'food:15'],
+    lun29a: ['', 'act:65', 'food:6', 'act:13,trans:20', 'food:12', 'act:8', 'trans:70', 'food:15'],
     mar30: ['act:80', 'act:13,trans:20', 'act:8', 'act:4', 'food:12', 'act:8', 'food:15,trans:2'],
     mie31b: ['act:11,trans:3', 'food:12', 'trans:94', 'food:15', ''],
     mie31a: ['food:6', 'trans:3', 'trans:8', 'trans:108', '', 'food:18,trans:6', 'trans:5', '', ''],
@@ -213,7 +213,7 @@
       ['Coche privado Luxor → Hurghada', '€130–170 por coche', 'Entre 4 y 5 h. Estimado: €70 por persona.'],
       ['Coche con conductor en la orilla oeste', '€30–45 por coche', 'Espera en cada yacimiento.']
     ],
-    tick: [BALLOON, ['Valle de los Reyes', '~€13', 'Las tumbas premium se pagan aparte.'], ['Templo de Hatshepsut', '~€8', 'Opcional.']],
+    tick: [['Globo aerostático', '€65 por persona', 'Reservado para las 4:30. Unos 30 min de vuelo; depende del viento.'], ['Valle de los Reyes', '~€13', 'Las tumbas premium se pagan aparte.'], ['Templo de Hatshepsut', '~€8', 'Opcional.']],
     food: [['Comida en la orilla oeste', '€8–15', 'Antes de salir hacia Hurghada.'], ['Cena junto al mar', '€10–20', 'Al llegar.']],
     sleep: SLEEP.hurghada
   };
