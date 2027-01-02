@@ -27,7 +27,7 @@
     mie31a: ['food:6', 'trans:3', 'trans:8', 'trans:108', '', 'food:18,trans:6', 'trans:5', '', ''],
     jue25a: ['act:23,trans:8', 'food:10'],
     vie26a: ['trans:4', 'act:27', 'food:12', 'trans:5', '', 'act:120,trans:6'],
-    mar30a: ['food:6', 'act:35', '', 'food:15,trans:4']
+    mar30a: ['', 'act:50', '', 'food:15,trans:4']
   };
   var EXTRA = {
     jue25: {}, vie26: { food: 14, n: 'desayuno y cena' },
@@ -219,7 +219,7 @@
   };
   OPTS.mar30a = {
     trans: [['Taxi en Hurghada', '€2–6 por trayecto', 'Pactad el precio antes de subir.']],
-    tick: [['Barco con snorkel', '€25–45 por persona', 'Suele incluir comida y recogida. El buceo se paga aparte. Estimado: €35.']],
+    tick: [['Excursión en yate con snorkel', '€50 por persona', 'Reservada, de 8:30 a 16:30. Incluye desayuno y comida.']],
     food: [['Cena en el puerto deportivo', '€10–20', 'Hurghada Marina.']],
     sleep: SLEEP.hurghada
   };
